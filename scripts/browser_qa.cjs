@@ -50,28 +50,40 @@ async function main() {
       assert(track.runs.length, "missing " + track.id);
       for (const run of track.runs) {
         await page.goto(asset("index.html#" + new URLSearchParams({ track: track.id, run: run.id })));
-        await page.waitForFunction(
-          (title) => document.getElementById("track-title").textContent === title,
-          track.name,
-        );
-        assert.equal(
-          await page.locator("#project-tools").isVisible(),
-          track.id === "projects" && run.id === "release",
-        );
-        assert.match(
-          await page.locator("#sample-count").textContent(),
-          new RegExp("^" + run.cases + " distinct scenarios · " + run.n + " reader judgments$"),
-        );
+        if (!run.benchmark) {
+          await page.waitForURL("**/track.html#*");
+          await page.waitForSelector("#stimulus:visible");
+          assert.equal(await page.locator("#results-link").textContent(), "Research archive");
+          await page.locator("#results-link").click();
+          assert.equal(await page.locator('a[href="track.html#' + new URLSearchParams({ track: track.id, run: run.id }) + '"]').count(), 1);
+        } else {
+          await page.waitForFunction(
+            (title) => document.getElementById("track-title").textContent === title,
+            track.name,
+          );
+          assert.equal(
+            await page.locator("#project-tools").isVisible(),
+            track.id === "projects" && run.id === "release",
+          );
+          assert.match(
+            await page.locator("#sample-count").textContent(),
+            new RegExp("^" + run.cases + " distinct scenarios · " + run.n + " reader judgments$"),
+          );
+          const links = await page
+            .locator("#score-table td a")
+            .evaluateAll((nodes) => nodes.map((n) => n.href));
+          for (const url of links) {
+            const parts = new URLSearchParams(new URL(url).hash.slice(1));
+            const score = run.scores.find((s) => s.reader === parts.get("reader"));
+            assert(score.modes[parts.get("mode")]);
+          }
+          assert.deepEqual(
+            await page.locator("#run option").evaluateAll((items) => items.map((item) => item.value)),
+            track.runs.filter((item) => item.benchmark).map((item) => item.id),
+          );
+        }
         const subset = await getJson(run.file);
         assert.equal(subset.trials.length, run.n);
-        const links = await page
-          .locator("#score-table td a")
-          .evaluateAll((nodes) => nodes.map((n) => n.href));
-        for (const url of links) {
-          const parts = new URLSearchParams(new URL(url).hash.slice(1));
-          const score = run.scores.find((s) => s.reader === parts.get("reader"));
-          assert(score.modes[parts.get("mode")]);
-        }
         const categories = new Map();
         for (const trial of subset.trials) {
           const key = trial.mode + ":" + trial.key;

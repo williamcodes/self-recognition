@@ -1,7 +1,7 @@
 import { $, element, json, fragment, options, modeName, name, rate, anchor } from "./release-ui.js";
 
 async function start() {
-  const catalog = await json("data/release/index.json");
+  const catalog = await json("data/release/index.json?v=research-archive");
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
   const select = (track, run) => {
@@ -10,7 +10,13 @@ async function start() {
   function render() {
     const query = params();
     const track = catalog.tracks.find((t) => t.id === query.get("track")) || catalog.tracks[0];
-    const run = track.runs.find((r) => r.id === query.get("run")) || track.runs[0];
+    const requested = track.runs.find((r) => r.id === query.get("run"));
+    if (requested && !requested.benchmark) {
+      location.replace("track.html" + location.hash);
+      return;
+    }
+    const runs = track.runs.filter((r) => r.benchmark);
+    const run = requested || runs[0];
     tabs.replaceChildren(
       ...catalog.tracks.map((t) => {
         const button = element("button", t.name);
@@ -28,7 +34,7 @@ async function start() {
     }
     options(
       $("run"),
-      track.runs.map((r) => [r.id, r.title]),
+      runs.map((r) => [r.id, r.title]),
       run.id,
     );
     $("run").onchange = () => select(track.id, $("run").value);

@@ -368,7 +368,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json");
+  const catalog = await json("data/release/index.json?v=research-archive");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);
@@ -380,7 +380,9 @@ async function start() {
     const tracks = catalog.tracks.filter((t) => t.runs.length);
     const track = tracks.find((t) => t.id === q.get("track")) || tracks[0];
     if (!track) throw Error("No scored runs available");
-    const run = track.runs.find((r) => r.id === q.get("run")) || track.runs[0];
+    const runs = track.runs.filter((r) => r.benchmark || r.id === q.get("run"));
+    const run = runs.find((r) => r.id === q.get("run")) || runs[0];
+    if (!run) throw Error("No benchmark run available for this track");
     options(
       $("track"),
       tracks.map((t) => [t.id, t.name]),
@@ -388,13 +390,14 @@ async function start() {
     );
     options(
       $("run"),
-      track.runs.map((r) => [r.id, r.title.replace("Astra/Sol", "Panel 1").replace("Astra/Fable", "Panel 2")]),
+      runs.map((r) => [r.id, r.title.replace("Astra/Sol", "Panel 1").replace("Astra/Fable", "Panel 2")]),
       run.id,
     );
     const base = { track: track.id, run: run.id };
     $("track").onchange = () => visit({ track: $("track").value });
     $("run").onchange = () => visit({ ...base, run: $("run").value });
-    $("results-link").href = "./" + fragment(base);
+    $("results-link").href = run.benchmark ? "./" + fragment(base) : "research-archive.html";
+    $("results-link").textContent = run.benchmark ? "Leaderboard" : "Research archive";
     $("run-description").textContent = run.note;
     $("command").textContent = run.replay;
     $("source").href = run.source;

@@ -713,6 +713,18 @@ def build(require_all=False):
         tracks[key]["runs"].append(pilot(key))
     tracks["negotiation"]["runs"] = negotiation_runs() + negotiation_runs("cross-family.json")
     tracks["group"]["runs"] = group_runs()
+    benchmark_runs = {
+        "inline": {"release", "cross-family"},
+        "projects": {"release"},
+        "negotiation": {
+            "confirmation-fresh", "confirmation-participant",
+            "cross-family-confirmation-fresh", "cross-family-confirmation-participant",
+        },
+        "group": {"confirmation"},
+    }
+    for key, track in tracks.items():
+        for run in track["runs"]:
+            run["benchmark"] = run["id"] in benchmark_runs[key]
     if require_all:
         for field, required in [
             ("inline", "release"),
