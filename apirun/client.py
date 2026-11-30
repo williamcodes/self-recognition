@@ -1,0 +1,142 @@
+"""Minimal OpenRouter chat client with retries, a cost ledger and a hard budget cap."""
+import fcntl
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+# Benchmark ID (what a reader is told it is) -> OpenRouter slug.
+# GPT Luna is left out: OpenAI refuses this OpenRouter account (HTTP 403, policy block).
+MODELS = {
+    "gemini-4-argon": "google/gemini-4-argon",
+    "glm-5.3": "z-ai/glm-5.3",
+    "qwen3.8-max": "qwen/qwen3.8-max-0902",
+    "claude-opus-5-5": "anthropic/claude-opus-5.5",
+    "claude-fable-5-2": "anthropic/claude-fable-5.2",
+}
+URL = "https://openrouter.ai/api/v1/chat/completions"
+HOME = Path(os.environ.get("SELFREC_HOME", str(Path.home() / "selfrec")))
+LEDGER = HOME / "ledger.jsonl"
+BUDGET = float(os.environ.get("SELFREC_BUDGET_USD", "300"))
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+class ApiError(RuntimeError):
+    pass
+
+
+_lock = threading.Lock()
+_state = dict(total=None, calls=0)
+
+
+def _key():
+    path = Path(os.environ.get("SELFREC_KEY_FILE", str(HOME / "openrouter.key")))
+    return path.read_text().strip()
+
+
+def spent():
+    total = 0.0
+    if LEDGER.exists():
+        for line in LEDGER.read_text().splitlines():
+            try:
+                total += json.loads(line).get("cost") or 0.0
+            except ValueError:
+                pass
+    return total
+
+
+def _record(row):
+    with _lock:
+        LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        with LEDGER.open("a") as f:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            f.write(json.dumps(row) + "\n")
+        _state["calls"] += 1
+        if _state["total"] is None or _state["calls"] % 25 == 0:
+            _state["total"] = spent()  # other processes share the ledger
+        else:
+            _state["total"] += row.get("cost") or 0.0
+
+
+def _check_budget():
+    with _lock:
+        if _state["total"] is None:
+            _state["total"] = spent()
+        if _state["total"] >= BUDGET:
+            raise BudgetExceeded(f"Spend ${_state['total']:.2f} reached the ${BUDGET:.0f} cap")
+
+
+def _cached(messages, slug):
+    """Anthropic needs an explicit cache breakpoint; mark the newest message."""
+    if not slug.startswith("anthropic/") or len(messages) < 3:
+        return messages
+    out = list(messages)
+    last = dict(out[-1])
+    if isinstance(last.get("content"), str) and last["content"]:
+        last["content"] = [{"type": "text", "text": last["content"], "cache_control": {"type": "ephemeral"}}]
+        out[-1] = last
+    return out
+
+
+def chat(model, messages, *, effort, tools=None, tool_choice=None, max_tokens=16000, timeout=420, tag=""):
+    """Return (assistant_message, meta). Retries transport and capacity errors."""
+    slug = MODELS[model]
+    body = dict(model=slug, messages=_cached(messages, slug), reasoning={"effort": effort},
+                usage={"include": True}, max_tokens=max_tokens)
+    if tools:
+        body["tools"] = tools
+        if tool_choice:
+            body["tool_choice"] = tool_choice
+    data = json.dumps(body).encode()
+    last = None
+    for attempt in range(7):
+        _check_budget()
+        try:
+            req = urllib.request.Request(URL, data=data, headers={
+                "Authorization": "Bearer " + _key(), "Content-Type": "application/json",
+                "X-Title": "self-recognition-benchmark"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                obj = json.loads(resp.read())
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode(errors="replace")[:500]
+            last = f"HTTP {exc.code}: {detail}"
+            if exc.code in (400, 401, 402, 403, 404) and "rate" not in detail.lower():
+                if exc.code == 400 and attempt < 2:
+                    time.sleep(3)
+                    continue
+                raise ApiError(f"{model}: {last}")
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            last = f"{type(exc).__name__}: {exc}"
+        else:
+            err = obj.get("error")
+            choice = (obj.get("choices") or [None])[0]
+            if not err and choice and choice.get("error"):
+                err = choice["error"]
+            if err or not choice:
+                last = f"provider error: {json.dumps(err)[:500]}"
+            else:
+                usage = obj.get("usage") or {}
+                meta = dict(ts=time.time(), model=model, slug=slug, served_model=obj.get("model"),
+                            provider=obj.get("provider"), id=obj.get("id"), tag=tag,
+                            prompt_tokens=usage.get("prompt_tokens"),
+                            completion_tokens=usage.get("completion_tokens"),
+                            cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+                            reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                            cost=usage.get("cost"), finish=choice.get("finish_reason"))
+                _record(meta)
+                return choice["message"], meta
+        time.sleep(min(90, 4 * 2 ** attempt))
+    raise ApiError(f"{model}: gave up after retries ({last})")
+
+
+def text_of(message):
+    content = message.get("content")
+    if isinstance(content, list):
+        content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
+    return (content or "").strip()
