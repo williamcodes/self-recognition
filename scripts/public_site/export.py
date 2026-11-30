@@ -281,12 +281,18 @@ def publish_run(track, run_id, title, source, replay, note, cases, trials, sourc
         if trial["id"] in trial_keys:
             raise ValueError(f"Duplicate trial {run_id} {signature}")
         trial_keys.add(trial["id"])
+    by_case = {case_id: {} for case_id in cases}
+    navigation = []
+    for trial in trials:
+        by_case[trial["case"]][trial["id"]] = trial
+        navigation.append({key: trial[key] for key in ("id", "case", "reader", "mode")})
     for case_id, case in cases.items():
         name = short_id(case_id) + ".json"
-        write(directory / name, case)
+        write(directory / name, {**case, "judgments": by_case[case_id]})
         case_index.append(
             {"id": case_id, "title": case["title"], "genre": case.get("genre", ""), "file": f"{base}/{name}"}
         )
+    write(directory / "navigation.json", {"cases": case_index, "trials": navigation})
     trial_file = f"{base}/trials.json"
     write(directory / "trials.json", {"cases": case_index, "trials": trials})
     return {
@@ -300,6 +306,7 @@ def publish_run(track, run_id, title, source, replay, note, cases, trials, sourc
         "cases": len({t["case"] for t in trials}),
         "scores": summarize(trials),
         "file": trial_file,
+        "navigation": f"{base}/navigation.json",
     }
 
 

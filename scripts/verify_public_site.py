@@ -81,13 +81,18 @@ def verify_run(track, run, exported_files=None):
     subset = read(local(DOCS, run["file"]))
     cases = {c["id"]: read(local(DOCS, c["file"])) for c in subset["cases"]}
     trials = subset["trials"]
+    navigation = read(local(DOCS, run["navigation"]))
+    assert navigation["cases"] == subset["cases"]
+    assert navigation["trials"] == [{k: t[k] for k in ("id", "case", "reader", "mode")} for t in trials]
+    for case_id, scenario in cases.items():
+        assert scenario["judgments"] == {t["id"]: t for t in trials if t["case"] == case_id}
     assert len(trials) == run["n"] and len(cases) == run["cases"]
     assert {t["case"] for t in trials} == set(cases)
     assert len({t["id"] for t in trials}) == len(trials)
     refs = {tuple(t["sourceRef"]) for t in trials}
     assert len(refs) == len(trials) and refs == expected_source_refs(track, run, source), run["id"]
     if exported_files is not None:
-        exported_files.add(run["file"])
+        exported_files.update((run["file"], run["navigation"]))
         exported_files.update(c["file"] for c in subset["cases"])
         for case in cases.values():
             for work in case.get("works", {}).values():

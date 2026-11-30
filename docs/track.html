@@ -7,6 +7,7 @@
     <title>Inspect a trial · Self-Recognition</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="release.css" />
+    <link rel="preload" href="data/release/index.json" as="fetch" crossorigin />
     <script type="module" src="track.js"></script>
   </head>
   <body class="release">
@@ -16,18 +17,23 @@
     </header>
     <main>
       <div class="intro-task"><h1>Inspect a trial</h1><p class="blurb">Try the anonymous task, then reveal the authors and the reader’s answer.</p></div>
-      <div class="pickers">
-        <label>Track<select id="track"></select></label>
-        <label>Scored run<select id="run"></select></label>
-        <label>Reader<select id="reader"></select></label>
-        <label>Question<select id="mode"></select></label>
-      </div>
+      <details id="task-settings">
+        <summary>Change task</summary>
+        <div class="pickers">
+          <label>Track<select id="track"></select></label>
+          <label>Scored run<select id="run"></select></label>
+          <label>Reader<select id="reader"></select></label>
+          <label>Question<select id="mode"></select></label>
+        </div>
+
+        <div class="pickers">
+          <label>Scenario<select id="case"></select></label>
+          <label>Judgment<select id="trial"></select></label>
+        </div>
+      </details>
       <details id="score-details" class="score-detail" hidden><summary>Score breakdown</summary><div id="scoring"></div></details>
-      <div class="pickers">
-        <label>Scenario<select id="case"></select></label>
-        <label>Judgment<select id="trial"></select></label>
-      </div>
       <p id="status" role="status">Loading trial…</p>
+      <button type="button" id="retry" class="secondary" hidden>Retry</button>
       <section id="stimulus" hidden>
         <h2 id="title" class="task-heading"></h2>
         <p id="trial-info" class="note"></p>

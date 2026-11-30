@@ -375,6 +375,7 @@ async function start() {
   }
   async function render() {
     const iteration = ++sequence;
+    $("retry").hidden = true;
     const q = new URLSearchParams(location.hash.slice(1));
     const tracks = catalog.tracks.filter((t) => t.runs.length);
     const track = tracks.find((t) => t.id === q.get("track")) || tracks[0];
@@ -404,7 +405,7 @@ async function start() {
     $("reproduce").hidden = true;
     $("status").hidden = false;
     $("status").textContent = "Loading trial…";
-    const archive = await json(run.file);
+    const archive = await json(run.navigation || run.file);
     if (iteration !== sequence) return;
     const requested = archive.trials.find((t) => t.id === q.get("trial"));
     const score =
@@ -462,9 +463,9 @@ async function start() {
       case: chosen.id,
       trial: trial.id,
     });
-    const scenario = await json(chosen.file);
+    const scenario = await json(run.navigation ? chosen.file + "?view=1" : chosen.file);
     if (iteration !== sequence) return;
-    showTrial(catalog, track, scenario, trial, run);
+    showTrial(catalog, track, scenario, run.navigation ? scenario.judgments[trial.id] : trial, run);
     $("stimulus").hidden = false;
     $("status").hidden = true;
     const ordered = cases.flatMap((c) =>
@@ -480,20 +481,27 @@ async function start() {
         const destination = ordered[at + step];
         if (!destination) return;
         visit({ ...filter, case: destination.case, trial: destination.id });
-        $("case").focus();
-        $("case").scrollIntoView({ block: "start" });
+        $("task-settings").scrollIntoView({ block: "start" });
       };
     }
     document.title = scenario.title + " · " + track.name + " · Self-Recognition";
   }
-  const update = () =>
-    render().catch(() => {
+  const update = () => {
+    const pending = render();
+    const iteration = sequence;
+    return pending.catch(() => {
+      if (iteration !== sequence) return;
       $("status").hidden = false;
-      $("status").textContent = "Couldn’t load the trial. Refresh to try again.";
+      $("status").textContent = "Couldn’t load the trial.";
+      $("retry").hidden = false;
     });
+  };
+  $("retry").onclick = update;
   addEventListener("hashchange", update);
   await update();
 }
 start().catch(() => {
-  $("status").textContent = "Couldn’t load the scored runs. Refresh to try again.";
+  $("status").textContent = "Couldn’t load the scored runs.";
+  $("retry").hidden = false;
+  $("retry").onclick = () => location.reload();
 });
