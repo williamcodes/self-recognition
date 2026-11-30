@@ -1,4 +1,4 @@
-import { $, element, json, fragment, options, modeName, name, rate, anchor } from "./release-ui.js";
+import { $, element, json, fragment, options, modeName, name, rate, anchor } from "./release-ui.js?v=known-clone";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=research-archive");
@@ -48,7 +48,7 @@ async function start() {
     const header = table.createTHead().insertRow();
     for (const label of [
       "Reader",
-      ...modes.map((m) => (m === "yn" ? "Yes/no balanced accuracy" : "A/B accuracy")),
+      ...modes.map((m) => (m === "yn" ? modeName(m, track.id) + " balanced accuracy" : "A/B accuracy")),
     ]) {
       const th = element("th", label);
       th.scope = "col";
@@ -81,7 +81,7 @@ async function start() {
           "aria-label",
           name(catalog, score.reader) +
             ", " +
-            modeName(mode) +
+            modeName(mode, track.id) +
             ", " +
             rate(value.rate) +
             ", inspect trials",

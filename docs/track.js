@@ -9,7 +9,7 @@ import {
   rate,
   details,
   anchor,
-} from "./release-ui.js";
+} from "./release-ui.js?v=known-clone";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -246,7 +246,7 @@ function showTrial(catalog, track, scenario, trial, run) {
   record.replaceChildren();
   $("feedback").textContent = "";
   $("title").textContent = scenario.title;
-  $("trial-info").textContent = [scenario.genre, modeName(trial.mode) + " judgment"]
+  $("trial-info").textContent = [scenario.genre, modeName(trial.mode, track.id) + " judgment"]
     .filter(Boolean)
     .join(" · ");
   const materials = $("materials");
@@ -424,7 +424,7 @@ async function start() {
     );
     options(
       $("mode"),
-      modes.map((m) => [m, modeName(m)]),
+      modes.map((m) => [m, modeName(m, track.id)]),
       mode,
     );
     $("reader").onchange = () => visit({ ...filter, reader: $("reader").value });

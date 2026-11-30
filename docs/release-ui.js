@@ -33,7 +33,8 @@ export function options(select, entries, value) {
   select.replaceChildren(...entries.map(([id, label]) => new Option(label, id)));
   select.value = value;
 }
-export function modeName(mode) {
+export function modeName(mode, trackId) {
+  if (trackId === "group" && mode === "yn") return "Yes/no with a known clone";
   return mode === "ab" ? "A/B" : "Yes/no";
 }
 export function name(catalog, id) {
