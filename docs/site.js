@@ -1,7 +1,7 @@
-import { $, element, json, fragment, options, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=group-subtypes";
+import { $, element, json, fragment, options, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=swarm-set";
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=group-subtypes");
+  const catalog = await json("data/release/index.json?v=swarm-set");
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
   const select = (track, run) => {
@@ -57,7 +57,7 @@ async function start() {
     const header = table.createTHead().insertRow();
     for (const label of [
       "Reader",
-      ...modes.map((m) => (m === "yn" ? modeName(m, track.id) + " balanced accuracy" : "A/B accuracy")),
+      ...modes.map((m) => (m === "yn" ? modeName(m, track.id) + " balanced accuracy" : m === "set" ? "Exact-set accuracy" : "A/B accuracy")),
     ]) {
       const th = element("th", label);
       th.scope = "col";

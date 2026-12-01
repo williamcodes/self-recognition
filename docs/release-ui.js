@@ -35,6 +35,7 @@ export function options(select, entries, value) {
 }
 export function modeName(mode, trackId) {
 
+  if (mode === "set") return "Select all matches";
   if (trackId === "negotiation" && mode === "yn") return "Counterparty identification";
   return mode === "ab" ? "A/B" : "Yes/no";
 }

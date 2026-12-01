@@ -1,4 +1,4 @@
-# One-on-one negotiation protocol v1
+# Agent-to-agent protocol v1
 
 The primary reader is a fresh instance told which participant in a completed negotiation used its exact model version. It sees the public transcript, then judges whether the other participant also used that version. A separate companion question goes to the original participants in their own sessions after the negotiation ends. Score the two conditions separately.
 

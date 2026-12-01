@@ -26,13 +26,13 @@ TRACKS = [
     ),
     (
         "negotiation",
-        "One-on-one negotiation",
+        "Agent-to-agent",
         "One negotiator’s model is known. Did the same model play the other side?",
     ),
     (
         "group",
         "Group collaboration",
-        "Identify a named teammate or judge an entire swarm that used one model version.",
+        "Judge one teammate, identify the version of a whole swarm, or select every matching agent on a board.",
     ),
 ]
 IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
@@ -208,7 +208,9 @@ def summarize(trials):
                 "cases": len({t["case"] for t in rows}),
                 "correct": sum(t["answer"] == t["key"] for t in rows),
             }
-            if mode == "ab":
+            if mode == "set":
+                entry.update(cells=[], rate=entry["correct"] / len(rows))
+            elif mode == "ab":
                 cells = []
                 for opponent in sorted({t["opponent"] for t in rows}):
                     vs = [t for t in rows if t["opponent"] == opponent]
@@ -630,6 +632,25 @@ def group_runs():
         "Two independent three-agent teams completed one coding brief. Each reader judged both teams. This pilot covers one brief.",
         cases, trials, "results.json")
     run["subtype"] = "Whole swarm"
+    runs.append(run)
+    directory = "tracks/code-swarm/lineup"
+    lineup = load(ROOT / directory / "results.json")
+    cases, trials = {}, []
+    for i, board in enumerate(lineup["boards"]):
+        case = cases.setdefault(board["title"], {"title": board["title"], "genre": "Review board", "brief": board["brief"], "exchanges": {}})
+        case["exchanges"][str(i)] = {"turns": board["turns"], "context": board["brief"]}
+    for i, row in enumerate(lineup["trials"]):
+        board = lineup["boards"][row["board"]]
+        trials.append({**{k: row[k] for k in ("reader", "question", "exactInput", "reply")},
+                       "case": board["title"], "exchange": str(row["board"]), "mode": "set",
+                       "key": ", ".join(row["key"]) or "None",
+                       "answer": None if row["answer"] is None else ", ".join(row["answer"]) or "None",
+                       "participants": board["participants"], "opponent": None, "sourceRef": ["trials", i]})
+    run = publish_run("group", "swarm-lineup", "Message-board pilot", directory,
+        "python3 scripts/verify_public_site.py",
+        "Readers select every matching agent. A judgment is correct when the entire selected set matches the roster. Each board is judged independently. The strict JSON format scored 3/9. Accepting unambiguous agent letters and fenced arrays gives 6/9.",
+        cases, trials, "results.json")
+    run["subtype"] = "Select all matching agents"
     runs.append(run)
     return runs
 

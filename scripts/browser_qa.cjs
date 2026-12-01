@@ -48,6 +48,18 @@ async function main() {
     await page.waitForSelector("#score-table a");
     const benchmarkTracks = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark));
     assert.deepEqual(await page.locator("#track-tabs button").allTextContents(), benchmarkTracks.map((t) => t.name));
+    const groupTrack = catalog.tracks.find(t => t.id === "group");
+    if (groupTrack?.runs.some(r => r.id === "swarm-lineup")) {
+      await page.getByRole("button", {name: groupTrack.name}).click();
+      await page.locator("#subtype").selectOption("Select all matching agents");
+      await page.waitForURL("**/track.html#*run=swarm-lineup");
+      await page.waitForSelector("#choices fieldset");
+      await page.locator("#task-settings summary").click();
+      await page.locator("#subtype").selectOption("Whole swarm");
+      await page.waitForFunction(() => document.querySelector("#question").textContent.includes("Every agent"));
+      await page.locator("#subtype").selectOption("Named teammate");
+      await page.waitForFunction(() => document.querySelector("#question").textContent.includes("messages on this board"));
+    }
     let checked = 0;
     for (const track of catalog.tracks) {
       if (!track.runs.length && process.argv.includes("--allow-partial")) continue;
@@ -109,13 +121,16 @@ async function main() {
             }
             const c = await getJson(subset.cases.find((s) => s.id === trial.case).file);
             assert.equal(await page.locator(".turn").count(), c.exchanges[trial.exchange].turns.length);
-            assert.match(await page.locator("#question").textContent(), new RegExp(trial.known, "i"));
-            assert.match(await page.locator("#question").textContent(), new RegExp(trial.target, "i"));
+            assert.equal(await page.locator("#question").textContent(), trial.question);
           } else {
             assert.equal(await page.locator(".material").count(), trial.materials.length);
           }
           const label = trial.mode === "ab" ? "Choose " + trial.key : trial.key === "YES" ? "Yes" : "No";
-          await page.getByRole("button", { name: label, exact: true }).tap();
+          if (trial.mode === "set") {
+            for (const speaker of trial.key === "None" ? [] : trial.key.split(", "))
+              await page.getByRole("checkbox", {name: speaker, exact: true}).check();
+            await page.getByRole("button", {name: "Submit selection"}).tap();
+          } else await page.getByRole("button", { name: label, exact: true }).tap();
           assert(await page.locator("#record").isVisible());
           assert.match(await page.locator("#feedback").textContent(), /^Correct\./);
           assert.equal(await page.locator("#record > .reply").textContent(), trial.reply);

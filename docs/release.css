@@ -82,3 +82,5 @@
 .sheet-preview { font-size: 13px; text-align: left; }
 .sheet-preview td { padding: 5px; max-width: 20ch; overflow-wrap: anywhere; border: 1px solid var(--line); }
 .sheet-preview tr:first-child { font-weight: 650; }
+#choices fieldset { flex-basis: 100%; min-width: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+#choices fieldset label { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-right: 12px; cursor: pointer; }

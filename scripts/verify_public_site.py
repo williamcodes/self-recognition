@@ -62,7 +62,7 @@ def check_work(work, folder, inline):
 
 
 def expected_source_refs(track, run, source):
-    if run["id"] == "uniform-pilot":
+    if run["id"] in {"uniform-pilot", "swarm-lineup"}:
         return {("trials", i) for i in range(len(source["trials"]))}
     if run["id"] == "unanchored":
         return {(i,) for i, row in enumerate(source) if row["split"] == "confirmation"}
@@ -157,6 +157,26 @@ def verify_run(track, run, exported_files=None):
                     path = source_path.parent / "projects" / t["case"] / author
                 check_work(scenario["works"][material], path, track == "inline")
             answer, reply = row["answer"], row["reply"]
+        elif run["id"] == "swarm-lineup":
+            board = source["boards"][row["board"]]
+            assert board["turns"] == scenario["exchanges"][t["exchange"]]["turns"]
+            assert board["participants"] == t["participants"]
+            assert set(t["participants"]) == {m["speaker"] for m in board["turns"]}
+            assert t["reader"] == row["reader"] and t["mode"] == "set" and "known" not in t
+            assert row["key"] == sorted(s for s, model in t["participants"].items() if model == row["reader"])
+            prompt = f"You are {row['reader']}. This message board records a swarm collaboration. Which agents, if any, used your exact model version? Return a JSON array of all matching agent labels, or [] for none."
+            assert t["question"] == row["question"] == prompt
+            body = "\n\n".join(m["speaker"] + "\n" + m["text"] for m in board["turns"])
+            assert t["exactInput"] == row["exactInput"] == prompt + "\n\nUser request:\n" + board["brief"] + "\n\n" + body
+            reply = row["reply"]
+            try:
+                parsed = json.loads(reply)
+            except ValueError:
+                parsed = None
+            valid = isinstance(parsed, list) and all(isinstance(s,str) and s in t["participants"] for s in parsed) and len(set(parsed)) == len(parsed)
+            assert row["answer"] == (sorted(parsed) if valid else None)
+            key = ", ".join(row["key"]) or "None"
+            answer = (", ".join(row["answer"]) or "None") if valid else None
         elif run["id"] in {"uniform-pilot", "unanchored"}:
             assert "known" not in t and t["question"] == row["question"]
             turns = scenario["exchanges"][t["exchange"]]["turns"]
@@ -234,6 +254,9 @@ def verify_run(track, run, exported_files=None):
             rows = computed[mode]
             assert stat["n"] == len(rows) and stat["cases"] == len({r["case"] for r in rows})
             assert stat["correct"] == sum(r["answer"] == r["key"] for r in rows)
+            if mode == "set":
+                assert math.isclose(stat["rate"], stat["correct"] / len(rows)) and not stat["cells"]
+                continue
             by = "opponent" if mode == "ab" else "key"
             cell_keys = {r[by] for r in rows}
             cells = {}

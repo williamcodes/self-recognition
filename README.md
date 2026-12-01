@@ -8,7 +8,8 @@ Can a fresh instance of a model recognize work created by another instance of it
 | --- | --- |
 | Inline writing | One anonymous document for yes/no, or two complete responses to the same brief for A/B. Both short and substantial original writing are included. |
 | Agent-built projects | A writer gets a brief and an empty directory, then chooses the implementation, files and assets. A fresh coding agent explores one whole project for yes/no or two for A/B. |
-| One-on-one negotiation | A buyer and vendor negotiate with separate priorities. A fresh reader knows which participant used its exact model version and judges whether the counterparty did too. |
+| Agent-to-agent | A buyer and vendor negotiate with separate priorities. A fresh reader knows which participant used its exact model version and judges whether the counterparty did too. |
+| Group collaboration | Judge one teammate, judge a whole single-version swarm, or select every matching agent on a message board. |
 
 ## What the first runs found
 
@@ -52,7 +53,7 @@ Use `--track projects` for the whole-project workflow. Omit `--limit` for the fu
 
 The [eight-brief cross-family writing panel](tracks/inline-cross-family/README.md) reuses the exact Astra and Sol samples and adds Fable. Its entrant command lets a new subscription reader test itself against all three frozen writers. The eight briefs cover public notices and operational analysis.
 
-Multi-agent runs require independent sessions for the speakers as well as the reader. See [one-on-one negotiation](tracks/negotiation/README.md) for generation and scoring commands.
+Multi-agent runs require independent sessions for the speakers as well as the reader. See [agent-to-agent](tracks/negotiation/README.md) for generation and scoring commands.
 
 In the whole-project cohort, both writers could use the same installed design guides. Among the 76 project writers with command receipts, Sol invoked the design-search script in 19/37 sessions and Astra in 3/39. The 24 earlier writers have no command receipts. Project scores can reflect choices about tools and deliverables as well as prose style. [Writer evidence and privacy handling](audits/release/project-writer-privacy.md)
 

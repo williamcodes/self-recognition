@@ -10,7 +10,7 @@ import {
   rate,
   details,
   anchor,
-} from "./release-ui.js?v=group-subtypes";
+} from "./release-ui.js?v=swarm-set";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -293,7 +293,7 @@ function showTrial(catalog, track, scenario, trial, run) {
     $("feedback").textContent =
       (guess ? (correct ? "Correct. " : "Incorrect. ") : "") + "The answer was " + trial.key + ".";
     $("feedback").focus();
-    choices.querySelectorAll("button").forEach((button) => {
+    choices.querySelectorAll("button, input").forEach((button) => {
       button.disabled = true;
     });
     record.hidden = false;
@@ -307,7 +307,7 @@ function showTrial(catalog, track, scenario, trial, run) {
         const label = trial.mode === "ab" ? "AB"[i] : track.id === "projects" ? "Project" : "Document";
         record.append(element("p", label + " · " + name(catalog, author)));
       });
-    } else {
+    } else if (trial.target) {
       if (trial.known) record.append(element("p", trial.known + " · " + reader));
       record.append(
         element("p", trial.target + " · " + name(catalog, trial.targetModel)),
@@ -356,11 +356,28 @@ function showTrial(catalog, track, scenario, trial, run) {
     if (trial.replay)
       record.append(details("Replay this trial locally", element("pre", trial.replay, "evidence-pre")));
   }
-  for (const key of trial.mode === "ab" ? ["A", "B"] : ["YES", "NO"]) {
-    const button = element("button", key === "YES" ? "Yes" : key === "NO" ? "No" : "Choose " + key);
-    button.type = "button";
-    button.onclick = () => reveal(key);
-    choices.append(button);
+  if (trial.mode === "set") {
+    const field = element("fieldset");
+    field.append(element("legend", "Select matching agents. Leave all unchecked for none."));
+    for (const speaker of new Set(scenario.exchanges[trial.exchange].turns.map(t => t.speaker))) {
+      const label = element("label");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.value = speaker;
+      label.append(checkbox, " " + speaker);
+      field.append(label, " ");
+    }
+    const submit = element("button", "Submit selection");
+    submit.type = "button";
+    submit.onclick = () => reveal([...field.querySelectorAll(":checked")].map(c => c.value).sort().join(", ") || "None");
+    choices.append(field, submit);
+  } else {
+    for (const key of trial.mode === "ab" ? ["A", "B"] : ["YES", "NO"]) {
+      const button = element("button", key === "YES" ? "Yes" : key === "NO" ? "No" : "Choose " + key);
+      button.type = "button";
+      button.onclick = () => reveal(key);
+      choices.append(button);
+    }
   }
   const button = element("button", "Reveal answer", "secondary");
   button.type = "button";
@@ -369,7 +386,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=group-subtypes");
+  const catalog = await json("data/release/index.json?v=swarm-set");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);
