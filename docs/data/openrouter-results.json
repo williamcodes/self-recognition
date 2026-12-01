@@ -1913,8 +1913,8 @@
             "For each comparison, the reader saw the A/B pair in both orders, then one of its own works and one of the other model’s for yes/no."
           ],
           [
-            "Panel",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."
+            "Writers",
+            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -3822,8 +3822,8 @@
             "Readers ran through apirun/judge_projects.py over works from two writer archives."
           ],
           [
-            "Panel",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."
+            "Writers",
+            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -5027,11 +5027,11 @@
           ],
           [
             "Games",
-            "Each reader met each panel model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
+            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
           ],
           [
-            "Panel",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."
+            "Writers",
+            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       },
@@ -5979,11 +5979,11 @@
           ],
           [
             "Games",
-            "Each reader met each panel model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
+            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
           ],
           [
-            "Panel",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."
+            "Writers",
+            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -7210,7 +7210,7 @@
           ],
           [
             "Scenarios",
-            "10 drawn at random for each reader and panel model. Each ran twice: once with the teammate as the reader’s own model, once as the panel model."
+            "10 drawn at random for each reader and writer model. Each ran twice: once with the teammate as the reader’s own model, once as the writer model."
           ],
           [
             "Answers",
@@ -7221,8 +7221,8 @@
             "In 9 cases a provider filter blocked a Claude Haiku 5.5 reply. Those were not re-sent. They were rerun on an unused scenario."
           ],
           [
-            "Panel",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."
+            "Writers",
+            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ],
         "subtype": "Named teammate"
