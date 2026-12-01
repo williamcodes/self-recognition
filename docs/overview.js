@@ -21,9 +21,6 @@ function plot(catalog, track, run, tip, choose) {
   open.onclick = () => choose(track.id);
   const heading = element("h3");
   heading.append(open);
-  const legend = element("p", undefined, "plot-legend");
-  const bars = run.scores.every((s) => s.modes[modes[0]].interval);
-  legend.append(element("span", metric(modes[0], track) + (bars ? " · bars show 95% intervals" : "")));
   const chart = svg("svg", { viewBox: "0 0 " + width + " " + height, role: "img" });
   chart.setAttribute("aria-label", track.name + ": " + metric(modes[0], track) + " for " + rows.length + " readers. The table below lists every value.");
   for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
@@ -55,7 +52,7 @@ function plot(catalog, track, run, tip, choose) {
     row.addEventListener("blur", hide);
     chart.append(row);
   });
-  card.append(heading, legend, chart);
+  card.append(heading, chart);
   return card;
 }
 
