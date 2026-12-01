@@ -112,7 +112,7 @@ def main():
                           "reply were not re-sent and were rerun on an unused scenario.", len(sample["group"]),
                           {m: {o: e["lead"] for o, e in v["by_opponent"].items()} for m, v in group["readers"].items()}, summed)])
     # Plain bullets for the home page's Inference section: [label, text].
-    writers = ["Writers", "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."]
+    writers = ["Writers", "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."]
     games = ["Games", "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. "
              f"{neg['games']:,} games completed."]
     bullets = {
