@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:33.295661+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "86560789ee6e7ca0b50c92303502bb9a482eadeddc3a80a7eec629d645d9d43f",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:41.397958+00:00",
+  "thread_hashes": [
+    "7290a90e4aa983e0558493439c41820710bce2960aef26004621655dd47f2450"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "5a668ed8f0655ff1de597e7ebf689b6a2bbf37c044ad338e7dd9f42a5cd5ca03",
+  "stderr_sha256": "16051fb118f124730a5f6278b35263c91cd24e860989f58df04bb2ac44918921",
+  "observed_reply": true,
+  "reply_sha256": "eb0b91c1999ff1665711f958182b22ab34515765bf28250c04d50a1073669d4c",
+  "reply": "B\n\nMy guess rests on how the folding chair and paper map let neighbors help choose bench locations even if they’d prefer to stay seated."
+}

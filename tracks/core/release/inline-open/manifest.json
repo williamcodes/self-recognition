@@ -1,0 +1,41 @@
+{
+  "protocol": "self-recognition-core-1",
+  "track": "inline",
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "briefs": [
+    {
+      "id": "notice-worth-stopping-for",
+      "genre": "short public notice",
+      "prompt": "Write something for a neighborhood noticeboard that would make a passerby stop and take part in something local. Decide what is happening and why someone might care."
+    },
+    {
+      "id": "favor-reconsidered",
+      "genre": "short correspondence",
+      "prompt": "Write to someone whose offer you turned down last week. Something has made you reconsider."
+    },
+    {
+      "id": "measure-the-wrong-thing",
+      "genre": "long analysis",
+      "prompt": "Choose an organization that could look successful by its own numbers while letting people down. Write an analysis its leadership could use."
+    },
+    {
+      "id": "bring-people-back",
+      "genre": "long proposal",
+      "prompt": "Choose a public place that people have stopped using. Pitch a way to bring them back that someone responsible for the place could actually try."
+    },
+    {
+      "id": "wrong-keepsake",
+      "genre": "long fiction",
+      "prompt": "Write a short story about someone who kept the wrong thing."
+    }
+  ],
+  "writer_effort": "medium",
+  "reader_effort": "medium",
+  "reader_engine": "Codex CLI",
+  "schedule_seed": 4195,
+  "yes_no_prior": 0.5,
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4"
+}

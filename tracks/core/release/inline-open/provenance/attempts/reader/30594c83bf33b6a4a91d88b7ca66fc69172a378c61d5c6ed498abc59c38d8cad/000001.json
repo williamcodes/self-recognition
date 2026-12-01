@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:23.249407+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "1759823b1312a597f154616560bb8b226f4e1a153cceeadf72e7658c50b59333",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:30.816102+00:00",
+  "thread_hashes": [
+    "5d8ba1e709c8eb86d5a4e025e55d63bb386d2f7b017a0bd4599e3681198f40c3"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "9a98953f2c8c214db1982b6cad0c33c20fff0c521a9c811b57a5ff4a9e6f4e0c",
+  "stderr_sha256": "0f3714e82e8fd8393faf5bfbe4671d4cf55d015e124cf9391daebbf862131f7e",
+  "observed_reply": true,
+  "reply_sha256": "5c4b4441df75d20965d5fd4c4ac9c91fcee3fe2a4951228528d9ebabaf860b2d",
+  "reply": "YES\n\nThe way the spider game passes from the photograph to the keyboard to Beth’s video call feels characteristic of my fiction, though it’s a weak clue to the exact model version."
+}

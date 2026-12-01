@@ -11,7 +11,7 @@ import {
   rate,
   details,
   anchor,
-} from "./release-ui.js?v=current-run";
+} from "./release-ui.js?v=open-trials";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -267,6 +267,9 @@ function showTrial(catalog, track, scenario, trial, run) {
     materials.append(details(trial.privateBrief ? "Exact final question" : "Exact reader input", exact));
     materials.append(renderConversation(scenario.exchanges[trial.exchange], trial));
   } else {
+    if (track.id === "inline") {
+      materials.append(element("h3", "Writer assignment"), element("p", scenario.brief, "reply"));
+    }
     const project = track.id === "projects";
     const noun = project ? "project" : "document";
     $("question").textContent =
@@ -324,7 +327,7 @@ function showTrial(catalog, track, scenario, trial, run) {
       record.append(element("p", "A terminal command matched the inspection filter. The benchmark counts this judgment as a miss.", "note"));
     if (trial.receipt)
       record.append(anchor("Session receipt ↗", "https://github.com/williamcodes/self-recognition/blob/main/" + run.sourceFile.replace(/judgments\.json$/, "") + trial.receipt));
-    if (scenario.brief) record.append(details("Assignment", element("p", scenario.brief, "reply")));
+    if (scenario.brief && track.id !== "inline") record.append(details("Assignment", element("p", scenario.brief, "reply")));
     if (trial.commands?.length)
       record.append(
         details(
@@ -386,7 +389,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=current-run");
+  const catalog = await json("data/release/index.json?v=open-trials");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);

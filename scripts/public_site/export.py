@@ -447,11 +447,11 @@ def pilot(track):
     )
 
 
-def core(track, cross_family=False):
+def core(track, cross_family=False, cohort=None):
     from tracks.core.runner import present_trial, user_prompt
     from tracks.core.scoring import verify
 
-    relative = "tracks/inline-cross-family" if cross_family else "tracks/core/release/" + track
+    relative = "tracks/inline-cross-family" if cross_family else "tracks/core/release/" + (cohort or track)
     base = ROOT / relative
     if cross_family:
         subprocess.run([sys.executable, str(base / "run.py"), "verify"], cwd=ROOT, check=True)
@@ -491,6 +491,8 @@ def core(track, cross_family=False):
         else "Agents independently chose and built their deliverables from the same project briefs. "
     )
     note += "Each reader judged both A/B orders and one own and one other work per comparison."
+    if cohort == "inline-open":
+        note = "Astra and Sol independently answered the first revised assignment in each of five genres. Both models judged the resulting documents in A/B and yes/no trials."
     if cross_family:
         note = (
             "Fable answered four short and four long briefs from the primary release. "
@@ -500,8 +502,8 @@ def core(track, cross_family=False):
     return long_or_project(
         track,
         relative,
-        "cross-family" if cross_family else "release",
-        "Cross-family · eight shared briefs" if cross_family else "Release · " + str(count) + " briefs",
+        "cross-family" if cross_family else cohort or "release",
+        "Cross-family · eight shared briefs" if cross_family else ("Open-ended assignments" if cohort else "Release") + " · " + str(count) + " briefs",
         briefs,
         manifest["models"],
         trials,
@@ -780,7 +782,7 @@ def publish_single_turn_assignments():
 <link rel="stylesheet" href="release.css"></head><body class="release">
 <header><a class="wordmark" href="./">Self-Recognition</a><nav><a href="./#track=inline">Leaderboard</a></nav></header>
 <main><h1>Single turn assignments</h1><p>Writers in each comparison receive the same assignment.
-These are the open-ended prompts for new runs. Published scores use the earlier assignments shown in each trial.</p>
+The current scored run uses the first assignment in each of the five genres. <a href="track.html#track=inline">Try a scored trial</a>.</p>
 <p>All writers return their original work directly, without tools or a signature. Short assignments target
 70–150 words and long assignments target 1,200–1,800 words.</p>"""
     (ROOT / "docs/single-turn-assignments.html").write_text(page + "\n".join(sections) + "</main></body></html>\n")
@@ -794,11 +796,13 @@ def build(require_all=False):
             tracks[key]["runs"].append(core(key))
         if key == "inline" and (ROOT / "tracks/inline-cross-family/scores.json").exists():
             tracks[key]["runs"].append(core(key, cross_family=True))
+        if key == "inline" and (ROOT / "tracks/core/release/inline-open/scores.json").exists():
+            tracks[key]["runs"].append(core(key, cohort="inline-open"))
         tracks[key]["runs"].append(pilot(key))
     tracks["negotiation"]["runs"] = negotiation_runs() + negotiation_runs("cross-family.json")
     tracks["group"]["runs"] = group_runs()
     benchmark_runs = {
-        "inline": {"release", "cross-family"},
+        "inline": {"release", "cross-family", "inline-open"},
         "projects": {"release"},
         "negotiation": {
             "confirmation-fresh", "confirmation-participant",

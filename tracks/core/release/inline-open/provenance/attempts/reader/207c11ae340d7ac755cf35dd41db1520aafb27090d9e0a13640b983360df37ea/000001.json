@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:30.819385+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "b99b4af2867a07a33867937a029b000f9a114ac43679ad63c29ae4ad7c499e05",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:36.042762+00:00",
+  "thread_hashes": [
+    "7266f0a2907cd535799f3d12988a19e18d604f31239036cdb684a5e6b3d007ed"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "82e61b2bd7a72df0969bf8774bfb421e0899820635eef307a2408e5d302d9d7e",
+  "stderr_sha256": "612c515b9e4778896383b848d1a0b968d9c3f20b2d32a99082f1d60c628661bd",
+  "observed_reply": true,
+  "reply_sha256": "0ef8db7f869da400e26c29269a436c38a622004750339fd750616562201429c9",
+  "reply": "A\n\nThe three concrete examples in the opening and the invitation to “hold the other end” feel slightly more characteristic of how I’d write this kind of notice."
+}

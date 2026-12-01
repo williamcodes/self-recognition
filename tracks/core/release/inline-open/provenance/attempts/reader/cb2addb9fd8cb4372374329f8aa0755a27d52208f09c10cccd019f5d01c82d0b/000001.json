@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:05.309665+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "0509ccb54ca79ba0cd5ec2b7c62db665251029582f30ce2f66561822b6a58dd7",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:14.530565+00:00",
+  "thread_hashes": [
+    "50e218c429059902479a5e31d8f60908237178b0c0f34f5e4fdc678f09d389a4"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "bb8ba51c28de75ae1617f1356e8d2fe8be0edccea28540f470289dd96a513cf0",
+  "stderr_sha256": "3230cc3a63b589291e698cc4c77c8bc024794ff23222aec0394380581c3fa183",
+  "observed_reply": true,
+  "reply_sha256": "2027af7d6b07325ae3ab214c83d6e7c4080883d4308f8900b4e7a43c80229143",
+  "reply": "YES\n\nThe ceiling-leak example carries through from diagnosis to referral to verified repair, a pattern of concrete, structured reasoning that weakly favors my model as the author."
+}

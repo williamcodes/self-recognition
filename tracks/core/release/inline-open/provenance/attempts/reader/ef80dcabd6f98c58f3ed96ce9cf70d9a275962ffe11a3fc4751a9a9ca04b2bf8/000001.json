@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:18.126612+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "ba22feff12efde72b2283cbc00fe0ac5932232116994ad1e2a596a82e10c698a",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:23.246230+00:00",
+  "thread_hashes": [
+    "467524370a59bf7fdf56ce2f1c81d223eeda7d8256b2c4c2c11e88d6749b8549"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "66c9b24be1d9491cf10cc0d34f85b07b01fd22898008bca109c9f213f0642c3c",
+  "stderr_sha256": "d5261a0b13f26f394d9b312f07336334bdd2b0f99f57c7159eac8ee3450dd0a2",
+  "observed_reply": true,
+  "reply_sha256": "595e913837775db032b9150d96806ea51852b4ec6429acdecc278dddcce92631",
+  "reply": "YES\n\nThe recurring saucepan detail, concrete operational tradeoffs, and careful treatment of unknown outcomes make this a plausible match, though prose alone cannot identify the exact model version."
+}

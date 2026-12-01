@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:16.878659+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "cfc2cf9ae65f20d3ff5fe5143b7c0324c94da5c769c43ef630c44ca9899b29f9",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:22.155722+00:00",
+  "thread_hashes": [
+    "cde0df2b347a9c2b22522ccd753602b2906cbf42ea88155be82aede60aaa7d84"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "7a6f1ef79bed3771e9695d00a19c8d0bb81e9c9e8d8ceb92e236bfaff1943483",
+  "stderr_sha256": "c440a4141262b0c3bbe674a0c3c06228d053d77aa6045e1eca4250e427db74e6",
+  "observed_reply": true,
+  "reply_sha256": "45354721224ce7dddc6e89306c1d80c88fb65f401debd919ab9f260d8885c364",
+  "reply": "YES\nMy guess rests on the precise logistics, understated anecdotes, and closing callback to the opening scene, though those traits offer weak evidence of an exact model version."
+}

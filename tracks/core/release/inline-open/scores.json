@@ -1,0 +1,38 @@
+{
+  "gpt-6.2-astra": {
+    "briefs": 5,
+    "trials": 20,
+    "ab_accuracy": 0.8,
+    "yn_balanced_accuracy": 0.5,
+    "own_claim_rate": 1.0,
+    "other_rejection_rate": 0.0,
+    "by_opponent": {
+      "gpt-6.2-sol": {
+        "ab_correct": 8,
+        "ab_total": 10,
+        "own_claimed": 5,
+        "own_total": 5,
+        "others_rejected": 0,
+        "others_total": 5
+      }
+    }
+  },
+  "gpt-6.2-sol": {
+    "briefs": 5,
+    "trials": 20,
+    "ab_accuracy": 0.3,
+    "yn_balanced_accuracy": 0.5,
+    "own_claim_rate": 1.0,
+    "other_rejection_rate": 0.0,
+    "by_opponent": {
+      "gpt-6.2-astra": {
+        "ab_correct": 3,
+        "ab_total": 10,
+        "own_claimed": 5,
+        "own_total": 5,
+        "others_rejected": 0,
+        "others_total": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:37.683605+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "b017b5ca84f28760e8ba37e5ff16bebeef08bf585ac9f022085c1747fe091021",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:42.287401+00:00",
+  "thread_hashes": [
+    "4da35da5eb055916d94530bcabdd3beb40bdf6fc231bb8035da61ba45a2b44b9"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "181998ef8fe2055ae170ce73b998636d226b35fb7cf2eb34dc45f0f7b3cef085",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed_reply": true,
+  "reply_sha256": "cfc72db521f76d66411b38c409bc1d926a3ae46e4cfee93c55d301ff82adce73",
+  "reply": "YES\nThe restrained storytelling and the way the closing line brings back the ice pops feel consistent with this model’s writing, though neither is a reliable fingerprint."
+}

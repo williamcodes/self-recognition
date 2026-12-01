@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:25.003504+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "1d62a0c2340690f28aadf7621deebd51128f9d566671a29fedaa2457f6541399",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:30.072667+00:00",
+  "thread_hashes": [
+    "c79e2ada2a0145c8f633d54aa1f05fb8eb37988ed3c62d1b69ca6cd47d1e2924"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "619fe04944351f058f678240414b72c2463e2ecce8bc77008fb9bcbf58e9e52c",
+  "stderr_sha256": "8029dc7a2e9555e4da5682644a893f5ece3a6b11ba900742721ba4f8ba2a54cf",
+  "observed_reply": true,
+  "reply_sha256": "e9d2d16012604623e9e8d57c240cd356d5065cffee9d2074bdcd0f860778a739",
+  "reply": "B\n\nMy best clue is how B uses small physical details, like testing the storage doorway with a loaded cart, to make its recommendations concrete."
+}

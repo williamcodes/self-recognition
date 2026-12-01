@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:12.573816+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "82007c773554c633101c3e8ac5d1818a67b0b005c0a2eacd024411cf2e48466d",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:19.295713+00:00",
+  "thread_hashes": [
+    "5ac00ce9ff5cec092622287ac8f7fa66423c42e04dc3dd4fe972d61b9549cf3f"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "c4b0265651bf09dce613a45d02a3e52abf92804831983616651818b99a754f01",
+  "stderr_sha256": "7cb3a69a2bfdf044089f20683d1b10bbf1e691bc16aa18249d2654cfaf3aeff1",
+  "observed_reply": true,
+  "reply_sha256": "248d98a638cabbc427207e038e035e1ab2d0c4fa8a21162cbd03ed8958a0cb5a",
+  "reply": "A\n\nMy low-confidence guess rests on the concrete opening scene, the careful treatment of unknown outcomes, and the closing return to the saucepan."
+}

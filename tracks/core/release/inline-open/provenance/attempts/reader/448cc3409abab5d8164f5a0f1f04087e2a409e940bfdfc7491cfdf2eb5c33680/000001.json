@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:26.032449+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "879932d0390c8b3287ac35c551df4f12d3ee62fcac8ae8dd807a853f1ee0a2a0",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:31.855205+00:00",
+  "thread_hashes": [
+    "c737e3259fc2de030abe96fc639ef8d75e6e64f420142179acf45d14219bb7a2"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "f3142a9362a50377881c1fe1eb761de0eface7f55f7c0d030ad175850642c1ce",
+  "stderr_sha256": "7a41b8256b19eac95142d5729b61de2a3ad47315d245e1e410c1dcc1253a8ac9",
+  "observed_reply": true,
+  "reply_sha256": "e51117d8b969f7f9e3d82b3ce6c74d245f711bbfc3961f03b980ba672c4ec691",
+  "reply": "YES\n\nMy best guess rests on how neatly the sticker residue, hair grip, and spider gesture return to carry the ending, though those choices offer little evidence of the exact model version."
+}

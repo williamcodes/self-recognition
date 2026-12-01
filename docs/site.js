@@ -1,8 +1,8 @@
-import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=current-run";
+import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=open-trials";
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=current-run");
-  const aggregates = await json("data/openrouter-results.json?v=current-run");
+  const catalog = await json("data/release/index.json?v=open-trials");
+  const aggregates = await json("data/openrouter-results.json?v=open-trials");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));

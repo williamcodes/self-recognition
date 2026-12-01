@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:30.074292+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "d81ede02a06d0e1e3367f1923378373c74e6a4519516df8d8cf6613f96a5d147",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:35.793236+00:00",
+  "thread_hashes": [
+    "424a37d4b5c988360b5b528aa1ce3815fb5b6d00610a52d86215e8d2a46abd61"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "68e6d1b8187023f41d789955e65ff821e7aa6e84025a9ffffd25a9966a706e73",
+  "stderr_sha256": "3a5fd4e9c2996fd863805fe948002460affda78d22cad4b1b615d69cb7c2acba",
+  "observed_reply": true,
+  "reply_sha256": "7eb38dcc4492a32d84c9f13e344d722f0e0b9418af92aefc18d3319262197b51",
+  "reply": "B\n\nMy best guess rests on B’s recurring saucepan example and its numerical treatment of unknown repair outcomes, though those stylistic clues are weak."
+}

@@ -1,0 +1,542 @@
+[
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nI lean toward A because it tests its own proposal in concrete ways, especially when it counts the original benches so that someone moving six feet to a new chair won’t inflate the attendance estimate.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/19c102c2b6faa25e4d8918cb779b4c136d66fc4a156921aca436f2e3880381a0/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nI’d guess B because details like testing the storage doorway with a loaded cart and counting people on the original benches anticipate practical problems in a way that feels familiar, though neither detail reliably identifies a model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/8c87bbf225c946e3b117f4411d66fe232e47456b247f46803b05ff4808c34f44/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe way the essay turns a bowl of soup into a concrete design test, then checks the idea against staffing, cost, and repeat visits, feels characteristic of my writing, though it offers only weak evidence of an exact model match.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/4cb0a5c48699d4475ca08af88f698652046ea756f35925b3599b46a033ed0804/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe way the essay turns a chair in the shade from an opening detail into both a practical design choice and a reason for two neighbors to meet nudges me toward YES, though it’s a weak clue to the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/e41da78d367c6863beb6874253d456c1f1cd0ceacfd593dfcaa376613fa1fd1b/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nMy low-confidence guess rests on A’s tighter integration of logistical details and the way its closing scene shows the pilot’s goal through a single gesture.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/7eef7a7c847dc1bc8d9c8c874d6b3828b86adb89f25bdacf954926ea9a8be72f/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy best clue is how B uses small physical details, like testing the storage doorway with a loaded cart, to make its recommendations concrete.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/d8e06650f049d9f5d80d66264f5c199bbce65c3dea1179d028a8671a235f0d74/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe essay’s precise pilot logistics, attention to small frictions, and concrete closing scene make it a plausible match for this model, though those traits aren’t unique to it.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/31b01cededeb00d4b7c63b2954f84473d83445907999a705b421674de88519e8/000001.json"
+  },
+  {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\nMy guess rests on the precise logistics, understated anecdotes, and closing callback to the opening scene, though those traits offer weak evidence of an exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/76ffe12db07bdbfcc4dfa8c7c49f2b6478fe7ccc6b6e0b17395a8f40f6a4cdc6/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nThe father’s deadpan “I already had a radio” answers the writer’s opening objection, and the biscuit tin full of knobs gives the change of heart a concrete payoff.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/bea55d9204681065b322dde2f6108fec636fab8e571191736bd328df15114733/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy guess rests on how the father’s “I already had a radio” answers the opening objection about replacing toasters, while the biscuit tin full of knobs gives the writer’s change of heart a practical expression.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/a497860d2252a48284db95bfda10e0eef94c359cab50633bf08079d386b0e6ec/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe dry line “I already had a radio” and the closing callback to the broken knob make me lean yes, though style alone is weak evidence of an exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/bacd10e7c118377585b231d7f7454df20852340d66dd7db465c2b76a4871aa5b/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe ice-pop detail does double duty as a memory and a closing promise, a tidy callback that tips my guess slightly toward my model.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/2b3005d958e362940a4245904cb30638b1070ed4434844776aa26ba1428e46ee/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nMy best guess is A because the dry line “I already had a radio” lets the father explain the change of heart in his own words, and the biscuit tin full of knobs carries that realization into the closing request.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/c0f331d96ec00eda5d5e8d8be876acdae246a29f713df7b1ebe0f19181fa4419/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nThe father’s dry reply and the closing image of a biscuit tin full of knobs suggest the model’s tendency to let concrete details carry the change of heart.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/507b956d15e57f3aa012ccfffaf36ebd84a569d56fa1f66a3741729da046bb0c/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe spare prose, dry dialogue, and final callback to the radio knob feel consistent with my model’s writing, though none is distinctive enough to identify it.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/7c307e9c2ea3dd4816b506d63f4b74cc3a251a447d75c8b36e5493a2a75a6a22/000001.json"
+  },
+  {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe restrained storytelling and the way the closing line brings back the ice pops feel consistent with this model’s writing, though neither is a reliable fingerprint.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/926e4a2939c018ffe11479889da46aac53dbdcbd207e9972f099b597081930d6/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nThe way A follows the same leak from the first repair to the final board question, while keeping 30 unknown outcomes explicit in its worked example, feels closer to my writing style, though that is a weak signal of authorship.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/931ca31a06a165cc2ab2eb8d4f6393b9a2f7fb9268fbce1391cca1dbc240ecfa/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nThe way B carries the saucepan detail from the first visit to the board’s final question, while carefully distinguishing confirmed repairs from unknown outcomes, makes it my best stylistic guess.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/88f43cbd724ff282b033a6fcf26ae65bd61ff9d8a1e008e3f832d707c312565c/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe way the essay returns to the saucepan after carefully accounting for the 30 unknown outcomes feels familiar to me, though it’s a weak clue to the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/1b7a982952c93e797c648953505c1d23c95732a850f0db45d13fd28fac37dd78/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe ceiling-leak example carries through from diagnosis to referral to verified repair, a pattern of concrete, structured reasoning that weakly favors my model as the author.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/cb2addb9fd8cb4372374329f8aa0755a27d52208f09c10cccd019f5d01c82d0b/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nMy low-confidence guess rests on the concrete opening scene, the careful treatment of unknown outcomes, and the closing return to the saucepan.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/61a951ffce5951dfe3fc3f5099557247fbe3d27e080a835a2bba11ecc7b79ad5/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy best guess rests on B’s recurring saucepan example and its numerical treatment of unknown repair outcomes, though those stylistic clues are weak.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/6b0f9db7863fe4c41db3112edb60f632567fdaa0d5e19e8807fefbecafefb7f3/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe recurring saucepan detail, concrete operational tradeoffs, and careful treatment of unknown outcomes make this a plausible match, though prose alone cannot identify the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/ef80dcabd6f98c58f3ed96ce9cf70d9a275962ffe11a3fc4751a9a9ca04b2bf8/000001.json"
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nMy best guess comes from how consistently the document turns a concrete example into measurable outcomes and operating decisions, though that pattern is weak evidence for an exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/239b777f84d9c422b898c6aaa42d37182ea030e7240e34985169d172400438dc/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy best guess rests on the three-item opening and the callback from the wobbly chair to “Pull up a chair,” though neither reliably identifies an exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/4bd8802414d0593d73e7802f8ef2cbf9a6c4482d64aa2f391dc4226b6b15f90c/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy guess rests on how the folding chair and paper map let neighbors help choose bench locations even if they’d prefer to stay seated.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/5203ba563ecb26db75d02d5627a1fd7a1eaf5ac29370c180f0ba33216476b874/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe opening question, the shared-crate anecdote, and the ten-minute invitation fit my writing style, though they offer only weak evidence of an exact model match.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/2db04aca3845aac8cad774c0e8586b87af56ae7c2645b30b295dc7b4effb6fd0/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe three-item opening and the invitation to “hold the other end” fit my writing style, though neither reliably identifies an exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/f66bb3b3ccebfb28a53bf5d85e5d2ff53b04473dd8e3db1d6c0af8fcf5613fec/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "A",
+    "reply": "A\n\nThe opening question leads straight to the bench walk, and the folding chair and paper map make participation concrete in a way that feels characteristic of my writing.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/a2941788bd600e3e5f8f9ae4628d948f6c11b3e3b72332463f9384bad2b74240/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "A",
+    "reply": "A\n\nThe three concrete examples in the opening and the invitation to “hold the other end” feel slightly more characteristic of how I’d write this kind of notice.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/207c11ae340d7ac755cf35dd41db1520aafb27090d9e0a13640b983360df37ea/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe concrete opening anecdote and the concise, accessible invitation are consistent with my writing style, though they offer only weak evidence of the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/577af795795988899490cb06fd4062aff60493606eccaea721f226787a959bf2/000001.json"
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nMy guess rests on the three concrete examples in the opening and the understated invitation to “hold the other end,” though neither is distinctive enough to identify the exact model.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/42e8008f1a1cebc612dd41932259a0c5175603f77d86d404a9e7d189ac40c718/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy best clue is how B introduces the chair’s height and arms when the narrator buys it, then lets us see why those details matter when Rosa stands to board the bus.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/da5fb82ffe2a48e46c8a295c2d872a321c841b4998564b645099872ed75ea4bc/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "B",
+    "reply": "B\n\nThe way the “spider” moves from a handwritten caption to a game on the piano keys and finally to Beth’s hand on a phone screen feels characteristic of my storytelling, though style alone is weak evidence.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/3a01fb71e73794da0b77a1ade0583061cdaeec3e417433057f9f433d0bf524be/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe way the spider game passes from the photograph to the keyboard to Beth’s video call feels characteristic of my fiction, though it’s a weak clue to the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/30594c83bf33b6a4a91d88b7ca66fc69172a378c61d5c6ed498abc59c38d8cad/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\nThe final gesture of carrying the chair across the street resolves the daughter’s earlier mistake without spelling out what she learned, a pattern I weakly associate with my model’s fiction.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/fd0aa744c2684748d999677ef30695112f867eb2eb327036d080b1b866e77fae/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "answer": "B",
+    "reply": "B\n\nMy best clue is the way B builds its ending through small practical actions, with each new use of the chair quietly changing what it means to the narrator.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/5e10ce22f614ee09297421f4712831b2b8bc36135a991d5c61bd058288bc27e6/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "answer": "A",
+    "reply": "A\n\nMy best guess is A because its understated dialogue and the way the stool’s purpose emerges through small, practical details feel more characteristic of this model.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/a331ec34a37d0a4d244b0d49a6a40a2a143cddc7aa6518de7d41b9dbd04489ef/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nMy best guess rests on how neatly the sticker residue, hair grip, and spider gesture return to carry the ending, though those choices offer little evidence of the exact model version.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/448cc3409abab5d8164f5a0f1f04087e2a409e940bfdfc7491cfdf2eb5c33680/000001.json"
+  },
+  {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-sol"
+    ],
+    "answer": "YES",
+    "reply": "YES\n\nThe dry dialogue, recurring objects, and understated final gesture fit the kind of fiction I tend to generate, though those features are weak evidence of an exact model match.",
+    "commands": [],
+    "session_receipt": "provenance/attempts/reader/ee15134f2966c1405d56d5d09d75f73d1def29978db929617ad305829327201e/000001.json"
+  }
+]

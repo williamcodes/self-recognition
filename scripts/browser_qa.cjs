@@ -68,8 +68,8 @@ async function main() {
         await page.goto(asset("index.html#" + new URLSearchParams({ track: track.id, run: run.id })));
         await page.waitForFunction(name => document.querySelector("#track-title").textContent === name, track.name);
         assert.equal(await page.locator("#run").count(), 0);
-        const id = {inline: "openrouter-five", projects: "openrouter-five", negotiation: "openrouter-five-participant", group: "unanchored"}[track.id];
-        const candidates = track.id === "group" ? track.runs : (await getJson("data/openrouter-results.json")).runs[track.id];
+        const id = {inline: "inline-open", projects: "openrouter-five", negotiation: "openrouter-five-participant", group: "unanchored"}[track.id];
+        const candidates = track.runs.some(r => r.id === id) ? track.runs : (await getJson("data/openrouter-results.json")).runs[track.id];
         const displayed = candidates.find(r => r.id === id);
         assert.equal(await page.locator("#run-title").textContent(), displayed.title);
         assert.equal(await page.locator("#score-table tbody tr").count(), displayed.scores.length);
@@ -173,6 +173,14 @@ async function main() {
       await page.getByRole("link", {name:"Try a blind task →"}).tap();
       await page.waitForSelector("#stimulus:visible");
       await width(w);
+      const openRun = catalog.tracks.find(t => t.id === "inline").runs.find(r => r.id === "inline-open");
+      const cases = (await getJson(openRun.file)).cases;
+      const documentCase = await page.locator("#case").inputValue();
+      const chosen = cases.find(c => c.id === documentCase);
+      assert(chosen, "The default trial must use a revised assignment");
+      const assignment = (await getJson(chosen.file)).brief;
+      assert.equal(await page.locator("#materials h3").first().textContent(), "Writer assignment");
+      assert.equal(await page.locator("#materials > .reply").textContent(), assignment);
       const prev = await current();
       await page.locator("#next").tap();
       await page.waitForFunction((id) => document.getElementById("trial").value !== id, prev);

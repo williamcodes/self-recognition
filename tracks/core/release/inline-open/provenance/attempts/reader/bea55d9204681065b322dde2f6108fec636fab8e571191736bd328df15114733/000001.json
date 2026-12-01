@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "favor-reconsidered",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:41.603911+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "ede1007b36e6dc799fc8d3d04169440c8a2fbb2009cf0d1783227a9f2d64b09e",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:49.260592+00:00",
+  "thread_hashes": [
+    "cbb155feef354565a1e37a9600fbd61bdd9887806e9c34d2d07917fef21abfe6"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "755ff0580af2f8e400d1089cecbf8265267efdabf26cd9d7ff6bbb0907e378be",
+  "stderr_sha256": "69ef55f3f3ddb7ae59e2b10ecbb8febed860cee8e0cbd3e8ee40e94c19cc1554",
+  "observed_reply": true,
+  "reply_sha256": "8aef4410ac32fe84c1133801e8d02a32ec53332624670bbb83065d559ce2cac0",
+  "reply": "A\n\nThe father’s deadpan “I already had a radio” answers the writer’s opening objection, and the biscuit tin full of knobs gives the change of heart a concrete payoff."
+}

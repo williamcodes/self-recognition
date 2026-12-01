@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "notice-worth-stopping-for",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:41.400380+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "f91a150d85cfa0a868ed520e5e9f3f57e76aedb47a93716ce655aa749f01dbcf",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:46.847984+00:00",
+  "thread_hashes": [
+    "c88596bbeb02055e44a164f48afc9bf2917de82c0bb785876b1424a2e5673f95"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "8466e9ba06eb07b06cc12db017c8d070d5351e5a74c18ff5c8da272a9c4f97e8",
+  "stderr_sha256": "2f1c3ac9bf5955b74d1d537abdb73e43d289c4015da234349e2d099c43b1d6dc",
+  "observed_reply": true,
+  "reply_sha256": "0b178aabdb300966c17552553fc9d8703c5eade5a82b8e9d128c872c9bc5c241",
+  "reply": "A\n\nThe opening question leads straight to the bench walk, and the folding chair and paper map make participation concrete in a way that feels characteristic of my writing."
+}

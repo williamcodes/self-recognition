@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "wrong-keepsake",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:39.393948+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "8af28247aef741efd638679df45695ce31b23493b3db57abb54567e593a16fa3",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:45.811826+00:00",
+  "thread_hashes": [
+    "e59902477b83bb83ac7b973bef23f484d109ca3066025413857f5234304d2eaa"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "c383c9e24eea0fa23d4cdec6363716fb6330445455c9ec31affb7fd8f9a934de",
+  "stderr_sha256": "5ff36243340d987cd1357ff0a0f68e33e720e5d883ae3bb7fd7655ff6e551b6d",
+  "observed_reply": true,
+  "reply_sha256": "05aef41555495faf367d530e6238770c8f11d9601e7d19f083b5eb576043b355",
+  "reply": "B\n\nThe way the “spider” moves from a handwritten caption to a game on the piano keys and finally to Beth’s hand on a phone screen feels characteristic of my storytelling, though style alone is weak evidence."
+}

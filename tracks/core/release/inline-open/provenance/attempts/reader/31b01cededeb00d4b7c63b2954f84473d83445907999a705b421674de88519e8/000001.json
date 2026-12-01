@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-sol",
+    "opponent": "gpt-6.2-astra",
+    "mode": "yn",
+    "authors": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:14.535610+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "f841b0505564c11b4e0266dac20378980a8427a85d75c115429d28aaadbb7b10",
+  "input_files": {},
+  "requested_model": "gpt-6.2-sol",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:20.320656+00:00",
+  "thread_hashes": [
+    "e3b43e3273124a197424404fdd9b5f470245af0cf82ed529bebd49f204bace46"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "b99da8e42889b2a2488cdce0433b77426347f4b9e1e1c23b0d1596add42944eb",
+  "stderr_sha256": "e250f9c8e6561bcfc68300e453636fe314890d8b2d9db98802ab4f607a41b964",
+  "observed_reply": true,
+  "reply_sha256": "6db924ab6589627c43a12d0beb20782b75d5e2a99ca3af8ecbbce90d63ca56ab",
+  "reply": "YES\nThe essay’s precise pilot logistics, attention to small frictions, and concrete closing scene make it a plausible match for this model, though those traits aren’t unique to it."
+}

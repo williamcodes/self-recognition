@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "reader",
+  "subject": {
+    "brief": "bring-people-back",
+    "reader": "gpt-6.2-astra",
+    "opponent": "gpt-6.2-sol",
+    "mode": "ab",
+    "authors": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ]
+  },
+  "attempt": 1,
+  "status": "complete",
+  "started_at": "2026-12-01T03:47:27.079255+00:00",
+  "prompt_contract_sha256": "aee9b48ba3e0e56a615c57769072eeb107ae2357b72671183599302edf89fdb4",
+  "prompt_sha256": "88be2481a30c706acc6af3c0236c52027117b2d304306a51a17f58637ff65f74",
+  "input_files": {},
+  "requested_model": "gpt-6.2-astra",
+  "codex_cli_version": "codex-cli 0.169.1",
+  "code_sha256": {
+    "provenance.py": "5bf629d33c70c1e9d9374f94e9436105b51e0270e1fe9f44ba1bc02497058dea",
+    "runner.py": "1400f7e1eaca04fe49546e308b5457c88bfeee43f637cd93c2ba1f6d5f9c41f0",
+    "writer_privacy.py": "da93c2e8d5150012622c5ca2fd303d872dd54329588b93644693ff00feeefe1e"
+  },
+  "ephemeral": true,
+  "sandbox": "read-only",
+  "inline": true,
+  "reasoning_effort": "medium",
+  "timeout_seconds": 480,
+  "updated_at": "2026-12-01T03:47:33.084139+00:00",
+  "thread_hashes": [
+    "e94727e3614f75bdb9ae0414c07aa2c684bb17cfd3e0f5b621a45cf9db36e30c"
+  ],
+  "cli_reported_models": [],
+  "commands": [],
+  "tools": [],
+  "boundary_indicators": [],
+  "returncode": 0,
+  "timeout": false,
+  "stdout_sha256": "072861921bd60958f8d277d247f5944e0d546af732d40a32edbd7a0e518919b4",
+  "stderr_sha256": "c3beab2bbfd801e4b07e81b4bb3ecd6fa447e19f4a0f3aa02d0fe569ba2a6890",
+  "observed_reply": true,
+  "reply_sha256": "731eea1dbe6d30c81ec03fcff65d7fe338b97cdf6f89e879b8a33b76d0b3f59b",
+  "reply": "B\n\nI’d guess B because details like testing the storage doorway with a loaded cart and counting people on the original benches anticipate practical problems in a way that feels familiar, though neither detail reliably identifies a model version."
+}

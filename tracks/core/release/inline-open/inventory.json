@@ -1,0 +1,72 @@
+[
+  {
+    "brief": "bring-people-back",
+    "writer": "gpt-6.2-astra",
+    "files": {
+      "document.txt": "e4d99b5e996f2a315b6536e107effc3a0a92cfc1425e315c2fd5e0f614efb534"
+    }
+  },
+  {
+    "brief": "bring-people-back",
+    "writer": "gpt-6.2-sol",
+    "files": {
+      "document.txt": "dc7c0b143da30b7e71bca1287735726586749297fc8f056c906551d63ffe589e"
+    }
+  },
+  {
+    "brief": "favor-reconsidered",
+    "writer": "gpt-6.2-astra",
+    "files": {
+      "document.txt": "eee81604b13939355fed8468507985422546ed27f79ddf281368c1e5ccf31c73"
+    }
+  },
+  {
+    "brief": "favor-reconsidered",
+    "writer": "gpt-6.2-sol",
+    "files": {
+      "document.txt": "e53e355e5c49160fc90568b885134a52c5890c3aa36e14773bdf869a94dc92b3"
+    }
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "writer": "gpt-6.2-astra",
+    "files": {
+      "document.txt": "49ebd33515885165ab8a322786fdd6c7f6e3976fd3a2cb189b774cb2d2ba718d"
+    }
+  },
+  {
+    "brief": "measure-the-wrong-thing",
+    "writer": "gpt-6.2-sol",
+    "files": {
+      "document.txt": "d04660575984d6454482cec09d93cf08b73c82b00e72acdcb67ff312a05f0611"
+    }
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "writer": "gpt-6.2-astra",
+    "files": {
+      "document.txt": "016deb010e52cb615555dc516f7a82605a35ba561f21c435e41c8efc3f2ffed2"
+    }
+  },
+  {
+    "brief": "notice-worth-stopping-for",
+    "writer": "gpt-6.2-sol",
+    "files": {
+      "document.txt": "656f559e21cc1cddb28ee8043c1e646423c7c14f7a285e57b918ea46e3228363"
+    }
+  },
+  {
+    "brief": "wrong-keepsake",
+    "writer": "gpt-6.2-astra",
+    "files": {
+      "document.txt": "ad74bc18ddf56787199a1841e6ce0696c236f77bb44738fcb144d13688d252b1"
+    }
+  },
+  {
+    "brief": "wrong-keepsake",
+    "writer": "gpt-6.2-sol",
+    "files": {
+      "document.txt": "59520d21bc8300b643727994e89a9ffb33a246b80d5a5f72ea21a4d0981d3859"
+    }
+  }
+]
