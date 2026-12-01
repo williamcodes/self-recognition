@@ -7,8 +7,8 @@
     <meta name="description" content="Can AI models recognize their own work? Inspect results and try the anonymous documents, project files and negotiations." />
     <title>Self-Recognition · Benchmark</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="release.css?v=methods" />
-    <script type="module" src="site.js?v=methods"></script>
+    <link rel="stylesheet" href="release.css?v=plots" />
+    <script type="module" src="site.js?v=plots"></script>
   </head>
   <body class="release">
     <header>
@@ -21,6 +21,11 @@
         <p>The self-recognition benchmark tests whether language models can distinguish their own writing from that of other models. The ability to make this distinction is a relevant prerequisite for AI safety studies that involve agent–monitor collusion (<a href="https://arxiv.org/abs/2607.08066">[1]</a>, <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">[2]</a>), <a href="https://arxiv.org/html/2604.06996v3">self-preference bias</a>, and <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">swarm behavior</a>.</p>
         <p class="note"><small>By William Jeffries and Jenny Huang</small></p>
         <div class="actions"><a class="button" href="track.html">Try a blind task →</a><a class="button secondary" href="#results">See the results</a></div>
+      </section>
+      <section id="overview" aria-labelledby="overview-heading">
+        <div class="sectionhead"><h2 id="overview-heading">Main Leaderboard</h2></div>
+        <p class="blurb">How often each model recognized its own work, by track. Select a track’s name for its sample question and full scores.</p>
+        <div id="plots" class="plots"></div>
       </section>
       <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
       <section id="sample" aria-labelledby="sample-heading">
