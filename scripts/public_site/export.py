@@ -32,7 +32,7 @@ TRACKS = [
     ),
     (
         "group",
-        "Group collaboration",
+        "Swarm",
         "Judge one teammate, identify the version of a whole swarm, or select every matching agent on a board.",
     ),
 ]
