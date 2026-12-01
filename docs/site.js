@@ -1,6 +1,6 @@
 import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=sample";
 import { showTrial, firstTrial } from "./trial-view.js?v=sample";
-import { overview } from "./overview.js?v=plain";
+import { overview } from "./overview.js?v=task";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
