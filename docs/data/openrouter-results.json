@@ -1914,7 +1914,7 @@
           ],
           [
             "Writers",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+            "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -3823,7 +3823,7 @@
           ],
           [
             "Writers",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+            "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -5031,7 +5031,7 @@
           ],
           [
             "Writers",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+            "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       },
@@ -5983,7 +5983,7 @@
           ],
           [
             "Writers",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+            "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ]
       }
@@ -7222,7 +7222,7 @@
           ],
           [
             "Writers",
-            "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+            "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
         ],
         "subtype": "Named teammate"
