@@ -4,7 +4,7 @@ import { overview } from "./overview.js?v=plain";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
-  const aggregates = await json("data/openrouter-results.json?v=intervals");
+  const aggregates = await json("data/openrouter-results.json?v=bullets");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
@@ -128,7 +128,14 @@ async function start() {
     }
     wrap.append(table);
     $("score-table").replaceChildren(wrap);
+    $("inference-list").hidden = !run.methods;
+    $("inference-note").hidden = Boolean(run.methods);
     $("inference-note").textContent = run.note;
+    $("inference-list").replaceChildren(...(run.methods || []).map(([label, text]) => {
+      const item = element("li");
+      item.append(element("strong", label + ": "), text);
+      return item;
+    }));
     $("project-tools").hidden = !(track.id === "projects" && run.id === "release");
     $("project-evidence").hidden = $("project-tools").hidden;
     $("typography").hidden = Boolean(run.local) || !(track.id === "group" || (track.id === "negotiation" && run.id.startsWith("cross-family-")));

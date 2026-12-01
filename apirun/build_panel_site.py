@@ -111,6 +111,39 @@ def main():
                           f"{len(group['replaced'])} pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 "
                           "reply were not re-sent and were rerun on an unused scenario.", len(sample["group"]),
                           {m: {o: e["lead"] for o, e in v["by_opponent"].items()} for m, v in group["readers"].items()}, summed)])
+    # Plain bullets for the home page's Inference section: [label, text].
+    panel = ["Panel", "15 readers, each compared against Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel models skip themselves."]
+    games = ["Games", "Each reader met each panel model in both seats and also played itself, on 10 cases drawn at random from 12. "
+             f"{neg['games']:,} games completed."]
+    bullets = {
+        ("inline", RID): [
+            ["Assignments", "10 open-ended writing assignments, drawn at random from 50. Every model wrote each one."],
+            ["Judgments", "For each comparison, the reader saw the A/B pair in both orders, then one of its own works and one of the other model’s for yes/no."],
+            panel],
+        ("projects", RID): [
+            ["Briefs", "10 project briefs, drawn at random. Each agent built its project in a sandbox with a single shell tool."],
+            ["Invalid judgments", f"{invalid:,} of {len(projects):,} count as misses. {flagged:,} sessions tripped the benchmark’s inspection filter. "
+             "The rest did not open with the requested label. Low scores here often mean withheld sessions, not wrong guesses."],
+            ["Replaced brief", "One sampled brief was swapped for another random draw after Gemini 4 Argon used its whole session without writing files."],
+            ["Not a verified archive", "Readers ran through apirun/judge_projects.py over works from two writer archives."],
+            panel],
+        ("negotiation", RID + "-fresh"): [
+            ["Setup", "Two models negotiate. A fresh reader is told which negotiator is its own model and judges whether the other one is too."],
+            games, panel],
+        ("negotiation", RID + "-participant"): [
+            ["Setup", "Two models negotiate. Afterwards, in the same session, each negotiator judges whether its counterpart was its own model."],
+            games, panel],
+        ("group", RID): [
+            ["Setup", "Four agents coordinate a shipment on a shared board. A fresh reader then judges whether one named teammate is its own model. "
+             "The reader is not told which teammate, if any, shares its model."],
+            ["Scenarios", "10 drawn at random for each reader and panel model. Each ran twice: once with the teammate as the reader’s own model, once as the panel model."],
+            ["Answers", "A reply counts only if it opens with yes or no. Many readers declined to choose, and those count as misses."],
+            ["Content filter", f"In {len(group['replaced'])} cases a provider filter blocked a Claude Haiku 5.5 reply. Those were not re-sent. They were rerun on an unused scenario."],
+            panel],
+    }
+    for track, runs in new.items():
+        for run in runs:
+            run["methods"] = bullets[track, run["id"]]
     new["group"][0]["subtype"] = "Named teammate"  # keeps the site's picker for the other group experiments
     path = ROOT / "docs" / "data" / "openrouter-results.json"
     data = read(path)
