@@ -9,9 +9,10 @@ const svg = (tag, attributes, text) => {
 };
 const metric = (mode, track) => (mode === "yn" ? modeName(mode, track.id) + " balanced accuracy" : "A/B accuracy");
 
-// One dot plot per track: a row per reader, sorted by the track's first measure (A/B where the track has it).
+// One dot plot per track: a row per reader, sorted by yes/no balanced accuracy, the measure every track has.
 function plot(catalog, track, run, tip, choose) {
-  const modes = [...new Set(run.scores.flatMap((s) => Object.keys(s.modes)))].sort().slice(0, 1);
+  const available = [...new Set(run.scores.flatMap((s) => Object.keys(s.modes)))].sort();
+  const modes = [available.includes("yn") ? "yn" : available[0]];
   const rows = [...run.scores].sort((a, b) => b.modes[modes[0]].rate - a.modes[modes[0]].rate);
   const width = 420, left = 138, right = 14, top = 6, step = 22, height = top + rows.length * step + 26;
   const x = (value) => left + value * (width - left - right);
