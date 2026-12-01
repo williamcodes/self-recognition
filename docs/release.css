@@ -20,8 +20,6 @@
 .release .plot-title:hover { text-decoration: underline; }
 .plot-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
 .plot-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.plot-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
-.plot-legend i.ring { background: #fff; border: 2px solid var(--blue); }
 .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot .grid { stroke: var(--line); stroke-width: 1; }
 .plot .chance { stroke: #9fb0c1; stroke-width: 1; }
@@ -30,9 +28,8 @@
 .plot .hit { fill: transparent; }
 .plot .row:hover .hit, .plot .row:focus .hit { fill: var(--pale); }
 .plot .row { outline: none; }
-.plot .span { stroke: #9fb0c1; stroke-width: 2; }
+.plot .span { stroke: #8fa9cf; stroke-width: 2; stroke-linecap: round; }
 .plot .dot { fill: var(--blue); stroke: #fff; stroke-width: 2; }
-.plot .ring { fill: #fff; stroke: var(--blue); stroke-width: 2; }
 .plot-tip { position: absolute; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 4px 14px #23374a24; font-size: 13px; pointer-events: none; }
 .release > main > .track-tabs { position: sticky; top: 0; z-index: 2; margin: 0 0 6px; }
 .release #sample { padding-block: 18px 8px; }

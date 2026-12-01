@@ -1,10 +1,10 @@
 import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=sample";
 import { showTrial, firstTrial } from "./trial-view.js?v=sample";
-import { overview } from "./overview.js?v=plots";
+import { overview } from "./overview.js?v=intervals";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
-  const aggregates = await json("data/openrouter-results.json?v=methods");
+  const aggregates = await json("data/openrouter-results.json?v=intervals");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
