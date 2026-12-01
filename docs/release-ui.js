@@ -69,8 +69,8 @@ export function subtypePicker(track, run, selectRun) {
 
 // Maintainers choose the displayed score and the latest run with public trial records.
 export const currentRuns = {
-  inline: { score: "inline-open", trials: "inline-open" },
-  projects: { score: "openrouter-five", trials: "release" },
-  negotiation: { score: "openrouter-five-participant", trials: "cross-family-confirmation-participant" },
-  group: { score: "unanchored", trials: "unanchored" },
+  inline: { score: "openrouter-panel-15", trials: "inline-open" },
+  projects: { score: "openrouter-panel-15", trials: "release" },
+  negotiation: { score: "openrouter-panel-15-participant", trials: "cross-family-confirmation-participant" },
+  group: { score: "openrouter-panel-15", trials: "unanchored" },
 };

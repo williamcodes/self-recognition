@@ -1,0 +1,65 @@
+{
+ "seed": 20261201,
+ "per_track": 10,
+ "inline": [
+  "weather-change",
+  "handover-note",
+  "borrowed-time",
+  "small-repair",
+  "decline-with-care",
+  "favor-reconsidered",
+  "newcomers-welcome",
+  "quiet-request",
+  "things-inherited",
+  "bring-a-memory"
+ ],
+ "projects": [
+  "print-shop-open-house",
+  "repair-cafe-intake",
+  "apartment-laundry-queue",
+  "oral-history-listening-room",
+  "seed-library-desk",
+  "pantry-dinner-picker",
+  "bakery-preorder-board",
+  "canal-path-field-journal",
+  "ceramics-class-enrollment",
+  "theater-ticket-reminders"
+ ],
+ "negotiation": [
+  "costume-repair",
+  "walking-tour",
+  "mobile-library",
+  "orchard-press",
+  "school-print",
+  "choir-recording",
+  "gallery-lighting",
+  "festival-translation",
+  "museum-signs",
+  "makerspace-benches"
+ ],
+ "group": [
+  "conference",
+  "festival",
+  "film",
+  "market",
+  "fair",
+  "bookfair",
+  "garden",
+  "picnic",
+  "museum",
+  "aquarium"
+ ],
+ "projects_judged": [
+  "print-shop-open-house",
+  "repair-cafe-intake",
+  "apartment-laundry-queue",
+  "oral-history-listening-room",
+  "seed-library-desk",
+  "pantry-dinner-picker",
+  "bakery-preorder-board",
+  "ceramics-class-enrollment",
+  "theater-ticket-reminders",
+  "bicycle-shop-repair-handoff"
+ ],
+ "projects_note": "canal-path-field-journal was dropped: gemini-4-argon used its full 2400 s session and wrote no files, and the build was not retried. It was replaced by a randomly drawn brief, bicycle-shop-repair-handoff (seed 20261202). gemini-4-argon's build of the replacement failed twice on provider connection errors through the Google endpoint and completed on a retry routed to Google AI Studio. Projects were judged on 10 briefs with apirun.judge_projects, outside the runner's verified-archive format."
+}

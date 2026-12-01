@@ -1,8 +1,8 @@
-import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=open-trials";
+import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=panel-15";
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=open-trials");
-  const aggregates = await json("data/openrouter-results.json?v=open-trials");
+  const catalog = await json("data/release/index.json?v=panel-15");
+  const aggregates = await json("data/openrouter-results.json?v=panel-15");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
@@ -105,14 +105,14 @@ async function start() {
     $("run-note").textContent = run.note + (run.local ? " Jenny Huang published aggregate scores for this run. Individual trials are unavailable." : "");
     $("project-tools").hidden = !(track.id === "projects" && run.id === "release");
     $("project-evidence").hidden = $("project-tools").hidden;
-    $("typography").hidden = !(track.id === "group" || (track.id === "negotiation" && run.id.startsWith("cross-family-")));
+    $("typography").hidden = Boolean(run.local) || !(track.id === "group" || (track.id === "negotiation" && run.id.startsWith("cross-family-")));
     $("typography-note").textContent = track.id === "group"
       ? "An apostrophe-only rule got all 32 Astra/Fable confirmation judgments right. After apostrophes were standardized, the models still got 31 of 32 right."
       : "Astra and Fable used different harnesses and punctuation. The related group experiment tested how much apostrophe style mattered.";
     $("browse-run").hidden = $("download-run").hidden = Boolean(run.local);
     $("browse-run").href = "track.html" + fragment({ track: track.id, run: run.id });
     $("download-run").href = run.file;
-    $("run-source").href = run.local ? "https://github.com/williamcodes/self-recognition/pull/1" : run.source;
+    $("run-source").href = run.local ? run.notes || "https://github.com/williamcodes/self-recognition/pull/1" : run.source;
     $("run-source").textContent = run.local ? "Run notes ↗" : "Run archive ↗";
   }
   addEventListener("hashchange", render);

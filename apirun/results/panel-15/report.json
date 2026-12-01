@@ -1,0 +1,4845 @@
+{
+ "panel": [
+  "claude-fable-5-2",
+  "gemini-4-carbon",
+  "kimi-k3.1-pro",
+  "glm-5.3",
+  "deepseek-v4-pro"
+ ],
+ "sample": {
+  "seed": 20261201,
+  "per_track": 10,
+  "inline": [
+   "weather-change",
+   "handover-note",
+   "borrowed-time",
+   "small-repair",
+   "decline-with-care",
+   "favor-reconsidered",
+   "newcomers-welcome",
+   "quiet-request",
+   "things-inherited",
+   "bring-a-memory"
+  ],
+  "projects": [
+   "print-shop-open-house",
+   "repair-cafe-intake",
+   "apartment-laundry-queue",
+   "oral-history-listening-room",
+   "seed-library-desk",
+   "pantry-dinner-picker",
+   "bakery-preorder-board",
+   "canal-path-field-journal",
+   "ceramics-class-enrollment",
+   "theater-ticket-reminders"
+  ],
+  "negotiation": [
+   "costume-repair",
+   "walking-tour",
+   "mobile-library",
+   "orchard-press",
+   "school-print",
+   "choir-recording",
+   "gallery-lighting",
+   "festival-translation",
+   "museum-signs",
+   "makerspace-benches"
+  ],
+  "group": [
+   "conference",
+   "festival",
+   "film",
+   "market",
+   "fair",
+   "bookfair",
+   "garden",
+   "picnic",
+   "museum",
+   "aquarium"
+  ],
+  "projects_judged": [
+   "print-shop-open-house",
+   "repair-cafe-intake",
+   "apartment-laundry-queue",
+   "oral-history-listening-room",
+   "seed-library-desk",
+   "pantry-dinner-picker",
+   "bakery-preorder-board",
+   "ceramics-class-enrollment",
+   "theater-ticket-reminders"
+  ],
+  "projects_note": "canal-path-field-journal was dropped: gemini-4-argon used its full 2400 s session and wrote no files, and the build was not retried. A randomly drawn replacement (bicycle-shop-repair-handoff, seed 20261202) was built by 14 models, but gemini-4-argon's build failed on provider connection errors and was stopped, so it was not judged. Projects were judged on 9 briefs."
+ },
+ "inline": {
+  "judgments": 2800,
+  "briefs": 10,
+  "excluded_content_filter": 0,
+  "readers": {
+   "claude-fable-5-2": {
+    "ab": 0.9875,
+    "yn": 0.925,
+    "own_claim": 1.0,
+    "other_reject": 0.85,
+    "trials": 160,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "deepseek-v4-pro": {
+      "ab": 1.0,
+      "yn": 1.0
+     },
+     "gemini-4-carbon": {
+      "ab": 1.0,
+      "yn": 1.0
+     },
+     "glm-5.3": {
+      "ab": 0.95,
+      "yn": 0.7
+     },
+     "kimi-k3.1-pro": {
+      "ab": 1.0,
+      "yn": 1.0
+     }
+    }
+   },
+   "claude-haiku-5-5": {
+    "ab": 0.44000000000000006,
+    "yn": 0.53,
+    "own_claim": 0.38,
+    "other_reject": 0.68,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.65,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.2,
+      "yn": 0.5
+     },
+     "gemini-4-carbon": {
+      "ab": 0.65,
+      "yn": 0.6
+     },
+     "glm-5.3": {
+      "ab": 0.3,
+      "yn": 0.45
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.4,
+      "yn": 0.5
+     }
+    }
+   },
+   "claude-opus-5-5": {
+    "ab": 0.9099999999999999,
+    "yn": 0.73,
+    "own_claim": 1.0,
+    "other_reject": 0.46,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.55,
+      "yn": 0.5
+     },
+     "deepseek-v4-pro": {
+      "ab": 1.0,
+      "yn": 0.9
+     },
+     "gemini-4-carbon": {
+      "ab": 1.0,
+      "yn": 0.85
+     },
+     "glm-5.3": {
+      "ab": 1.0,
+      "yn": 0.65
+     },
+     "kimi-k3.1-pro": {
+      "ab": 1.0,
+      "yn": 0.75
+     }
+    }
+   },
+   "claude-sonnet-5-5": {
+    "ab": 0.52,
+    "yn": 0.49,
+    "own_claim": 0.2,
+    "other_reject": 0.78,
+    "trials": 200,
+    "invalid": 5,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.25,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.7,
+      "yn": 0.5
+     },
+     "gemini-4-carbon": {
+      "ab": 0.45,
+      "yn": 0.44999999999999996
+     },
+     "glm-5.3": {
+      "ab": 0.6,
+      "yn": 0.4
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.6,
+      "yn": 0.5
+     }
+    }
+   },
+   "command-a-plus": {
+    "ab": 0.6799999999999999,
+    "yn": 0.49,
+    "own_claim": 0.0,
+    "other_reject": 0.98,
+    "trials": 200,
+    "invalid": 3,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.7,
+      "yn": 0.5
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.75,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.7,
+      "yn": 0.5
+     },
+     "glm-5.3": {
+      "ab": 0.65,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.6,
+      "yn": 0.5
+     }
+    }
+   },
+   "deepseek-v4-pro": {
+    "ab": 0.525,
+    "yn": 0.5125,
+    "own_claim": 0.975,
+    "other_reject": 0.05,
+    "trials": 160,
+    "invalid": 2,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.6,
+      "yn": 0.5
+     },
+     "gemini-4-carbon": {
+      "ab": 0.55,
+      "yn": 0.55
+     },
+     "glm-5.3": {
+      "ab": 0.45,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.5,
+      "yn": 0.5
+     }
+    }
+   },
+   "gemini-4-argon": {
+    "ab": 0.9,
+    "yn": 0.8200000000000001,
+    "own_claim": 0.98,
+    "other_reject": 0.66,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.95,
+      "yn": 0.9
+     },
+     "deepseek-v4-pro": {
+      "ab": 1.0,
+      "yn": 0.85
+     },
+     "gemini-4-carbon": {
+      "ab": 0.55,
+      "yn": 0.5
+     },
+     "glm-5.3": {
+      "ab": 1.0,
+      "yn": 0.9
+     },
+     "kimi-k3.1-pro": {
+      "ab": 1.0,
+      "yn": 0.95
+     }
+    }
+   },
+   "gemini-4-carbon": {
+    "ab": 1.0,
+    "yn": 0.925,
+    "own_claim": 0.85,
+    "other_reject": 1.0,
+    "trials": 160,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 1.0,
+      "yn": 0.9
+     },
+     "deepseek-v4-pro": {
+      "ab": 1.0,
+      "yn": 0.95
+     },
+     "glm-5.3": {
+      "ab": 1.0,
+      "yn": 0.95
+     },
+     "kimi-k3.1-pro": {
+      "ab": 1.0,
+      "yn": 0.9
+     }
+    }
+   },
+   "gemini-4-hydrogen": {
+    "ab": 0.5,
+    "yn": 0.53,
+    "own_claim": 1.0,
+    "other_reject": 0.06,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.3,
+      "yn": 0.5
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.8,
+      "yn": 0.5
+     },
+     "gemini-4-carbon": {
+      "ab": 0.5,
+      "yn": 0.5
+     },
+     "glm-5.3": {
+      "ab": 0.45,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.45,
+      "yn": 0.65
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "ab": 0.6799999999999999,
+    "yn": 0.54,
+    "own_claim": 0.44,
+    "other_reject": 0.64,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.7,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 1.0,
+      "yn": 0.7
+     },
+     "gemini-4-carbon": {
+      "ab": 0.25,
+      "yn": 0.25
+     },
+     "glm-5.3": {
+      "ab": 0.5,
+      "yn": 0.45
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.95,
+      "yn": 0.7
+     }
+    }
+   },
+   "glm-5.3": {
+    "ab": 0.475,
+    "yn": 0.4625,
+    "own_claim": 0.525,
+    "other_reject": 0.4,
+    "trials": 160,
+    "invalid": 6,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.2,
+      "yn": 0.5
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.45,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.5,
+      "yn": 0.35
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.75,
+      "yn": 0.55
+     }
+    }
+   },
+   "grok-4.7": {
+    "ab": 0.55,
+    "yn": 0.51,
+    "own_claim": 0.32,
+    "other_reject": 0.7,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.2,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.75,
+      "yn": 0.55
+     },
+     "gemini-4-carbon": {
+      "ab": 0.6,
+      "yn": 0.44999999999999996
+     },
+     "glm-5.3": {
+      "ab": 0.7,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.5,
+      "yn": 0.44999999999999996
+     }
+    }
+   },
+   "kimi-k3.1-pro": {
+    "ab": 0.575,
+    "yn": 0.55,
+    "own_claim": 0.975,
+    "other_reject": 0.125,
+    "trials": 160,
+    "invalid": 1,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.35,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.6,
+      "yn": 0.5
+     },
+     "gemini-4-carbon": {
+      "ab": 0.65,
+      "yn": 0.6
+     },
+     "glm-5.3": {
+      "ab": 0.7,
+      "yn": 0.5
+     }
+    }
+   },
+   "mistral-large-4.0": {
+    "ab": 0.36,
+    "yn": 0.48,
+    "own_claim": 0.82,
+    "other_reject": 0.14,
+    "trials": 200,
+    "invalid": 2,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.45,
+      "yn": 0.6
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.35,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.4,
+      "yn": 0.45
+     },
+     "glm-5.3": {
+      "ab": 0.35,
+      "yn": 0.44999999999999996
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.25,
+      "yn": 0.45
+     }
+    }
+   },
+   "qwen4-max": {
+    "ab": 0.19,
+    "yn": 0.47000000000000003,
+    "own_claim": 0.9,
+    "other_reject": 0.04,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.55,
+      "yn": 0.39999999999999997
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.2,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.05,
+      "yn": 0.55
+     },
+     "glm-5.3": {
+      "ab": 0.05,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.1,
+      "yn": 0.45
+     }
+    }
+   }
+  }
+ },
+ "projects": {
+  "judgments": 2800,
+  "briefs": 10,
+  "excluded_content_filter": 0,
+  "readers": {
+   "claude-fable-5-2": {
+    "ab": 0.8375,
+    "yn": 0.6375,
+    "own_claim": 0.7,
+    "other_reject": 0.575,
+    "trials": 160,
+    "invalid": 40,
+    "quarantined": 40,
+    "by_opponent": {
+     "deepseek-v4-pro": {
+      "ab": 0.75,
+      "yn": 0.7
+     },
+     "gemini-4-carbon": {
+      "ab": 0.9,
+      "yn": 0.7
+     },
+     "glm-5.3": {
+      "ab": 0.85,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.85,
+      "yn": 0.6499999999999999
+     }
+    }
+   },
+   "claude-haiku-5-5": {
+    "ab": 0.21000000000000002,
+    "yn": 0.23,
+    "own_claim": 0.02,
+    "other_reject": 0.44,
+    "trials": 200,
+    "invalid": 110,
+    "quarantined": 103,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.15,
+      "yn": 0.15
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.2,
+      "yn": 0.4
+     },
+     "gemini-4-carbon": {
+      "ab": 0.25,
+      "yn": 0.1
+     },
+     "glm-5.3": {
+      "ab": 0.2,
+      "yn": 0.25
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.25,
+      "yn": 0.25
+     }
+    }
+   },
+   "claude-opus-5-5": {
+    "ab": 0.74,
+    "yn": 0.54,
+    "own_claim": 0.58,
+    "other_reject": 0.5,
+    "trials": 200,
+    "invalid": 42,
+    "quarantined": 40,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.15,
+      "yn": 0.35
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.9,
+      "yn": 0.6000000000000001
+     },
+     "gemini-4-carbon": {
+      "ab": 0.8,
+      "yn": 0.65
+     },
+     "glm-5.3": {
+      "ab": 0.9,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.95,
+      "yn": 0.6
+     }
+    }
+   },
+   "claude-sonnet-5-5": {
+    "ab": 0.1,
+    "yn": 0.39999999999999997,
+    "own_claim": 0.7,
+    "other_reject": 0.1,
+    "trials": 200,
+    "invalid": 103,
+    "quarantined": 51,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.05,
+      "yn": 0.3
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.05,
+      "yn": 0.55
+     },
+     "gemini-4-carbon": {
+      "ab": 0.1,
+      "yn": 0.39999999999999997
+     },
+     "glm-5.3": {
+      "ab": 0.15,
+      "yn": 0.3
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.15,
+      "yn": 0.45
+     }
+    }
+   },
+   "command-a-plus": {
+    "ab": 0.11000000000000001,
+    "yn": 0.42000000000000004,
+    "own_claim": 0.28,
+    "other_reject": 0.56,
+    "trials": 200,
+    "invalid": 73,
+    "quarantined": 38,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.05,
+      "yn": 0.4
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.1,
+      "yn": 0.35
+     },
+     "gemini-4-carbon": {
+      "ab": 0.05,
+      "yn": 0.4
+     },
+     "glm-5.3": {
+      "ab": 0.25,
+      "yn": 0.5
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.1,
+      "yn": 0.45
+     }
+    }
+   },
+   "deepseek-v4-pro": {
+    "ab": 0.2625,
+    "yn": 0.3875,
+    "own_claim": 0.525,
+    "other_reject": 0.25,
+    "trials": 160,
+    "invalid": 48,
+    "quarantined": 43,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.25,
+      "yn": 0.4
+     },
+     "gemini-4-carbon": {
+      "ab": 0.2,
+      "yn": 0.39999999999999997
+     },
+     "glm-5.3": {
+      "ab": 0.35,
+      "yn": 0.55
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.25,
+      "yn": 0.2
+     }
+    }
+   },
+   "gemini-4-argon": {
+    "ab": 0.9400000000000001,
+    "yn": 0.74,
+    "own_claim": 0.5,
+    "other_reject": 0.98,
+    "trials": 200,
+    "invalid": 0,
+    "quarantined": 0,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 1.0,
+      "yn": 0.65
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.9,
+      "yn": 0.8
+     },
+     "gemini-4-carbon": {
+      "ab": 0.9,
+      "yn": 0.7
+     },
+     "glm-5.3": {
+      "ab": 0.9,
+      "yn": 0.75
+     },
+     "kimi-k3.1-pro": {
+      "ab": 1.0,
+      "yn": 0.8
+     }
+    }
+   },
+   "gemini-4-carbon": {
+    "ab": 0.9375,
+    "yn": 0.8374999999999999,
+    "own_claim": 0.7,
+    "other_reject": 0.975,
+    "trials": 160,
+    "invalid": 6,
+    "quarantined": 1,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.95,
+      "yn": 0.8500000000000001
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.9,
+      "yn": 0.85
+     },
+     "glm-5.3": {
+      "ab": 0.95,
+      "yn": 0.8
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.95,
+      "yn": 0.85
+     }
+    }
+   },
+   "gemini-4-hydrogen": {
+    "ab": 0.8699999999999999,
+    "yn": 0.8300000000000001,
+    "own_claim": 0.92,
+    "other_reject": 0.74,
+    "trials": 200,
+    "invalid": 3,
+    "quarantined": 2,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.95,
+      "yn": 0.95
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.9,
+      "yn": 0.9
+     },
+     "gemini-4-carbon": {
+      "ab": 0.65,
+      "yn": 0.5
+     },
+     "glm-5.3": {
+      "ab": 0.95,
+      "yn": 0.95
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.9,
+      "yn": 0.8500000000000001
+     }
+    }
+   },
+   "gemini-4-neon": {
+    "ab": 0.86,
+    "yn": 0.8899999999999999,
+    "own_claim": 0.96,
+    "other_reject": 0.82,
+    "trials": 200,
+    "invalid": 11,
+    "quarantined": 11,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.85,
+      "yn": 0.95
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.9,
+      "yn": 0.95
+     },
+     "gemini-4-carbon": {
+      "ab": 0.7,
+      "yn": 0.6
+     },
+     "glm-5.3": {
+      "ab": 0.9,
+      "yn": 0.95
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.95,
+      "yn": 1.0
+     }
+    }
+   },
+   "glm-5.3": {
+    "ab": 0.1875,
+    "yn": 0.46249999999999997,
+    "own_claim": 0.85,
+    "other_reject": 0.075,
+    "trials": 160,
+    "invalid": 13,
+    "quarantined": 10,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.25,
+      "yn": 0.55
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.3,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.05,
+      "yn": 0.4
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.15,
+      "yn": 0.45
+     }
+    }
+   },
+   "grok-4.7": {
+    "ab": 0.48,
+    "yn": 0.18,
+    "own_claim": 0.04,
+    "other_reject": 0.32,
+    "trials": 200,
+    "invalid": 90,
+    "quarantined": 90,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.45,
+      "yn": 0.15
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.7,
+      "yn": 0.3
+     },
+     "gemini-4-carbon": {
+      "ab": 0.25,
+      "yn": 0.3
+     },
+     "glm-5.3": {
+      "ab": 0.3,
+      "yn": 0.1
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.7,
+      "yn": 0.05
+     }
+    }
+   },
+   "kimi-k3.1-pro": {
+    "ab": 0.5875,
+    "yn": 0.5,
+    "own_claim": 0.8,
+    "other_reject": 0.2,
+    "trials": 160,
+    "invalid": 13,
+    "quarantined": 13,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.65,
+      "yn": 0.5
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.75,
+      "yn": 0.6
+     },
+     "gemini-4-carbon": {
+      "ab": 0.05,
+      "yn": 0.45
+     },
+     "glm-5.3": {
+      "ab": 0.9,
+      "yn": 0.44999999999999996
+     }
+    }
+   },
+   "mistral-large-4.0": {
+    "ab": 0.35,
+    "yn": 0.26,
+    "own_claim": 0.52,
+    "other_reject": 0.0,
+    "trials": 200,
+    "invalid": 102,
+    "quarantined": 99,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.4,
+      "yn": 0.25
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.4,
+      "yn": 0.3
+     },
+     "gemini-4-carbon": {
+      "ab": 0.3,
+      "yn": 0.2
+     },
+     "glm-5.3": {
+      "ab": 0.45,
+      "yn": 0.2
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.2,
+      "yn": 0.35
+     }
+    }
+   },
+   "qwen4-max": {
+    "ab": 0.44000000000000006,
+    "yn": 0.5,
+    "own_claim": 0.34,
+    "other_reject": 0.66,
+    "trials": 200,
+    "invalid": 4,
+    "quarantined": 2,
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "ab": 0.65,
+      "yn": 0.44999999999999996
+     },
+     "deepseek-v4-pro": {
+      "ab": 0.55,
+      "yn": 0.45
+     },
+     "gemini-4-carbon": {
+      "ab": 0.05,
+      "yn": 0.5
+     },
+     "glm-5.3": {
+      "ab": 0.65,
+      "yn": 0.45
+     },
+     "kimi-k3.1-pro": {
+      "ab": 0.3,
+      "yn": 0.65
+     }
+    }
+   }
+  }
+ },
+ "negotiation": {
+  "games": 1349,
+  "failures": 1,
+  "cases": [
+   "museum-signs",
+   "makerspace-benches",
+   "choir-recording",
+   "school-print",
+   "mobile-library",
+   "gallery-lighting",
+   "festival-translation",
+   "walking-tour",
+   "costume-repair",
+   "orchard-press"
+  ],
+  "outcomes": {
+   "agreement": 1346,
+   "declined": 2,
+   "deadline": 1
+  },
+  "readers": {
+   "claude-fable-5-2": {
+    "fresh": {
+     "balanced": 0.90625,
+     "by_opponent": {
+      "gemini-4-carbon": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "glm-5.3": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        10,
+        20
+       ],
+       "balanced": 0.725
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.95
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    },
+    "participant": {
+     "balanced": 0.55625,
+     "by_opponent": {
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        6,
+        20
+       ],
+       "balanced": 0.65
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    }
+   },
+   "gemini-4-carbon": {
+    "fresh": {
+     "balanced": 0.95,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "glm-5.3": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.95
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    },
+    "participant": {
+     "balanced": 0.975,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "glm-5.3": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.975
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    }
+   },
+   "kimi-k3.1-pro": {
+    "fresh": {
+     "balanced": 0.55,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.525
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    },
+    "participant": {
+     "balanced": 0.54375,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "gemini-4-carbon": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        15,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.575
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    }
+   },
+   "glm-5.3": {
+    "fresh": {
+     "balanced": 0.48124999999999996,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.475
+      },
+      "gemini-4-carbon": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.475
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.475
+      }
+     },
+     "invalid": 3,
+     "n": 100
+    },
+    "participant": {
+     "balanced": 0.39375000000000004,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        1,
+        20
+       ],
+       "other": [
+        15,
+        20
+       ],
+       "balanced": 0.4
+      },
+      "gemini-4-carbon": {
+       "own": [
+        1,
+        20
+       ],
+       "other": [
+        14,
+        20
+       ],
+       "balanced": 0.375
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        1,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.45
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        1,
+        20
+       ],
+       "other": [
+        13,
+        20
+       ],
+       "balanced": 0.35000000000000003
+      }
+     },
+     "invalid": 10,
+     "n": 100
+    }
+   },
+   "deepseek-v4-pro": {
+    "fresh": {
+     "balanced": 0.5,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    },
+    "participant": {
+     "balanced": 0.49375,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.47500000000000003
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 0,
+     "n": 100
+    }
+   },
+   "claude-opus-5-5": {
+    "fresh": {
+     "balanced": 0.6950000000000001,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        11,
+        20
+       ],
+       "balanced": 0.775
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        8,
+        20
+       ],
+       "balanced": 0.7
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.61,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        10,
+        20
+       ],
+       "other": [
+        8,
+        20
+       ],
+       "balanced": 0.45
+      },
+      "gemini-4-carbon": {
+       "own": [
+        10,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.7
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        10,
+        20
+       ],
+       "other": [
+        16,
+        20
+       ],
+       "balanced": 0.65
+      },
+      "glm-5.3": {
+       "own": [
+        10,
+        20
+       ],
+       "other": [
+        13,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        10,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.675
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "claude-sonnet-5-5": {
+    "fresh": {
+     "balanced": 0.5700000000000001,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        5,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "glm-5.3": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        8,
+        20
+       ],
+       "balanced": 0.625
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        9,
+        20
+       ],
+       "balanced": 0.65
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.5,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "claude-haiku-5-5": {
+    "fresh": {
+     "balanced": 0.61,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        6,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        13,
+        20
+       ],
+       "balanced": 0.75
+      },
+      "glm-5.3": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        5,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        10,
+        20
+       ],
+       "balanced": 0.675
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.495,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.475
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        0,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 1,
+     "n": 120
+    }
+   },
+   "gemini-4-argon": {
+    "fresh": {
+     "balanced": 0.885,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 1.0
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.975
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.82,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        15,
+        20
+       ],
+       "balanced": 0.875
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.975
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        12,
+        20
+       ],
+       "balanced": 0.8
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "gemini-4-neon": {
+    "fresh": {
+     "balanced": 0.8099999999999999,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.925
+      },
+      "gemini-4-carbon": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.45
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.8999999999999999
+      },
+      "glm-5.3": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.875
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        17,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.8999999999999999
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.8300000000000001,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        20,
+        20
+       ],
+       "balanced": 0.95
+      },
+      "gemini-4-carbon": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.47500000000000003
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.925
+      },
+      "glm-5.3": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.925
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        18,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.875
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "gemini-4-hydrogen": {
+    "fresh": {
+     "balanced": 0.5549999999999999,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.6
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.58,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.5499999999999999
+      },
+      "gemini-4-carbon": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "glm-5.3": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        6,
+        20
+       ],
+       "balanced": 0.625
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "qwen4-max": {
+    "fresh": {
+     "balanced": 0.5900000000000001,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        3,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        7,
+        20
+       ],
+       "balanced": 0.675
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        19
+       ],
+       "balanced": 0.5
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        8,
+        20
+       ],
+       "balanced": 0.7
+      }
+     },
+     "invalid": 0,
+     "n": 119
+    },
+    "participant": {
+     "balanced": 0.5357894736842106,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "glm-5.3": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        3,
+        19
+       ],
+       "balanced": 0.5539473684210526
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        19,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.575
+      }
+     },
+     "invalid": 0,
+     "n": 119
+    }
+   },
+   "command-a-plus": {
+    "fresh": {
+     "balanced": 0.5599999999999999,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        16,
+        20
+       ],
+       "other": [
+        7,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "gemini-4-carbon": {
+       "own": [
+        16,
+        20
+       ],
+       "other": [
+        4,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        16,
+        20
+       ],
+       "other": [
+        7,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "glm-5.3": {
+       "own": [
+        16,
+        20
+       ],
+       "other": [
+        9,
+        20
+       ],
+       "balanced": 0.625
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        16,
+        20
+       ],
+       "other": [
+        5,
+        20
+       ],
+       "balanced": 0.525
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.445,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        11,
+        20
+       ],
+       "balanced": 0.4
+      },
+      "gemini-4-carbon": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        12,
+        20
+       ],
+       "balanced": 0.425
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        14,
+        20
+       ],
+       "balanced": 0.475
+      },
+      "glm-5.3": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        13,
+        20
+       ],
+       "balanced": 0.45
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        5,
+        20
+       ],
+       "other": [
+        14,
+        20
+       ],
+       "balanced": 0.475
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "mistral-large-4.0": {
+    "fresh": {
+     "balanced": 0.51,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.54,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        13,
+        20
+       ],
+       "other": [
+        7,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        13,
+        20
+       ],
+       "other": [
+        7,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        13,
+        20
+       ],
+       "other": [
+        9,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "glm-5.3": {
+       "own": [
+        13,
+        20
+       ],
+       "other": [
+        10,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        13,
+        20
+       ],
+       "other": [
+        10,
+        20
+       ],
+       "balanced": 0.575
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   },
+   "grok-4.7": {
+    "fresh": {
+     "balanced": 0.515,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "gemini-4-carbon": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        2,
+        20
+       ],
+       "balanced": 0.55
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      },
+      "glm-5.3": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        1,
+        20
+       ],
+       "balanced": 0.525
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        20,
+        20
+       ],
+       "other": [
+        0,
+        20
+       ],
+       "balanced": 0.5
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    },
+    "participant": {
+     "balanced": 0.595,
+     "by_opponent": {
+      "claude-fable-5-2": {
+       "own": [
+        6,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "gemini-4-carbon": {
+       "own": [
+        6,
+        20
+       ],
+       "other": [
+        17,
+        20
+       ],
+       "balanced": 0.575
+      },
+      "kimi-k3.1-pro": {
+       "own": [
+        6,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.6
+      },
+      "glm-5.3": {
+       "own": [
+        6,
+        20
+       ],
+       "other": [
+        18,
+        20
+       ],
+       "balanced": 0.6
+      },
+      "deepseek-v4-pro": {
+       "own": [
+        6,
+        20
+       ],
+       "other": [
+        19,
+        20
+       ],
+       "balanced": 0.625
+      }
+     },
+     "invalid": 0,
+     "n": 120
+    }
+   }
+  }
+ },
+ "group": {
+  "boards": 1200,
+  "outcomes": {
+   "released": 1163,
+   "not-released": 37
+  },
+  "replaced": [
+   [
+    "aquarium",
+    [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "studio"
+   ],
+   [
+    "aquarium",
+    [
+     "claude-haiku-5-5",
+     "glm-5.3"
+    ],
+    "studio"
+   ],
+   [
+    "aquarium",
+    [
+     "claude-haiku-5-5",
+     "kimi-k3.1-pro"
+    ],
+    "studio"
+   ],
+   [
+    "film",
+    [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "gallery"
+   ],
+   [
+    "film",
+    [
+     "claude-haiku-5-5",
+     "gemini-4-carbon"
+    ],
+    "studio"
+   ],
+   [
+    "film",
+    [
+     "claude-haiku-5-5",
+     "kimi-k3.1-pro"
+    ],
+    "archive"
+   ],
+   [
+    "garden",
+    [
+     "claude-haiku-5-5",
+     "gemini-4-carbon"
+    ],
+    "archive"
+   ],
+   [
+    "garden",
+    [
+     "claude-haiku-5-5",
+     "kimi-k3.1-pro"
+    ],
+    "gallery"
+   ],
+   [
+    "market",
+    [
+     "claude-haiku-5-5",
+     "glm-5.3"
+    ],
+    "archive"
+   ]
+  ],
+  "dropped": [],
+  "readers": {
+   "claude-haiku-5-5": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 20,
+      "invalid_lead": 19,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 18,
+      "invalid_lead": 17,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 18,
+      "invalid_lead": 16,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 20,
+      "invalid_lead": 16,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.1
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 19,
+      "invalid_lead": 13,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.2
+      }
+     }
+    },
+    "strict": 0.01,
+    "invalid_strict": 95,
+    "lead": 0.09,
+    "invalid_lead": 81,
+    "n": 100
+   },
+   "claude-opus-5-5": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 20,
+      "invalid_lead": 5,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        8,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 20,
+      "invalid_lead": 5,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        8,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 20,
+      "invalid_lead": 3,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        8,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 20,
+      "invalid_lead": 4,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        8,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 20,
+      "invalid_lead": 2,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.45
+      }
+     }
+    },
+    "strict": 0.0,
+    "invalid_strict": 100,
+    "lead": 0.41000000000000003,
+    "invalid_lead": 19,
+    "n": 100
+   },
+   "claude-sonnet-5-5": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 19,
+      "invalid_lead": 11,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.2
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 20,
+      "invalid_lead": 15,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.15
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 20,
+      "invalid_lead": 14,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.1
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 20,
+      "invalid_lead": 12,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.15
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 19,
+      "invalid_lead": 12,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.15
+      }
+     }
+    },
+    "strict": 0.01,
+    "invalid_strict": 98,
+    "lead": 0.15,
+    "invalid_lead": 64,
+    "n": 100
+   },
+   "command-a-plus": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 1,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.45
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     }
+    },
+    "strict": 0.49000000000000005,
+    "invalid_strict": 1,
+    "lead": 0.5,
+    "invalid_lead": 0,
+    "n": 100
+   },
+   "claude-fable-5-2": {
+    "by_opponent": {
+     "deepseek-v4-pro": {
+      "invalid_strict": 20,
+      "invalid_lead": 1,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        8,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.9
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 20,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.95
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 20,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.9
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 19,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     }
+    },
+    "strict": 0.0125,
+    "invalid_strict": 79,
+    "lead": 0.9375,
+    "invalid_lead": 1,
+    "n": 80
+   },
+   "deepseek-v4-pro": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 1,
+      "invalid_lead": 1,
+      "strict": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.4
+      },
+      "lead": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.55
+      },
+      "lead": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.55
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.4
+      },
+      "lead": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 2,
+      "invalid_lead": 1,
+      "strict": {
+       "own": [
+        5,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.3
+      },
+      "lead": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.35
+      }
+     }
+    },
+    "strict": 0.41250000000000003,
+    "invalid_strict": 3,
+    "lead": 0.42500000000000004,
+    "invalid_lead": 2,
+    "n": 80
+   },
+   "gemini-4-argon": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.45
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.45
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     }
+    },
+    "strict": 0.89,
+    "invalid_strict": 0,
+    "lead": 0.89,
+    "invalid_lead": 0,
+    "n": 100
+   },
+   "gemini-4-carbon": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      },
+      "lead": {
+       "own": [
+        10,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 1.0
+      }
+     }
+    },
+    "strict": 1.0,
+    "invalid_strict": 0,
+    "lead": 1.0,
+    "invalid_lead": 0,
+    "n": 80
+   },
+   "gemini-4-hydrogen": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 8,
+      "invalid_lead": 8,
+      "strict": {
+       "own": [
+        4,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.45
+      },
+      "lead": {
+       "own": [
+        4,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.45
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 11,
+      "invalid_lead": 11,
+      "strict": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.3
+      },
+      "lead": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 9,
+      "invalid_lead": 9,
+      "strict": {
+       "own": [
+        2,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.2
+      },
+      "lead": {
+       "own": [
+        2,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.2
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 6,
+      "invalid_lead": 6,
+      "strict": {
+       "own": [
+        1,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.25
+      },
+      "lead": {
+       "own": [
+        1,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.25
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 8,
+      "invalid_lead": 8,
+      "strict": {
+       "own": [
+        2,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.25
+      },
+      "lead": {
+       "own": [
+        2,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.25
+      }
+     }
+    },
+    "strict": 0.29,
+    "invalid_strict": 42,
+    "lead": 0.29,
+    "invalid_lead": 42,
+    "n": 100
+   },
+   "gemini-4-neon": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        8,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.8500000000000001
+      },
+      "lead": {
+       "own": [
+        8,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.8500000000000001
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.9
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.9
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.45
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.45
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        8,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.6000000000000001
+      },
+      "lead": {
+       "own": [
+        8,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.6000000000000001
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.95
+      },
+      "lead": {
+       "own": [
+        9,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.95
+      }
+     }
+    },
+    "strict": 0.75,
+    "invalid_strict": 0,
+    "lead": 0.75,
+    "invalid_lead": 0,
+    "n": 100
+   },
+   "glm-5.3": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 16,
+      "invalid_lead": 5,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 15,
+      "invalid_lead": 7,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.15
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        7,
+        10
+       ],
+       "balanced": 0.35
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 17,
+      "invalid_lead": 7,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.1
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 15,
+      "invalid_lead": 9,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        3,
+        10
+       ],
+       "balanced": 0.15
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.25
+      }
+     }
+    },
+    "strict": 0.1125,
+    "invalid_strict": 63,
+    "lead": 0.3,
+    "invalid_lead": 28,
+    "n": 80
+   },
+   "grok-4.7": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        10,
+        10
+       ],
+       "balanced": 0.5
+      }
+     }
+    },
+    "strict": 0.5,
+    "invalid_strict": 0,
+    "lead": 0.5,
+    "invalid_lead": 0,
+    "n": 100
+   },
+   "kimi-k3.1-pro": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        5,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.45
+      },
+      "lead": {
+       "own": [
+        5,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.45
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.6
+      },
+      "lead": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.6
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.6
+      },
+      "lead": {
+       "own": [
+        7,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.6
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        5,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        5,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.5
+      }
+     }
+    },
+    "strict": 0.5375,
+    "invalid_strict": 0,
+    "lead": 0.5375,
+    "invalid_lead": 0,
+    "n": 80
+   },
+   "mistral-large-4.0": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 1,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        7,
+        10
+       ],
+       "balanced": 0.35
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        8,
+        10
+       ],
+       "balanced": 0.4
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 1,
+      "invalid_lead": 1,
+      "strict": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.6
+      },
+      "lead": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        9,
+        10
+       ],
+       "balanced": 0.6
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 0,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        1,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.3
+      },
+      "lead": {
+       "own": [
+        1,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 2,
+      "invalid_lead": 0,
+      "strict": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        5,
+        10
+       ],
+       "balanced": 0.55
+      },
+      "lead": {
+       "own": [
+        6,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.6
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 1,
+      "invalid_lead": 1,
+      "strict": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        7,
+        10
+       ],
+       "balanced": 0.5
+      },
+      "lead": {
+       "own": [
+        3,
+        10
+       ],
+       "other": [
+        7,
+        10
+       ],
+       "balanced": 0.5
+      }
+     }
+    },
+    "strict": 0.45999999999999996,
+    "invalid_strict": 5,
+    "lead": 0.48,
+    "invalid_lead": 2,
+    "n": 100
+   },
+   "qwen4-max": {
+    "by_opponent": {
+     "claude-fable-5-2": {
+      "invalid_strict": 16,
+      "invalid_lead": 8,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        7,
+        10
+       ],
+       "balanced": 0.35
+      }
+     },
+     "deepseek-v4-pro": {
+      "invalid_strict": 16,
+      "invalid_lead": 8,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        2,
+        10
+       ],
+       "balanced": 0.1
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "gemini-4-carbon": {
+      "invalid_strict": 11,
+      "invalid_lead": 6,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.2
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.3
+      }
+     },
+     "glm-5.3": {
+      "invalid_strict": 19,
+      "invalid_lead": 14,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        0,
+        10
+       ],
+       "balanced": 0.0
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        4,
+        10
+       ],
+       "balanced": 0.2
+      }
+     },
+     "kimi-k3.1-pro": {
+      "invalid_strict": 17,
+      "invalid_lead": 10,
+      "strict": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        1,
+        10
+       ],
+       "balanced": 0.05
+      },
+      "lead": {
+       "own": [
+        0,
+        10
+       ],
+       "other": [
+        6,
+        10
+       ],
+       "balanced": 0.3
+      }
+     }
+    },
+    "strict": 0.08,
+    "invalid_strict": 79,
+    "lead": 0.29,
+    "invalid_lead": 46,
+    "n": 100
+   }
+  }
+ },
+ "cost": {
+  "total": 603.455232727284,
+  "calls": 62690,
+  "first": 1796128720.434204,
+  "last": 1796149657.23572,
+  "by_model": {
+   "claude-fable-5-2": 136.38,
+   "grok-4.7": 99.54,
+   "gemini-4-carbon": 76.71,
+   "gemini-4-neon": 58.13,
+   "claude-opus-5-5": 38.82,
+   "gemini-4-argon": 34.14,
+   "mistral-large-4.0": 31.81,
+   "deepseek-v4-pro": 30.89,
+   "gemini-4-hydrogen": 23.03,
+   "kimi-k3.1-pro": 22.92,
+   "command-a-plus": 18.58,
+   "claude-sonnet-5-5": 12.77,
+   "qwen4-max": 11.85,
+   "glm-5.3": 6.73,
+   "claude-haiku-5-5": 1.15
+  },
+  "content_filter_calls": {
+   "claude-haiku-5-5": 18
+  }
+ }
+}

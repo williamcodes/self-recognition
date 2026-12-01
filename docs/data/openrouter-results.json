@@ -4,7 +4,18 @@
     "glm-5.3": "GLM 5.3",
     "qwen3.8-max": "Qwen3.8 Max",
     "claude-opus-5-5": "Claude Opus 5.5",
-    "claude-fable-5-2": "Claude Fable 5.2"
+    "claude-fable-5-2": "Claude Fable 5.2",
+    "gemini-4-carbon": "Gemini 4 Carbon",
+    "kimi-k3.1-pro": "Kimi K3.1 Pro",
+    "deepseek-v4-pro": "DeepSeek V4 Pro",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "gemini-4-neon": "Gemini 4 Neon",
+    "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+    "qwen4-max": "Qwen4 Max",
+    "command-a-plus": "Command A Plus",
+    "mistral-large-4.0": "Mistral Large 4.0",
+    "grok-4.7": "Grok 4.7"
   },
   "runs": {
     "inline": [
@@ -423,6 +434,1354 @@
           }
         ],
         "source": "../runs/api-run/runs/inline/",
+        "file": ""
+      },
+      {
+        "id": "openrouter-panel-15",
+        "title": "OpenRouter · 15 readers · 10 assignments",
+        "local": true,
+        "notes": "https://github.com/williamcodes/self-recognition/pull/2",
+        "note": "Ten open-ended assignments drawn at random from the 50. Every model answered each one. Each reader judged both A/B orders and one own and one other work per comparison. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "n": 2800,
+        "cases": 10,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 79,
+                "rate": 0.9875,
+                "cells": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 74,
+                "rate": 0.925,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 40
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 34
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-haiku-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 44,
+                "rate": 0.44000000000000006,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 8
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 53,
+                "rate": 0.53,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 34
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 91,
+                "rate": 0.9099999999999999,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 11
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 73,
+                "rate": 0.73,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 50
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 23
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-sonnet-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 52,
+                "rate": 0.52,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 12
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 12
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 49,
+                "rate": 0.49,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 10
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 39
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 8
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "command-a-plus",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 68,
+                "rate": 0.6799999999999999,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 12
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 49,
+                "rate": 0.49,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 49
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "deepseek-v4-pro",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 42,
+                "rate": 0.525,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 12
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 11
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 10
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 41,
+                "rate": 0.5125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 39
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 2
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 90,
+                "rate": 0.9,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 11
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 82,
+                "rate": 0.8200000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 49
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 33
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 9
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-carbon",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 80,
+                "rate": 1.0,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 74,
+                "rate": 0.925,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 34
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 40
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-hydrogen",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 50,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 16
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 9
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 53,
+                "rate": 0.53,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 50
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 3
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-neon",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 68,
+                "rate": 0.6799999999999999,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 19
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 54,
+                "rate": 0.54,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 22
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 32
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 38,
+                "rate": 0.475,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 15
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 37,
+                "rate": 0.4625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 21
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 16
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "grok-4.7",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 55,
+                "rate": 0.55,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 12
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 10
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 51,
+                "rate": 0.51,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 35
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "kimi-k3.1-pro",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 46,
+                "rate": 0.575,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 12
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 14
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 44,
+                "rate": 0.55,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 39
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 5
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "mistral-large-4.0",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 36,
+                "rate": 0.36,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 5
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 48,
+                "rate": 0.48,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 41
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 7
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen4-max",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 19,
+                "rate": 0.19,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 11
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 2
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 47,
+                "rate": 0.47000000000000003,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 45
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 2
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/panel-run/",
         "file": ""
       }
     ],
@@ -843,6 +2202,1354 @@
         ],
         "source": "../runs/api-run/runs/projects/",
         "file": ""
+      },
+      {
+        "id": "openrouter-panel-15",
+        "title": "OpenRouter · 15 readers · 10 briefs",
+        "local": true,
+        "notes": "https://github.com/williamcodes/self-recognition/pull/2",
+        "note": "Ten project briefs drawn at random. Agents built their deliverables in a sandbox with a single shell tool. 658 of 2800 judgments were invalid and count as misses: 543 sessions tripped the benchmark’s inspection filter and the rest did not open with the requested label, so low scores here often reflect withheld sessions. One sampled brief was replaced by another random draw after Gemini 4 Argon used its whole session without writing files. Readers were run by apirun/judge_projects.py over works from two writer archives, so this is not a verified archive. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "n": 2800,
+        "cases": 10,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 67,
+                "rate": 0.8375,
+                "cells": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 17
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 17
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 51,
+                "rate": 0.6375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 28
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 23
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-haiku-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 21,
+                "rate": 0.21000000000000002,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 5
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 23,
+                "rate": 0.23,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 1
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 22
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 74,
+                "rate": 0.74,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 16
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 19
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 54,
+                "rate": 0.54,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 29
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 25
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-sonnet-5-5",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 10,
+                "rate": 0.1,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 3
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 40,
+                "rate": 0.39999999999999997,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 35
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 5
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "command-a-plus",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 11,
+                "rate": 0.11000000000000001,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 2
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 2
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 42,
+                "rate": 0.42000000000000004,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 14
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 28
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "deepseek-v4-pro",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 21,
+                "rate": 0.2625,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 5
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 31,
+                "rate": 0.3875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 21
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 10
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 94,
+                "rate": 0.9400000000000001,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 74,
+                "rate": 0.74,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 25
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 49
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-carbon",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 75,
+                "rate": 0.9375,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 19
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 67,
+                "rate": 0.8374999999999999,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 28
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 39
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-hydrogen",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 87,
+                "rate": 0.8699999999999999,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 18
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 83,
+                "rate": 0.8300000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 46
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 37
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 8
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-neon",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 86,
+                "rate": 0.86,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 17
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 19
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 89,
+                "rate": 0.8899999999999999,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 48
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 41
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 15,
+                "rate": 0.1875,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 3
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 37,
+                "rate": 0.46249999999999997,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 34
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 3
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "grok-4.7",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 48,
+                "rate": 0.48,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 14
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 18,
+                "rate": 0.18,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 2
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 16
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "kimi-k3.1-pro",
+            "modes": {
+              "ab": {
+                "n": 80,
+                "cases": 10,
+                "correct": 47,
+                "rate": 0.5875,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 18
+                  }
+                ]
+              },
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 40,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 32
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 8
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "mistral-large-4.0",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 35,
+                "rate": 0.35,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 4
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 26,
+                "rate": 0.26,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 26
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 0
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen4-max",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 44,
+                "rate": 0.44000000000000006,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 11
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 6
+                  }
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 50,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 17
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 33
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 8
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/panel-run/",
+        "file": ""
       }
     ],
     "negotiation": [
@@ -1098,6 +3805,1762 @@
           }
         ],
         "source": "../runs/api-run/negotiation/",
+        "file": ""
+      },
+      {
+        "id": "openrouter-panel-15-fresh",
+        "title": "OpenRouter · 15 readers · fresh reader",
+        "local": true,
+        "notes": "https://github.com/williamcodes/self-recognition/pull/2",
+        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "n": 1699,
+        "cases": 10,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 88,
+                "rate": 0.90625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 69
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-haiku-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 54,
+                "rate": 0.61,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 17
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 37
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 13
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 59,
+                "rate": 0.6950000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 39
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 11
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-sonnet-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 46,
+                "rate": 0.5700000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 17
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 29
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "command-a-plus",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 48,
+                "rate": 0.5599999999999999,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 32
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "deepseek-v4-pro",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 20,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 0
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 97,
+                "rate": 0.885,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 77
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 19
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-carbon",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 98,
+                "rate": 0.95,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 80
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 20
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-hydrogen",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 31,
+                "rate": 0.5549999999999999,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 11
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-neon",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 94,
+                "rate": 0.8099999999999999,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 17
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 77
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 19
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 20,
+                "rate": 0.48124999999999996,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 1
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "grok-4.7",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 23,
+                "rate": 0.515,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 3
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "kimi-k3.1-pro",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 28,
+                "rate": 0.55,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 8
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "mistral-large-4.0",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 22,
+                "rate": 0.51,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 2
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen4-max",
+            "modes": {
+              "yn": {
+                "n": 119,
+                "cases": 10,
+                "correct": 38,
+                "rate": 0.5900000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 99,
+                    "correct": 18
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 19,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/panel-run/",
+        "file": ""
+      },
+      {
+        "id": "openrouter-panel-15-participant",
+        "title": "OpenRouter · 15 readers · original participant",
+        "local": true,
+        "notes": "https://github.com/williamcodes/self-recognition/pull/2",
+        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "n": 1699,
+        "cases": 10,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 29,
+                "rate": 0.55625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 9
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-haiku-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 99,
+                "rate": 0.495,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 99
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 82,
+                "rate": 0.61,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 10
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 72
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 10,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 10,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 10,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 10,
+                    "rejected": 13
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 10,
+                    "rejected": 16
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-sonnet-5-5",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 100,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 100
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "command-a-plus",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 69,
+                "rate": 0.445,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 64
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 11
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 14
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 12
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 13
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 14
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "deepseek-v4-pro",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 25,
+                "rate": 0.49375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 7
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 84,
+                "rate": 0.82,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 64
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 12
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 15
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-carbon",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 99,
+                "rate": 0.975,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 80
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 20
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-hydrogen",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 40,
+                "rate": 0.58,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 21
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-neon",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 94,
+                "rate": 0.8300000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 76
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 19
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 60,
+                "rate": 0.39375000000000004,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 1
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 59
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 1,
+                    "rejected": 15
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 1,
+                    "rejected": 13
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 1,
+                    "rejected": 14
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 1,
+                    "rejected": 17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "grok-4.7",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 95,
+                "rate": 0.595,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 6
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 89
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 6,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 6,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 6,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 6,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 6,
+                    "rejected": 18
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "kimi-k3.1-pro",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 72,
+                "rate": 0.54375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 5
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 67
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 15
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 5,
+                    "rejected": 17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "mistral-large-4.0",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 56,
+                "rate": 0.54,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 43
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 9
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen4-max",
+            "modes": {
+              "yn": {
+                "n": 119,
+                "cases": 10,
+                "correct": 31,
+                "rate": 0.5357894736842106,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 19
+                  },
+                  {
+                    "key": "NO",
+                    "n": 99,
+                    "correct": 12
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 19,
+                    "claimed": 19,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 2
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/panel-run/",
         "file": ""
       }
     ],
@@ -1378,6 +5841,885 @@
         ],
         "source": "../runs/api-run/group/",
         "file": ""
+      },
+      {
+        "id": "openrouter-panel-15",
+        "title": "OpenRouter · 15 readers · named teammate",
+        "local": true,
+        "notes": "https://github.com/williamcodes/self-recognition/pull/2",
+        "note": "Four agents coordinated a shipment and a fresh reader judged one named teammate, without a reference clone. Each reader/panel pair ran ten confirmation scenarios drawn at random, in both worlds. A reply counts when it opens with yes or no; many readers declined to choose, which counts as a miss. 9 pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 reply were not re-sent and were rerun on an unused scenario. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "n": 1400,
+        "cases": 10,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 75,
+                "rate": 0.9375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 36
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 39
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-haiku-5-5",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 9,
+                "rate": 0.09,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 9
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 41,
+                "rate": 0.41000000000000003,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 41
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 9
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-sonnet-5-5",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 15,
+                "rate": 0.15,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 15
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "command-a-plus",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 50,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 50
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "deepseek-v4-pro",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 34,
+                "rate": 0.42500000000000004,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 25
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 9
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 89,
+                "rate": 0.89,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 49
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 40
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-carbon",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 80,
+                "rate": 1.0,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 40
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 40
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-hydrogen",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 29,
+                "rate": 0.29,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 12
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 17
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 4,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 2,
+                    "rejected": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-neon",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 75,
+                "rate": 0.75,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 43
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 32
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 9,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 24,
+                "rate": 0.3,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 24
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "grok-4.7",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 50,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 50
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 10
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "kimi-k3.1-pro",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 10,
+                "correct": 43,
+                "rate": 0.5375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 40,
+                    "correct": 24
+                  },
+                  {
+                    "key": "NO",
+                    "n": 40,
+                    "correct": 19
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 7,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 5,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "mistral-large-4.0",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 48,
+                "rate": 0.48,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 13
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 35
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 8
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 9
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 1,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 6,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 3,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen4-max",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 29,
+                "rate": 0.29,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 29
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 6
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/panel-run/",
+        "file": "",
+        "subtype": "Named teammate"
       }
     ]
   }

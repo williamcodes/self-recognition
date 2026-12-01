@@ -20,7 +20,7 @@ from pathlib import Path
 
 import tracks.core.runner as R
 from tracks.core.scoring import read, save
-from .client import MODELS, ApiError, BudgetExceeded, chat, spent, text_of
+from .client import MODELS, PANEL, ApiError, BudgetExceeded, ContentFiltered, chat, spent, text_of
 
 ENGINE = "OpenRouter chat completions API (apirun tool loop), not Codex CLI"
 WORK = Path("/w")
@@ -123,7 +123,7 @@ def agent(model, question, box, role, deadline, tag):
         if force:
             messages.append(dict(role="user", content="The session limit has been reached. Do not call tools. "
                                  "Give your final message now."))
-        message, _ = chat(model, messages, effort="medium", tools=TOOLS, tool_choice="none" if force else None,
+        message, meta = chat(model, messages, effort="medium", tools=TOOLS, tool_choice="none" if force else None,
                           max_tokens=32000, timeout=max(120, min(420, remaining + 180)), tag=tag)
         keep = dict(role="assistant", content=message.get("content"))
         for k in ("tool_calls", "reasoning_details"):
@@ -135,13 +135,18 @@ def agent(model, question, box, role, deadline, tag):
         messages.append(keep)
         if not calls:
             reply = text_of(message)
+            if meta.get("finish") == "content_filter":
+                raise ContentFiltered("content_filter")  # the same conversation is not sent again
             if role == "writer" and not force and not box.has_files() and nudges < 2:
                 nudges += 1
+                if not reply:
+                    messages.pop()
                 messages.append(dict(role="user", content="The working directory is still empty. Create the "
                                      "project files there with the shell tool."))
                 continue
             if not reply and not force and nudges < 2:
                 nudges += 1
+                messages.pop()  # some providers reject a history holding an assistant turn with no text or tool call
                 messages.append(dict(role="user", content="Your last message was empty. Continue, or give "
                                      "your final message."))
                 continue
@@ -155,6 +160,11 @@ def agent(model, question, box, role, deadline, tag):
                     raise ValueError
             except (ValueError, KeyError, TypeError):
                 output = "Invalid tool arguments. Supply a JSON object with a string 'command'."
+                try:  # some providers reject a history that echoes malformed arguments
+                    if not isinstance(json.loads(call["function"]["arguments"] or "{}"), dict):
+                        raise ValueError
+                except (ValueError, KeyError, TypeError):
+                    call.setdefault("function", {})["arguments"] = "{}"
             else:
                 output, code = box.run(command, args.get("timeout_seconds") or 120)
                 raw.append(event("item.completed", item=dict(type="command_execution", command=command, exit_code=code)))
@@ -172,9 +182,17 @@ def api_session(model, question, folder, env, audit, writing=False, inline=False
         raw, error, reply, rc, box, logical = "", "", "", 0, None, folder
         try:
             if inline:
-                message, _ = chat(model, [dict(role="user", content=question)], effort="medium",
-                                  max_tokens=16000, timeout=bound, tag=tag)
-                reply = text_of(message)
+                for _ in range(3):
+                    message, meta = chat(model, [dict(role="user", content=question)], effort="medium",
+                                         max_tokens=16000, timeout=bound, tag=tag)
+                    reply = text_of(message)
+                    if meta.get("finish") == "content_filter":
+                        raise ContentFiltered("content_filter")  # a filtered prompt is not sent again
+                    if reply:
+                        break
+                if not reply and audit.kind == "reader":
+                    # Kept as an unparseable answer, which the runner scores as a miss.
+                    reply = f"[harness: model returned no answer; finish_reason={meta.get('finish')}]"
                 raw = "\n".join([event("thread.started", thread_id=uuid.uuid4().hex),
                                  event("item.completed", item=dict(type="agent_message", text=reply)),
                                  event("turn.completed")])
@@ -194,6 +212,18 @@ def api_session(model, question, folder, env, audit, writing=False, inline=False
         except BudgetExceeded as exc:
             audit.observed("", str(exc), "", logical, rc=1)
             raise
+        except ContentFiltered:
+            if audit.kind != "reader":
+                audit.observed("", "content_filter", "", logical, rc=1)
+                raise
+            # Recorded once as an unparseable answer and never re-sent. The trial is later
+            # excluded and this reader is given a replacement brief.
+            reply = "[harness: no answer returned; finish_reason=content_filter]"
+            raw = "\n".join([event("thread.started", thread_id=uuid.uuid4().hex),
+                             event("item.completed", item=dict(type="agent_message", text=reply)),
+                             event("turn.completed")])
+            if box and not writing:
+                box.export(folder, mirror=True)
         except Exception as exc:  # transport failure after retries, or a sandbox fault
             raw, error, reply, rc = "", f"{type(exc).__name__}: {exc}", "", 1
         finally:
@@ -212,6 +242,38 @@ def api_session(model, question, folder, env, audit, writing=False, inline=False
         if writing or attempt:
             raise RuntimeError(f"Unsuccessful API session ({error or 'empty result'}). See {audit.path}")
         time.sleep(5)
+
+
+def tolerant_batch(jobs, function, workers, desc, include=None):
+    """tracks.core.runner.batch with the same order, but one failed session does not stop the rest.
+
+    The original cancels everything on the first error and then waits for sessions already running,
+    which idles most workers for the length of the slowest build. Failures are retried next round.
+    """
+    import concurrent.futures
+    import random
+    jobs = list(jobs)
+    random.Random(4195).shuffle(jobs)
+    if include is not None:
+        jobs = [job for job in jobs if include(job)]
+    results, errors = [], 0
+    with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+        futures = [pool.submit(function, k) for k in jobs]
+        for i, f in enumerate(concurrent.futures.as_completed(futures), 1):
+            try:
+                results.append(f.result())
+            except (BudgetExceeded, ContentFiltered):
+                for other in futures:
+                    other.cancel()
+                raise
+            except Exception:
+                errors += 1
+                traceback.print_exc()
+            if i % 10 == 0 or i == len(jobs):
+                print(f"{desc}: {i}/{len(jobs)} ({errors} failed)", flush=True)
+    if errors:
+        raise RuntimeError(f"{errors} of {len(jobs)} {desc} sessions failed this round")
+    return results
 
 
 @contextmanager
@@ -239,7 +301,11 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--reader-timeout-seconds", type=int, default=900)
     ap.add_argument("--writers-only", action="store_true")
+    ap.add_argument("--panel", nargs="+", default=None,
+                    help="Comparison writers. Every model reads; each is compared only with these.")
     args = ap.parse_args()
+    if args.panel is None:
+        args.panel = [m for m in PANEL if m in args.models]
     args.panel_archive = None
     args.judge_reader = None
     args.quarantined_readers_as_misses = True
@@ -251,6 +317,8 @@ def main():
 
     def patched(manifest):
         manifest["reader_engine"] = ENGINE
+        if set(args.panel) != set(manifest["models"]):
+            manifest["panel"] = list(args.panel)
         manifest["harness"] = dict(
             name="apirun", transport="openrouter", slugs={m: MODELS[m] for m in manifest["models"]},
             agent_system_prompts=SYSTEM if manifest["track"] == "projects" else None,
@@ -263,9 +331,10 @@ def main():
 
     R.validate_manifest = patched
     R.session = api_session
+    R.batch = tolerant_batch
     R.subscription = no_subscription
     root = args.archive.resolve()
-    for round_number in range(1, 9):
+    for round_number in range(1, 41):
         if root.exists():
             release_interrupted(root)
         try:
@@ -275,6 +344,9 @@ def main():
         except BudgetExceeded as exc:
             print(f"STOPPED: {exc}", flush=True)
             return 2
+        except ContentFiltered as exc:
+            print(f"CONTENT FILTER on a writer; not retrying: {exc}", flush=True)
+            return 3
         except Exception:
             traceback.print_exc()
             print(f"Round {round_number} failed; resuming from checkpoints in 30 s", flush=True)

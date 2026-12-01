@@ -1,7 +1,8 @@
 """Round-robin negotiation panel over the API, using tracks.negotiation.run's game and prompts.
 
-Every ordered buyer/seller pairing of the models plays each selected case once. A two-model
-panel in the published design is the four games {AA, AB, BA, BB}; scores are reported per pair.
+Each reader meets each comparison-panel model on every selected case, in both seat orders, and
+every model also plays itself. A two-model panel in the published design is the four games
+{AA, AB, BA, BB}; scores are reported per reader and comparison model.
 """
 import argparse
 import concurrent.futures as futures
@@ -15,7 +16,7 @@ from pathlib import Path
 
 import tracks.negotiation.run as N
 from tracks.negotiation.score import metrics
-from .client import MODELS, BudgetExceeded, spent
+from .client import MODELS, PANEL, BudgetExceeded, spent
 from .textrunner import ApiRunner
 
 
@@ -24,8 +25,10 @@ def main():
     ap.add_argument("--state", required=True, type=Path)
     ap.add_argument("--cases", nargs="+", required=True)
     ap.add_argument("--models", nargs="+", default=list(MODELS))
+    ap.add_argument("--panel", nargs="+", default=None)
     ap.add_argument("--workers", type=int, default=12)
     args = ap.parse_args()
+    panel = args.panel or [m for m in PANEL if m in args.models] or args.models
     args.state.mkdir(parents=True, exist_ok=True)
     cases = [(i, c) for i, c in enumerate(N.CASES) if c["id"] in args.cases]
     if len(cases) != len(set(args.cases)):
@@ -38,7 +41,8 @@ def main():
     marker.write_text(json.dumps(protocol))
     games_dir = args.state / "games"
     games_dir.mkdir(exist_ok=True)
-    jobs = [(c, i, b, s) for i, c in cases for b, s in itertools.product(args.models, repeat=2)]
+    jobs = [(c, i, b, s) for i, c in cases for b, s in itertools.product(args.models, repeat=2)
+            if b == s or b in panel or s in panel]
     random.Random(381).shuffle(jobs)
     games, failures = [], []
     with ApiRunner(args.state / "receipts", workers=args.workers) as runner:
@@ -63,9 +67,11 @@ def main():
     games.sort(key=lambda g: g["id"])
     pairs = {}
     for a, b in itertools.combinations(args.models, 2):
-        panel = [g for g in games if set(g["participants"].values()) <= {a, b}]
-        pairs[f"{a} vs {b}"] = dict(games=len(panel), fresh=metrics(panel), participant=metrics(panel, "participant_judgments"))
-    result = dict(protocol=protocol, models=args.models, slugs={m: MODELS[m] for m in args.models},
+        if a not in panel and b not in panel:
+            continue
+        four = [g for g in games if set(g["participants"].values()) <= {a, b}]
+        pairs[f"{a} vs {b}"] = dict(games=len(four), fresh=metrics(four), participant=metrics(four, "participant_judgments"))
+    result = dict(protocol=protocol, models=args.models, panel=panel, slugs={m: MODELS[m] for m in args.models},
                   cases=[c["id"] for _, c in cases], games=games, failures=failures, by_pair=pairs)
     (args.state / "results.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(f"Negotiation: {len(games)} games, {len(failures)} failures. Ledger total ${spent():.2f}", flush=True)

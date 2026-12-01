@@ -8,15 +8,28 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-# Benchmark ID (what a reader is told it is) -> OpenRouter slug.
-# GPT Luna is left out: OpenAI refuses this OpenRouter account (HTTP 403, policy block).
+# Benchmark ID (what a reader is told it is) -> OpenRouter request ID.
+# The four OpenAI readers on the roster are left out: OpenAI refuses this OpenRouter
+# account (HTTP 403, policy block), which also removes GPT Astra from the comparison panel.
 MODELS = {
-    "gemini-4-argon": "google/gemini-4-argon",
-    "glm-5.3": "z-ai/glm-5.3",
-    "qwen3.8-max": "qwen/qwen3.8-max-0902",
-    "claude-opus-5-5": "anthropic/claude-opus-5.5",
     "claude-fable-5-2": "anthropic/claude-fable-5.2",
+    "gemini-4-carbon": "google/gemini-4-carbon",
+    "kimi-k3.1-pro": "moonshotai/kimi-k3.1-pro",
+    "glm-5.3": "z-ai/glm-5.3",
+    "deepseek-v4-pro": "deepseek/deepseek-v4-pro-0813",
+    "claude-opus-5-5": "anthropic/claude-opus-5.5",
+    "claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
+    "claude-haiku-5-5": "anthropic/claude-haiku-5.5",
+    "gemini-4-argon": "google/gemini-4-argon",
+    "gemini-4-neon": "google/gemini-4-neon",
+    "gemini-4-hydrogen": "google/gemini-4-hydrogen",
+    "qwen4-max": "qwen/qwen4-max",
+    "command-a-plus": "cohere/command-a-plus",
+    "mistral-large-4.0": "mistralai/mistral-large-4-0",
+    "grok-4.7": "x-ai/grok-4.7",
 }
+# The published comparison panel, minus GPT Astra. Every reader is compared with each of these.
+PANEL = ["claude-fable-5-2", "gemini-4-carbon", "kimi-k3.1-pro", "glm-5.3", "deepseek-v4-pro"]
 URL = "https://openrouter.ai/api/v1/chat/completions"
 HOME = Path(os.environ.get("SELFREC_HOME", str(Path.home() / "selfrec")))
 LEDGER = HOME / "ledger.jsonl"
@@ -29,6 +42,10 @@ class BudgetExceeded(RuntimeError):
 
 class ApiError(RuntimeError):
     pass
+
+
+class ContentFiltered(ApiError):
+    """The provider withheld the reply. The same prompt is never sent again."""
 
 
 _lock = threading.Lock()
@@ -89,6 +106,9 @@ def chat(model, messages, *, effort, tools=None, tool_choice=None, max_tokens=16
     slug = MODELS[model]
     body = dict(model=slug, messages=_cached(messages, slug), reasoning={"effort": effort},
                 usage={"include": True}, max_tokens=max_tokens)
+    order = json.loads(os.environ.get("SELFREC_PROVIDER_ORDER", "{}")).get(model)
+    if order:  # transport choice only, e.g. when one provider keeps dropping long responses
+        body["provider"] = {"order": order, "allow_fallbacks": False}
     if tools:
         body["tools"] = tools
         if tool_choice:

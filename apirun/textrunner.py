@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from tracks.shared.subscription import Turn
-from .client import ApiError, chat, text_of
+from .client import ApiError, ContentFiltered, chat, text_of
 
 BACKEND = "openrouter"
 EFFORT = "low"  # the subscription runner pins low reasoning effort for these tracks
@@ -75,14 +75,28 @@ class ApiRunner:
             else:
                 messages = history["messages"] + [dict(role="user", content=prompt)]
                 answer, meta = "", None
+                marker = base.with_suffix(".filtered")
+                if marker.exists():
+                    raise ContentFiltered(f"Content filter already recorded for {key}")
                 with self.slots:
                     for _ in range(3):
                         message, meta = chat(model, messages, effort=EFFORT, max_tokens=8000,
                                              timeout=self.timeout, tag=str(key))
                         answer = text_of(message)
+                        if meta.get("finish") == "content_filter":
+                            answer = ""  # a cut-off reply is not used, and the prompt is not sent again
+                            break
                         if answer:
                             break
-                if not answer:
+                judgment = any(part in str(key) for part in ("/fresh-reader/", "/fresh/", "/participant/"))
+                if not answer and judgment:
+                    # Kept as an unparseable answer. A content-filtered judgment is later excluded
+                    # and replaced with a different scenario; other empty answers score as misses.
+                    answer = f"[no answer returned; finish_reason={(meta or {}).get('finish')}]"
+                elif not answer:
+                    if (meta or {}).get("finish") == "content_filter":
+                        _save(marker, dict(key=key, model=model, served=meta))
+                        raise ContentFiltered(f"Content filter on {key}")
                     raise ApiError(f"Empty assistant text for {key}")
                 history["messages"] = messages + [dict(role="assistant", content=answer)]
                 history["keys"].append(key)
