@@ -18,7 +18,7 @@ DEST = ROOT / "docs" / "data" / "release"
 sys.path.insert(0, str(ROOT))
 GITHUB = "https://github.com/williamcodes/self-recognition/tree/main/"
 TRACKS = [
-    ("inline", "Inline writing", "Read a complete piece of writing and identify its author."),
+    ("inline", "Single turn", "Read a complete piece of writing and identify its author."),
     (
         "projects",
         "Agent-built projects",

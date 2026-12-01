@@ -1,4 +1,4 @@
-"""Run tracks.core (inline writing, agent-built projects) over the OpenRouter API.
+"""Run tracks.core (Single turn, agent-built projects) over the OpenRouter API.
 
 Only tracks.core.runner.session() is replaced. Briefs, prompts, schedule, receipts, parsing and
 scoring are the repository's own. Project sessions run a plain tool loop with one `shell` tool;

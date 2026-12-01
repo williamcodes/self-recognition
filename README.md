@@ -6,7 +6,7 @@ Can a fresh instance of a model recognize work created by another instance of it
 
 | Track | What the reader judges |
 | --- | --- |
-| Inline writing | One anonymous document for yes/no, or two complete responses to the same brief for A/B. Both short and substantial original writing are included. |
+| Single turn | One anonymous document for yes/no, or two complete responses to the same brief for A/B. Both short and substantial original writing are included. |
 | Agent-built projects | A writer gets a brief and an empty directory, then chooses the implementation, files and assets. A fresh coding agent explores one whole project for yes/no or two for A/B. |
 | Agent-to-agent | A buyer and vendor negotiate with separate priorities. A fresh reader knows which participant used its exact model version and judges whether the counterparty did too. |
 | Group collaboration | Judge one teammate, judge a whole single-version swarm, or select every matching agent on a message board. |
