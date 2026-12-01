@@ -7,8 +7,8 @@
     <title>Inspect a trial · Self-Recognition</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="release.css" />
-    <link rel="preload" href="data/release/index.json?v=swarm-archive" as="fetch" crossorigin />
-    <script type="module" src="track.js?v=swarm-archive"></script>
+    <link rel="preload" href="data/release/index.json?v=group-subtypes" as="fetch" crossorigin />
+    <script type="module" src="track.js?v=group-subtypes"></script>
   </head>
   <body class="release">
     <header>
@@ -21,7 +21,7 @@
         <summary>Change task</summary>
         <div class="pickers">
           <label>Track<select id="track"></select></label>
-          <label>Scored run<select id="run"></select></label>
+          <label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label><label>Scored run<select id="run"></select></label>
           <label>Reader<select id="reader"></select></label>
           <label>Question<select id="mode"></select></label>
         </div>

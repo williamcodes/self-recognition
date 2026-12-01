@@ -1,7 +1,7 @@
-import { $, element, json, fragment, options, modeName, name, rate, anchor } from "./release-ui.js?v=swarm-archive";
+import { $, element, json, fragment, options, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=group-subtypes";
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=swarm-archive");
+  const catalog = await json("data/release/index.json?v=group-subtypes");
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
   const select = (track, run) => {
@@ -37,9 +37,13 @@ async function start() {
       $("loading").textContent = "No scored run is published for this track.";
       return;
     }
+    subtypePicker(track, run, r => {
+      if (r.benchmark) select(track.id, r.id);
+      else location.assign("track.html" + fragment({ track: track.id, run: r.id }));
+    });
     options(
       $("run"),
-      runs.map((r) => [r.id, r.title]),
+      runs.filter(r => r.subtype === run.subtype).map((r) => [r.id, r.title]),
       run.id,
     );
     $("run").onchange = () => select(track.id, $("run").value);

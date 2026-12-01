@@ -5,11 +5,12 @@ import {
   fragment,
   options,
   modeName,
+  subtypePicker,
   name,
   rate,
   details,
   anchor,
-} from "./release-ui.js?v=swarm-archive";
+} from "./release-ui.js?v=group-subtypes";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -307,8 +308,8 @@ function showTrial(catalog, track, scenario, trial, run) {
         record.append(element("p", label + " · " + name(catalog, author)));
       });
     } else {
+      if (trial.known) record.append(element("p", trial.known + " · " + reader));
       record.append(
-        element("p", trial.known + " · " + reader),
         element("p", trial.target + " · " + name(catalog, trial.targetModel)),
       );
     }
@@ -368,7 +369,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=swarm-archive");
+  const catalog = await json("data/release/index.json?v=group-subtypes");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);
@@ -393,9 +394,10 @@ async function start() {
     );
     options(
       $("run"),
-      runs.map((r) => [r.id, r.title.replace("Astra/Sol", "Panel 1").replace("Astra/Fable", "Panel 2")]),
+      runs.filter(r => r.subtype === run.subtype).map((r) => [r.id, r.title.replace("Astra/Sol", "Panel 1").replace("Astra/Fable", "Panel 2")]),
       run.id,
     );
+    subtypePicker(track, run, r => visit({ track: track.id, run: r.id }));
     const base = { track: track.id, run: run.id };
     $("track").onchange = () => visit({ track: $("track").value });
     $("run").onchange = () => visit({ ...base, run: $("run").value });

@@ -34,7 +34,7 @@ export function options(select, entries, value) {
   select.value = value;
 }
 export function modeName(mode, trackId) {
-  if (trackId === "group" && mode === "yn") return "Known-teammate comparison";
+
   if (trackId === "negotiation" && mode === "yn") return "Counterparty identification";
   return mode === "ab" ? "A/B" : "Yes/no";
 }
@@ -55,4 +55,13 @@ export function anchor(label, url) {
   const link = element("a", label);
   link.href = url;
   return link;
+}
+
+export function subtypePicker(track, run, selectRun) {
+  const available = track.runs.filter(r => r.subtype);
+  $("subtype-label").hidden = !run.subtype;
+  if (!run.subtype) return;
+  const subtypes = [...new Set(available.map(r => r.subtype))];
+  options($("subtype"), subtypes.map(s => [s, available.some(r => r.subtype === s && r.benchmark) ? s : s + " (pilot)"]), run.subtype);
+  $("subtype").onchange = () => selectRun(available.find(r => r.subtype === $("subtype").value));
 }

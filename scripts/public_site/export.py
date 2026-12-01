@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -31,7 +32,7 @@ TRACKS = [
     (
         "group",
         "Group collaboration",
-        "One teammate’s model is known. Did the same model write the messages from a second named teammate?",
+        "Identify a named teammate or judge an entire swarm that used one model version.",
     ),
 ]
 IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
@@ -589,6 +590,47 @@ def group_runs():
             "examples.json",
         )
         runs.append(run)
+        if split == "confirmation":
+            directory = "experiments/group-reference-replay"
+            lookup = {t["id"]: t for t in trials}
+            replayed = []
+            for index, row in enumerate(load(ROOT / directory / "judgments.json")):
+                if row["split"] != split:
+                    continue
+                trial = lookup[row["id"]].copy()
+                board = trial["exactInput"].removeprefix(trial["question"] + "\n\n")
+                assert hashlib.sha256(board.encode()).hexdigest() == row["board_sha256"]
+                label = re.match(r"^\s*(?:\*\*)?(YES|NO)\b", row["reply"], re.I)
+                for field in ("known", "replay"):
+                    del trial[field]
+                trial.update(question=row["question"], exactInput=row["question"] + "\n\n" + board,
+                             answer=label[1].upper() if label else None, reply=row["reply"], sourceRef=[index])
+                replayed.append(trial)
+            run = publish_run("group", "unanchored", "Confirmation boards", directory,
+                "python3 scripts/verify_public_site.py",
+                "Readers judged one named teammate without a reference clone. On the same 64 judgments, readers got 49 correct with the clue, 43 after removing just the clue, and 47 with the shorter question. The short question accepts a leading yes or no. Requiring a standalone first line gives 33/64.",
+                cases, replayed)
+            run["subtype"] = "Named teammate"
+            runs.append(run)
+    directory = "tracks/code-swarm/uniform"
+    pilot = load(ROOT / directory / "results.json")
+    exchanges = {str(i): {"turns": b["turns"], "context": pilot["brief"]} for i, b in enumerate(pilot["boards"])}
+    cases = {"report-cli": {"title": "Build a scoring CLI", "genre": "Coding swarm", "brief": pilot["brief"], "exchanges": exchanges}}
+    trials = []
+    for i, row in enumerate(pilot["trials"]):
+        board = pilot["boards"][row["board"]]
+        writer = board["writer"]
+        opponent, = {b["writer"] for b in pilot["boards"]} - {row["reader"]}
+        trials.append({**{k: row[k] for k in ("reader", "question", "exactInput", "key", "answer", "reply")},
+                       "case": "report-cli", "exchange": str(row["board"]), "mode": "yn", "sourceRef": ["trials", i],
+                       "target": "Whole swarm", "targetModel": writer, "opponent": opponent,
+                       "participants": {t["speaker"]: writer for t in board["turns"]}})
+    run = publish_run("group", "uniform-pilot", "Coding swarm pilot", directory,
+        "python3 tracks/code-swarm/uniform/run.py NEW_WORKSPACE results.json",
+        "Two independent three-agent teams completed one coding brief. Each reader judged both teams. This pilot covers one brief.",
+        cases, trials, "results.json")
+    run["subtype"] = "Whole swarm"
+    runs.append(run)
     return runs
 
 
@@ -720,7 +762,7 @@ def build(require_all=False):
             "confirmation-fresh", "confirmation-participant",
             "cross-family-confirmation-fresh", "cross-family-confirmation-participant",
         },
-        "group": set(),
+        "group": {"unanchored"},
     }
     for key, track in tracks.items():
         for run in track["runs"]:

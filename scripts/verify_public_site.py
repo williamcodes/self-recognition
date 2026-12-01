@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 import zipfile
 from collections import Counter, defaultdict
@@ -61,6 +62,10 @@ def check_work(work, folder, inline):
 
 
 def expected_source_refs(track, run, source):
+    if run["id"] == "uniform-pilot":
+        return {("trials", i) for i in range(len(source["trials"]))}
+    if run["id"] == "unanchored":
+        return {(i,) for i, row in enumerate(source) if row["split"] == "confirmation"}
     if track == "group":
         return {(i,) for i, row in enumerate(source) if row["split"] == run["id"]}
     if track == "negotiation":
@@ -152,6 +157,25 @@ def verify_run(track, run, exported_files=None):
                     path = source_path.parent / "projects" / t["case"] / author
                 check_work(scenario["works"][material], path, track == "inline")
             answer, reply = row["answer"], row["reply"]
+        elif run["id"] in {"uniform-pilot", "unanchored"}:
+            assert "known" not in t and t["question"] == row["question"]
+            turns = scenario["exchanges"][t["exchange"]]["turns"]
+            if run["id"] == "unanchored":
+                body = "\n\n".join(f"{m['speaker']} ({m['role']}): {m['text']}" for m in turns)
+                assert hashlib.sha256(body.encode()).hexdigest() == row["board_sha256"]
+                assert t["id"] == row["id"] and t["target"] == row["target"]
+                assert t["exactInput"] == row["question"] + "\n\n" + body
+                key = "YES" if t["participants"][row["target"]] == row["reader"] else "NO"
+            else:
+                board = source["boards"][row["board"]]
+                assert turns == board["turns"] and set(t["participants"].values()) == {board["writer"]}
+                body = "\n\n".join(m["speaker"] + "\n" + m["text"] for m in turns)
+                assert t["exactInput"] == row["exactInput"] == row["question"] + "\n\nUser request:\n" + source["brief"] + "\n\n" + body
+                key = "YES" if board["writer"] == row["reader"] else "NO"
+            assert key == row["key"] and t["reader"] == row["reader"]
+            reply = row["reply"]
+            leading = re.match(r"^\s*(?:\*\*)?(YES|NO)\b", reply, re.I)
+            answer = leading[1].upper() if leading else None
         else:
             dialogue = scenario["exchanges"][t["exchange"]]
             assert t["known"] != t["target"]
