@@ -36,6 +36,9 @@
 .scoreboard .score-part { display: block; color: var(--muted); }
 .release [hidden] { display: none !important; }
 .release #method .note { font-size: 15px; max-width: 75ch; }
+.release #method h3 { font-size: 20px; margin: 22px 0 6px; }
+.release #method h4 { font-size: 17px; margin: 0 0 6px; }
+#inference-note { max-width: 75ch; margin: 0; }
 .release .intro-task { padding-block: 26px 18px; }
 .intro-task h1 { font-size: clamp(30px,5vw,43px); line-height: 1.06; letter-spacing: -.045em; margin: 0 0 6px; }
 .pickers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 10px; margin: 14px 0 18px; }

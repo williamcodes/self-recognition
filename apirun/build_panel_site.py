@@ -22,10 +22,7 @@ NAMES = {
     "gemini-4-neon": "Gemini 4 Neon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "qwen4-max": "Qwen4 Max",
     "command-a-plus": "Command A Plus", "mistral-large-4.0": "Mistral Large 4.0", "grok-4.7": "Grok 4.7"}
 PANEL = ("Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, "
-         "Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI "
-         "readers are absent because OpenAI refused this OpenRouter account. ")
-HARNESS = ("Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the "
-           "maintainer’s runs, so compare with those runs cautiously.")
+         "Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.")
 
 
 def read(path):
@@ -53,7 +50,7 @@ def core_run(track, rows, title, note):
                     panels=[dict(opponent=o, own=sum(r["opponent"] == o for r in own), other=sum(r["opponent"] == o for r in other),
                                  claimed=right([r for r in own if r["opponent"] == o]),
                                  rejected=right([r for r in other if r["opponent"] == o])) for o in opponents]))))
-    return dict(id=RID, title=title, local=True, notes=NOTES, note=note + " " + PANEL + HARNESS, n=len(rows), cases=briefs,
+    return dict(id=RID, title=title, local=True, notes=NOTES, note=note + " " + PANEL, n=len(rows), cases=briefs,
                 scores=out, source="../runs/panel-run/", file="")
 
 
@@ -70,7 +67,7 @@ def yes_no_run(rid, title, note, cases, readers, pick):
             cells=[dict(key="YES", n=own[1], correct=own[0]), dict(key="NO", n=other[1], correct=other[0])],
             panels=[dict(opponent=o, own=c["own"][1], other=c["other"][1], claimed=c["own"][0], rejected=c["other"][0])
                     for o, c in sorted(by.items())]))))
-    return dict(id=rid, title=title, local=True, notes=NOTES, note=note + " " + PANEL + HARNESS,
+    return dict(id=rid, title=title, local=True, notes=NOTES, note=note + " " + PANEL,
                 n=sum(r["modes"]["yn"]["n"] for r in rows), cases=cases, scores=rows, source="../runs/panel-run/", file="")
 
 

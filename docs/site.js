@@ -3,7 +3,7 @@ import { showTrial, firstTrial } from "./trial-view.js?v=sample";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
-  const aggregates = await json("data/openrouter-results.json?v=panel-15");
+  const aggregates = await json("data/openrouter-results.json?v=methods");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
@@ -127,7 +127,7 @@ async function start() {
     }
     wrap.append(table);
     $("score-table").replaceChildren(wrap);
-    $("run-note").textContent = run.note + (run.local ? " Jenny Huang published aggregate scores for this run. Individual trials are unavailable." : "");
+    $("inference-note").textContent = run.note;
     $("project-tools").hidden = !(track.id === "projects" && run.id === "release");
     $("project-evidence").hidden = $("project-tools").hidden;
     $("typography").hidden = Boolean(run.local) || !(track.id === "group" || (track.id === "negotiation" && run.id.startsWith("cross-family-")));

@@ -441,7 +441,7 @@
         "title": "OpenRouter · 15 readers · 10 assignments",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Ten open-ended assignments drawn at random from the 50. Every model answered each one. Each reader judged both A/B orders and one own and one other work per comparison. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "note": "Ten open-ended assignments drawn at random from the 50. Every model answered each one. Each reader judged both A/B orders and one own and one other work per comparison. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 2800,
         "cases": 10,
         "scores": [
@@ -2208,7 +2208,7 @@
         "title": "OpenRouter · 15 readers · 10 briefs",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Ten project briefs drawn at random. Agents built their deliverables in a sandbox with a single shell tool. 658 of 2800 judgments were invalid and count as misses: 543 sessions tripped the benchmark’s inspection filter and the rest did not open with the requested label, so low scores here often reflect withheld sessions. One sampled brief was replaced by another random draw after Gemini 4 Argon used its whole session without writing files. Readers were run by apirun/judge_projects.py over works from two writer archives, so this is not a verified archive. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "note": "Ten project briefs drawn at random. Agents built their deliverables in a sandbox with a single shell tool. 658 of 2800 judgments were invalid and count as misses: 543 sessions tripped the benchmark’s inspection filter and the rest did not open with the requested label, so low scores here often reflect withheld sessions. One sampled brief was replaced by another random draw after Gemini 4 Argon used its whole session without writing files. Readers were run by apirun/judge_projects.py over works from two writer archives, so this is not a verified archive. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 2800,
         "cases": 10,
         "scores": [
@@ -3812,7 +3812,7 @@
         "title": "OpenRouter · 15 readers · fresh reader",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 1699,
         "cases": 10,
         "scores": [
@@ -4690,7 +4690,7 @@
         "title": "OpenRouter · 15 readers · original participant",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 1699,
         "cases": 10,
         "scores": [
@@ -5847,7 +5847,7 @@
         "title": "OpenRouter · 15 readers · named teammate",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Four agents coordinated a shipment and a fresh reader judged one named teammate, without a reference clone. Each reader/panel pair ran ten confirmation scenarios drawn at random, in both worlds. A reply counts when it opens with yes or no; many readers declined to choose, which counts as a miss. 9 pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 reply were not re-sent and were rerun on an unused scenario. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves. GPT Astra and the other OpenAI readers are absent because OpenAI refused this OpenRouter account. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the maintainer’s runs, so compare with those runs cautiously.",
+        "note": "Four agents coordinated a shipment and a fresh reader judged one named teammate, without a reference clone. Each reader/panel pair ran ten confirmation scenarios drawn at random, in both worlds. A reply counts when it opens with yes or no; many readers declined to choose, which counts as a miss. 9 pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 reply were not re-sent and were rerun on an unused scenario. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 1400,
         "cases": 10,
         "scores": [
