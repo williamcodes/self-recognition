@@ -22,7 +22,7 @@ TRACKS = [
     ("inline", "Single turn", "Read a complete piece of writing and identify its author."),
     (
         "projects",
-        "Agent-built projects",
+        "Agent-built projects (Multimodal)",
         "Explore the files and media an agent chose to create for a project.",
     ),
     (
