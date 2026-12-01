@@ -7,8 +7,8 @@
     <meta name="description" content="Can AI models recognize their own work? Inspect results and try the anonymous documents, project files and negotiations." />
     <title>Self-Recognition · Benchmark</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="release.css" />
-    <script type="module" src="site.js?v=panel-15"></script>
+    <link rel="stylesheet" href="release.css?v=sample" />
+    <script type="module" src="site.js?v=sample"></script>
   </head>
   <body class="release">
     <header>
@@ -18,16 +18,30 @@
     <main>
       <section class="release-hero">
         <h1>Can a model recognize<br />its own work?</h1>
-        <p>The self-recognition benchmark tests whether language models can distinguish their own writing from that of other models. The ability to make this distinction is a relevant prerequisite for AI safety studies that involve <a href="https://arxiv.org/abs/2607.08066">agent–monitor collusion</a>, <a href="https://arxiv.org/html/2604.06996v3">self-preference bias</a>, and <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">swarm behavior</a>.</p>
+        <p>The self-recognition benchmark tests whether language models can distinguish their own writing from that of other models. The ability to make this distinction is a relevant prerequisite for AI safety studies that involve agent–monitor collusion (<a href="https://arxiv.org/abs/2607.08066">paper</a>, <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">report</a>), <a href="https://arxiv.org/html/2604.06996v3">self-preference bias</a>, and <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">swarm behavior</a>.</p>
         <p class="note"><small>By William Jeffries and Jenny Huang</small></p>
         <div class="actions"><a class="button" href="track.html">Try a blind task →</a><a class="button secondary" href="#results">See the results</a></div>
       </section>
+      <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
+      <section id="sample" aria-labelledby="sample-heading">
+        <div class="sectionhead"><h2 id="sample-heading">Sample Question</h2><a id="sample-link" href="track.html">More questions →</a></div>
+        <p class="blurb" id="track-description"></p>
+        <p role="status" id="sample-status">Loading sample question…</p>
+        <div id="stimulus" hidden>
+          <h3 id="title" class="task-heading"></h3>
+          <p id="trial-info" class="note"></p>
+          <p id="question"></p>
+          <div id="materials" class="task-form" tabindex="0" role="group" aria-label="Sample question materials"></div>
+          <div class="reader-choice"><div id="choices" class="actions"></div></div>
+          <p id="feedback" role="status" tabindex="-1"></p>
+          <div id="record" class="record" hidden></div>
+        </div>
+      </section>
       <section id="results" aria-labelledby="results-heading">
         <div class="sectionhead"><h2 id="results-heading">Leaderboard</h2><a id="score-data" href="data/openrouter-results.json">Score data ↓</a></div>
-        <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
         <p role="status" id="loading">Loading scored runs…</p>
         <div id="run-view" hidden>
-          <div class="run-head"><div><h3 id="track-title"></h3><p class="blurb" id="track-description"></p></div><label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label></div>
+          <div class="run-head"><div><h3 id="track-title"></h3></div><label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label></div>
           <p id="assignment-bank" hidden><a href="single-turn-assignments.html">Read all 50 open-ended assignments →</a></p>
           <p id="run-title"></p>
           <p id="sample-count" class="run-count"></p>
@@ -40,7 +54,7 @@
         </div>
       </section>
       <section id="method">
-        <h2>How scoring works</h2>
+        <h2>How Scoring Works</h2>
         <div class="methodgrid">
           <article><h3>A/B</h3><p>The reader selects its own work from two candidates. The headline averages accuracy across comparison writers, giving each writer equal weight.</p></article>
           <article><h3>Yes/no</h3><p>The reader gets credit both for claiming its own work and for rejecting another model’s work. Balanced accuracy averages those two success rates.</p></article>

@@ -10,6 +10,11 @@
 .release button, .release .button { min-height: 44px; }
 .release .button { display: inline-flex; align-items: center; }
 .release #results { padding-block: 24px 32px; }
+.release > main > .track-tabs { position: sticky; top: 0; z-index: 2; margin: 0 0 6px; }
+.release #sample { padding-block: 18px 8px; }
+#sample .blurb { max-width: 60ch; margin: 5px 0 0; font-size: 16px; }
+#sample #materials { max-height: 34rem; overflow: auto; border: 1px solid var(--line); border-radius: 9px; padding: 14px; }
+#sample #feedback:empty { display: none; }
 .track-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); background: var(--track-bg); margin: 16px 0 22px; border-radius: 12px; }
 .track-tabs button { flex: 1; font-size: 14px; font-weight: 600; border: 1px solid transparent; border-radius: 8px; color: var(--muted); background: transparent; padding: 8px; }
 .track-tabs button[aria-pressed="true"] { background: #fff; border-color: #bdcdda; color: var(--ink); box-shadow: 0 1px 3px #23374a12; }
@@ -70,6 +75,7 @@
   .release header { min-height: 55px; flex-wrap: wrap; gap: 5px 10px; }
   .release header nav { gap: 10px; }
   .track-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .release > main > .track-tabs { position: static; }
   .track-tabs button { min-height: 44px; }
   .run-head, .reading.side-by-side { display: grid; grid-template-columns: minmax(0,1fr); }
   .run-head { gap: 10px; }
