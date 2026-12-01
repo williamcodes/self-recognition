@@ -89,14 +89,14 @@ if main:
     for (scen, pair), ws in sorted(main.items(), key=lambda kv: (kv[0][0], sorted(kv[0][1]))):
         if bad(ws, "group", scen, pair):
             if spare.get(pair):
-                s2, ws2 = spare[pair].pop(0); swaps.append([scen, sorted(pair), s2]); final.append((pair, ws2))
+                s2, ws2 = spare[pair].pop(0); swaps.append([scen, sorted(pair), s2]); final.append((pair, ws2, s2))
             else:
                 dropped.append([scen, sorted(pair)])
         else:
-            final.append((pair, ws))
+            final.append((pair, ws, scen))
     tab = collections.defaultdict(lambda: dict(strict=dict(own=[0, 0], other=[0, 0]), lead=dict(own=[0, 0], other=[0, 0]), invalid_strict=0, invalid_lead=0))
-    outcomes = collections.Counter(); boards = 0
-    for pair, ws in final:
+    outcomes = collections.Counter(); boards = 0; units = []  # one row per judgment, for scenario-level resampling
+    for pair, ws, used in final:
         for w in ws:
             boards += 1; outcomes[w["state"]["outcome"]] += 1
             for j in w["judgments"]:
@@ -108,6 +108,7 @@ if main:
                     ans = rx[1].upper() if rx else None
                     cell[rule][side][1] += 1; cell[rule][side][0] += ans == j["key"]
                     cell["invalid_" + rule] += ans is None
+                    if rule == "lead": units.append([used, j["reader"], other, side, int(ans == j["key"])])
     readers = {}
     for (reader, other), cell in tab.items():
         d = readers.setdefault(reader, dict(by_opponent={}))
@@ -121,7 +122,7 @@ if main:
             d[rule] = mean([e[rule]["balanced"] for e in d["by_opponent"].values() if e[rule]["balanced"] is not None])
             d["invalid_" + rule] = sum(e["invalid_" + rule] for e in d["by_opponent"].values())
         d["n"] = sum(e["strict"]["own"][1] + e["strict"]["other"][1] for e in d["by_opponent"].values())
-    out["group"] = dict(boards=boards, outcomes=dict(outcomes), replaced=swaps, dropped=dropped, readers=readers)
+    out["group"] = dict(boards=boards, outcomes=dict(outcomes), replaced=swaps, dropped=dropped, readers=readers, units=units)
 
 # ---- Cost and time
 rows = [json.loads(l) for l in open(S / "ledger.jsonl")]

@@ -9,9 +9,9 @@ const svg = (tag, attributes, text) => {
 };
 const metric = (mode, track) => (mode === "yn" ? modeName(mode, track.id) + " balanced accuracy" : "A/B accuracy");
 
-// One dot plot per track: a row per reader, sorted by the track's first measure.
+// One dot plot per track: a row per reader, sorted by the track's first measure (A/B where the track has it).
 function plot(catalog, track, run, tip, choose) {
-  const modes = [...new Set(run.scores.flatMap((s) => Object.keys(s.modes)))].sort();
+  const modes = [...new Set(run.scores.flatMap((s) => Object.keys(s.modes)))].sort().slice(0, 1);
   const rows = [...run.scores].sort((a, b) => b.modes[modes[0]].rate - a.modes[modes[0]].rate);
   const width = 420, left = 138, right = 14, top = 6, step = 22, height = top + rows.length * step + 26;
   const x = (value) => left + value * (width - left - right);
@@ -22,14 +22,10 @@ function plot(catalog, track, run, tip, choose) {
   const heading = element("h3");
   heading.append(open);
   const legend = element("p", undefined, "plot-legend");
-  modes.forEach((mode, i) => {
-    const key = element("span");
-    if (modes.length > 1) key.append(element("i", undefined, i ? "ring" : "dot"));
-    key.append(metric(mode, track));
-    legend.append(key);
-  });
+  const bars = run.scores.every((s) => s.modes[modes[0]].interval);
+  legend.append(element("span", metric(modes[0], track) + (bars ? " · bars show 95% intervals" : "")));
   const chart = svg("svg", { viewBox: "0 0 " + width + " " + height, role: "img" });
-  chart.setAttribute("aria-label", track.name + ": " + modes.map((m) => metric(m, track)).join(" and ") + " for " + rows.length + " readers. The table below lists every value.");
+  chart.setAttribute("aria-label", track.name + ": " + metric(modes[0], track) + " for " + rows.length + " readers. The table below lists every value.");
   for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
     chart.append(
       svg("line", { x1: x(tick), x2: x(tick), y1: top, y2: height - 22, class: tick === 0.5 ? "chance" : "grid" }),
@@ -42,10 +38,11 @@ function plot(catalog, track, run, tip, choose) {
     const label = name(catalog, score.reader);
     const values = modes.map((m) => score.modes[m].rate);
     row.append(svg("rect", { x: 0, y: y - step / 2, width, height: step, class: "hit" }), svg("text", { x: left - 10, y: y + 4, "text-anchor": "end", class: "reader" }, label));
-    if (values.length > 1) row.append(svg("line", { x1: x(Math.min(...values)), x2: x(Math.max(...values)), y1: y, y2: y, class: "span" }));
-    values.forEach((value, j) => row.append(svg("circle", { cx: x(value), cy: y, r: j ? 4 : 5, class: j ? "ring" : "dot" })));
+    const range = score.modes[modes[0]].interval;
+    if (range) row.append(svg("line", { x1: x(range[0]), x2: x(range[1]), y1: y, y2: y, class: "span" }));
+    row.append(svg("circle", { cx: x(values[0]), cy: y, r: 5, class: "dot" }));
     const show = () => {
-      tip.replaceChildren(element("strong", label), ...modes.map((m, j) => element("span", metric(m, track) + " · " + rate(values[j]))));
+      tip.replaceChildren(element("strong", label), element("span", metric(modes[0], track) + " · " + rate(values[0])), ...(range ? [element("span", "95% interval · " + rate(range[0]) + " to " + rate(range[1]))] : []));
       tip.hidden = false;
       const box = row.getBoundingClientRect(), frame = tip.offsetParent.getBoundingClientRect();
       tip.style.top = box.bottom - frame.top + 4 + "px";
