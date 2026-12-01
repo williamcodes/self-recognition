@@ -6,11 +6,12 @@ import {
   options,
   modeName,
   subtypePicker,
+  currentRuns,
   name,
   rate,
   details,
   anchor,
-} from "./release-ui.js?v=swarm-set";
+} from "./release-ui.js?v=current-run";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -300,7 +301,6 @@ function showTrial(catalog, track, scenario, trial, run) {
     $("score-details").hidden = false;
     $("reproduce").hidden = false;
     for (const option of $("reader").options) option.text = name(catalog, option.value);
-    for (const option of $("run").options) option.text = track.runs.find(r => r.id === option.value).title;
     record.append(element("h3", "Trial record"));
     if (trial.authors) {
       trial.authors.forEach((author, i) => {
@@ -386,7 +386,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=swarm-set");
+  const catalog = await json("data/release/index.json?v=current-run");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);
@@ -399,7 +399,7 @@ async function start() {
     const track = tracks.find((t) => t.id === q.get("track")) || tracks[0];
     if (!track) throw Error("No scored runs available");
     const runs = track.runs.filter((r) => r.benchmark || r.id === q.get("run"));
-    const run = runs.find((r) => r.id === q.get("run")) || runs[0];
+    const run = runs.find((r) => r.id === q.get("run")) || runs.find(r => r.id === currentRuns[track.id].trials);
     if (!run) {
       location.replace("research-archive.html#group");
       return;
@@ -409,15 +409,9 @@ async function start() {
       tracks.map((t) => [t.id, t.name]),
       track.id,
     );
-    options(
-      $("run"),
-      runs.filter(r => r.subtype === run.subtype).map((r) => [r.id, r.title.replace("Astra/Sol", "Panel 1").replace("Astra/Fable", "Panel 2")]),
-      run.id,
-    );
     subtypePicker(track, run, r => visit({ track: track.id, run: r.id }));
     const base = { track: track.id, run: run.id };
     $("track").onchange = () => visit({ track: $("track").value });
-    $("run").onchange = () => visit({ ...base, run: $("run").value });
     $("results-link").href = run.benchmark ? "./" + fragment(base) : "research-archive.html";
     $("results-link").textContent = run.benchmark ? "Leaderboard" : "Research archive";
     $("run-description").textContent = run.note;

@@ -8,7 +8,7 @@
     <title>Self-Recognition · Benchmark</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="release.css" />
-    <script type="module" src="site.js?v=open-briefs"></script>
+    <script type="module" src="site.js?v=current-run"></script>
   </head>
   <body class="release">
     <header>
@@ -23,13 +23,13 @@
         <div class="actions"><a class="button" href="track.html">Try a blind task →</a><a class="button secondary" href="#results">See the results</a></div>
       </section>
       <section id="results" aria-labelledby="results-heading">
-        <div class="sectionhead"><h2 id="results-heading">Leaderboard</h2><a href="data/release/index.json">Score data ↓</a></div>
-        <p><a href="latest.html">Jenny Huang’s five-model OpenRouter results →</a></p>
+        <div class="sectionhead"><h2 id="results-heading">Leaderboard</h2><a id="score-data" href="data/openrouter-results.json">Score data ↓</a></div>
         <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
         <p role="status" id="loading">Loading scored runs…</p>
         <div id="run-view" hidden>
-          <div class="run-head"><div><h3 id="track-title"></h3><p class="blurb" id="track-description"></p></div><label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label><label class="run-picker">Scored run<select id="run"></select></label></div>
+          <div class="run-head"><div><h3 id="track-title"></h3><p class="blurb" id="track-description"></p></div><label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label></div>
           <p id="assignment-bank" hidden><a href="single-turn-assignments.html">Read the open-ended assignments for new runs →</a></p>
+          <p id="run-title"></p>
           <p id="sample-count" class="run-count"></p>
           <div id="score-table"></div>
           <p class="note" id="run-note"></p>

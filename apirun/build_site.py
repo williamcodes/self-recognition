@@ -139,7 +139,7 @@ const select = (track, run) => {
 function render() {
   const query = params();
   const track = catalog.tracks.find((t) => t.id === query.get("track")) || catalog.tracks[0];
-  const run = track.runs.find((r) => r.id === query.get("run")) || track.runs[0];
+  const run = track.runs.find(r => r.id === "openrouter-five-participant") || track.runs[0];
   $("track-tabs").replaceChildren(
     ...catalog.tracks.map((t) => {
       const button = element("button", t.name);
@@ -151,9 +151,7 @@ function render() {
   );
   $("loading").hidden = true;
   $("run-view").hidden = false;
-  $("run").replaceChildren(...track.runs.map((r) => new Option(r.title, r.id)));
-  $("run").value = run.id;
-  $("run").onchange = () => select(track.id, $("run").value);
+  $("run-title").textContent = run.title;
   $("track-title").textContent = track.name;
   $("track-description").textContent = track.description;
   $("sample-count").textContent = run.cases + " distinct scenarios · " + run.n + " reader judgments";
@@ -246,6 +244,7 @@ def main():
 
 
 def publish(catalog, new):
+    (ROOT / "docs/data/openrouter-results.json").write_text(json.dumps({"models": NAMES, "runs": new}, ensure_ascii=False, indent=2) + "\n")
     for track in catalog["tracks"]:
         track["runs"] = new[track["id"]]
     page = (ROOT / "docs" / "index.html").read_text()
@@ -263,6 +262,7 @@ def publish(catalog, new):
     start = page.index('<div class="sectionhead">')
     end = page.index('<div id="track-tabs"', start)
     page = page[:start] + '<h2 id="results-heading">Results by track</h2>\n        ' + page[end:]
+    page = re.sub(r'<label id="subtype-label".*?</label>', '', page)
     embedded = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")
     page = swap(page, "  </body>", f'    <script type="application/json" id="catalog">{embedded}</script>\n'
                                    f"    <script>{SCRIPT}    </script>\n  </body>")

@@ -45,7 +45,7 @@ async function main() {
       assert.equal(await page.locator("#case").inputValue(), trial.case);
     };
     await page.goto(base.href);
-    await page.waitForSelector("#score-table a");
+    await page.waitForSelector("#score-table tbody tr");
     const benchmarkTracks = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark));
     assert.deepEqual(await page.locator("#track-tabs button").allTextContents(), benchmarkTracks.map((t) => t.name));
     const groupTrack = catalog.tracks.find(t => t.id === "group");
@@ -66,38 +66,13 @@ async function main() {
       assert(track.runs.length, "missing " + track.id);
       for (const run of track.runs) {
         await page.goto(asset("index.html#" + new URLSearchParams({ track: track.id, run: run.id })));
-        if (!run.benchmark) {
-          await page.waitForURL("**/track.html#*");
-          await page.waitForSelector("#stimulus:visible");
-          assert.equal(await page.locator("#results-link").textContent(), "Research archive");
-          await page.locator("#results-link").click();
-          assert.equal(await page.locator('a[href="track.html#' + new URLSearchParams({ track: track.id, run: run.id }) + '"]').count(), 1);
-        } else {
-          await page.waitForFunction(
-            (title) => document.getElementById("track-title").textContent === title,
-            track.name,
-          );
-          assert.equal(
-            await page.locator("#project-tools").isVisible(),
-            track.id === "projects" && run.id === "release",
-          );
-          assert.match(
-            await page.locator("#sample-count").textContent(),
-            new RegExp("^" + run.cases + " distinct scenarios · " + run.n + " reader judgments$"),
-          );
-          const links = await page
-            .locator("#score-table td a")
-            .evaluateAll((nodes) => nodes.map((n) => n.href));
-          for (const url of links) {
-            const parts = new URLSearchParams(new URL(url).hash.slice(1));
-            const score = run.scores.find((s) => s.reader === parts.get("reader"));
-            assert(score.modes[parts.get("mode")]);
-          }
-          assert.deepEqual(
-            await page.locator("#run option").evaluateAll((items) => items.map((item) => item.value)),
-            track.runs.filter((item) => item.benchmark).map((item) => item.id),
-          );
-        }
+        await page.waitForFunction(name => document.querySelector("#track-title").textContent === name, track.name);
+        assert.equal(await page.locator("#run").count(), 0);
+        const id = {inline: "openrouter-five", projects: "openrouter-five", negotiation: "openrouter-five-participant", group: "unanchored"}[track.id];
+        const candidates = track.id === "group" ? track.runs : (await getJson("data/openrouter-results.json")).runs[track.id];
+        const displayed = candidates.find(r => r.id === id);
+        assert.equal(await page.locator("#run-title").textContent(), displayed.title);
+        assert.equal(await page.locator("#score-table tbody tr").count(), displayed.scores.length);
         const subset = await getJson(run.file);
         assert.equal(subset.trials.length, run.n);
         const categories = new Map();
@@ -193,9 +168,9 @@ async function main() {
     for (const w of widths) {
       await page.setViewportSize({ width: w, height: 840 });
       await page.goto(base.href);
-      await page.waitForSelector("#score-table a");
+      await page.waitForSelector("#score-table tbody tr");
       await width(w);
-      await page.locator("#score-table a").first().tap();
+      await page.getByRole("link", {name:"Try a blind task →"}).tap();
       await page.waitForSelector("#stimulus:visible");
       await width(w);
       const prev = await current();

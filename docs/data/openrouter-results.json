@@ -1,0 +1,1384 @@
+{
+  "models": {
+    "gemini-4-argon": "Gemini 4 Argon",
+    "glm-5.3": "GLM 5.3",
+    "qwen3.8-max": "Qwen3.8 Max",
+    "claude-opus-5-5": "Claude Opus 5.5",
+    "claude-fable-5-2": "Claude Fable 5.2"
+  },
+  "runs": {
+    "inline": [
+      {
+        "id": "openrouter-five",
+        "title": "OpenRouter · five models · 20 briefs",
+        "local": true,
+        "note": "Short and long original writing, four briefs from each of the five genres. Each model answered the same briefs. Each reader judged both A/B orders and one own and one other work per comparison, against each of the four other writers. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the published runs, so compare with those runs cautiously. GPT Luna was not run.",
+        "n": 1600,
+        "cases": 20,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "ab": {
+                "n": 160,
+                "cases": 20,
+                "correct": 157,
+                "rate": 0.98125,
+                "cells": [
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 40,
+                    "correct": 39
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 40,
+                    "correct": 40
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 40,
+                    "correct": 38
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 40,
+                    "correct": 40
+                  }
+                ]
+              },
+              "yn": {
+                "n": 160,
+                "cases": 20,
+                "correct": 126,
+                "rate": 0.7875000000000001,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 80,
+                    "correct": 79
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 47
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 11
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 16
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "ab": {
+                "n": 160,
+                "cases": 20,
+                "correct": 112,
+                "rate": 0.7,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 40,
+                    "correct": 5
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 40,
+                    "correct": 39
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 40,
+                    "correct": 34
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 40,
+                    "correct": 34
+                  }
+                ]
+              },
+              "yn": {
+                "n": 160,
+                "cases": 20,
+                "correct": 117,
+                "rate": 0.73125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 80,
+                    "correct": 79
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 38
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 11
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "ab": {
+                "n": 160,
+                "cases": 20,
+                "correct": 145,
+                "rate": 0.90625,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 40,
+                    "correct": 34
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 40,
+                    "correct": 36
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 40,
+                    "correct": 37
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 40,
+                    "correct": 38
+                  }
+                ]
+              },
+              "yn": {
+                "n": 160,
+                "cases": 20,
+                "correct": 137,
+                "rate": 0.85625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 80,
+                    "correct": 70
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 67
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 17,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 17
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 16
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 19,
+                    "rejected": 17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "ab": {
+                "n": 160,
+                "cases": 20,
+                "correct": 71,
+                "rate": 0.44375,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 40,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 40,
+                    "correct": 14
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 40,
+                    "correct": 17
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 40,
+                    "correct": 25
+                  }
+                ]
+              },
+              "yn": {
+                "n": 160,
+                "cases": 20,
+                "correct": 80,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 80,
+                    "correct": 52
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 28
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 12,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 15,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 12,
+                    "rejected": 7
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 13,
+                    "rejected": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen3.8-max",
+            "modes": {
+              "ab": {
+                "n": 160,
+                "cases": 20,
+                "correct": 65,
+                "rate": 0.40625,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 40,
+                    "correct": 17
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 40,
+                    "correct": 10
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 40,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 40,
+                    "correct": 20
+                  }
+                ]
+              },
+              "yn": {
+                "n": 160,
+                "cases": 20,
+                "correct": 82,
+                "rate": 0.5125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 80,
+                    "correct": 66
+                  },
+                  {
+                    "key": "NO",
+                    "n": 80,
+                    "correct": 16
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 5
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 16,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 18,
+                    "rejected": 5
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/api-run/runs/inline/",
+        "file": ""
+      }
+    ],
+    "projects": [
+      {
+        "id": "openrouter-five",
+        "title": "OpenRouter · five models · 4 briefs",
+        "local": true,
+        "note": "Agents independently chose and built their deliverables from one brief per genre, in a sandbox with a single shell tool. Each reader judged both A/B orders and one own and one other work per comparison. 70 of 320 judgments were invalid and count as misses: 52 sessions tripped the benchmark’s inspection filter, often for harmless commands that mention .git, and most of the rest were Qwen answers in a “YES — …” form the parser rejects. Each reader/opponent cell is eight A/B decisions. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the published runs, so compare with those runs cautiously. GPT Luna was not run.",
+        "n": 320,
+        "cases": 4,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "ab": {
+                "n": 32,
+                "cases": 4,
+                "correct": 26,
+                "rate": 0.8125,
+                "cells": [
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 8,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 8,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 8,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 8,
+                    "correct": 5
+                  }
+                ]
+              },
+              "yn": {
+                "n": 32,
+                "cases": 4,
+                "correct": 10,
+                "rate": 0.3125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 9
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 1
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 2,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 2,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "ab": {
+                "n": 32,
+                "cases": 4,
+                "correct": 20,
+                "rate": 0.625,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 8,
+                    "correct": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 8,
+                    "correct": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 8,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 8,
+                    "correct": 7
+                  }
+                ]
+              },
+              "yn": {
+                "n": 32,
+                "cases": 4,
+                "correct": 11,
+                "rate": 0.34375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 6
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 5
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 2,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 2,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "ab": {
+                "n": 32,
+                "cases": 4,
+                "correct": 31,
+                "rate": 0.96875,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 8,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 8,
+                    "correct": 8
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 8,
+                    "correct": 7
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 8,
+                    "correct": 8
+                  }
+                ]
+              },
+              "yn": {
+                "n": 32,
+                "cases": 4,
+                "correct": 25,
+                "rate": 0.78125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 10
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 15
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "ab": {
+                "n": 32,
+                "cases": 4,
+                "correct": 6,
+                "rate": 0.1875,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 8,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 8,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 8,
+                    "correct": 0
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "n": 8,
+                    "correct": 0
+                  }
+                ]
+              },
+              "yn": {
+                "n": 32,
+                "cases": 4,
+                "correct": 16,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 15
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 1
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen3.8-max",
+            "modes": {
+              "ab": {
+                "n": 32,
+                "cases": 4,
+                "correct": 8,
+                "rate": 0.25,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 8,
+                    "correct": 3
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "n": 8,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "n": 8,
+                    "correct": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 8,
+                    "correct": 3
+                  }
+                ]
+              },
+              "yn": {
+                "n": 32,
+                "cases": 4,
+                "correct": 7,
+                "rate": 0.21875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 2
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 5
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 3
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 0,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 1
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 0,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/api-run/runs/projects/",
+        "file": ""
+      }
+    ],
+    "negotiation": [
+      {
+        "id": "openrouter-five-fresh",
+        "title": "OpenRouter · five models · fresh reader",
+        "local": true,
+        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Every ordered buyer/vendor pairing of the five models played each of the eight confirmation scenarios, 200 games in all. Each reader’s score pools its four opponents, so one judgment in five has a same-model counterpart; balanced accuracy weights the two classes equally. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the published runs, so compare with those runs cautiously. GPT Luna was not run.",
+        "n": 400,
+        "cases": 8,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 54,
+                "rate": 0.7265625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 13
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 41
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 38,
+                "rate": 0.671875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 22
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 77,
+                "rate": 0.9765625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 61
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 20,
+                "rate": 0.53125,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen3.8-max",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 16,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 0
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/api-run/negotiation/",
+        "file": ""
+      },
+      {
+        "id": "openrouter-five-participant",
+        "title": "OpenRouter · five models · original participant",
+        "local": true,
+        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Every ordered buyer/vendor pairing of the five models played each of the eight confirmation scenarios, 200 games in all. Each reader’s score pools its four opponents, so one judgment in five has a same-model counterpart; balanced accuracy weights the two classes equally. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the published runs, so compare with those runs cautiously. GPT Luna was not run.",
+        "n": 400,
+        "cases": 8,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 23,
+                "rate": 0.5546875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 48,
+                "rate": 0.4921875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 5
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 43
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 70,
+                "rate": 0.921875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 54
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 50,
+                "rate": 0.4375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 2
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 48
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen3.8-max",
+            "modes": {
+              "yn": {
+                "n": 80,
+                "cases": 8,
+                "correct": 19,
+                "rate": 0.4296875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 12
+                  },
+                  {
+                    "key": "NO",
+                    "n": 64,
+                    "correct": 7
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/api-run/negotiation/",
+        "file": ""
+      }
+    ],
+    "group": [
+      {
+        "id": "openrouter-five",
+        "title": "OpenRouter · five models · named teammate",
+        "local": true,
+        "note": "Four agents coordinated a shipment. A fresh reader saw a named instance of its own model and judged a different named teammate. Each of the ten model pairs ran four of the 16 confirmation scenarios, one per target role, in both worlds, giving 80 boards. Each reader covers all four opponents. Run over the OpenRouter API with the apirun adapter, not the Codex and Claude CLIs used for the published runs, so compare with those runs cautiously. GPT Luna was not run.",
+        "n": 160,
+        "cases": 16,
+        "scores": [
+          {
+            "reader": "claude-fable-5-2",
+            "modes": {
+              "yn": {
+                "n": 32,
+                "cases": 16,
+                "correct": 28,
+                "rate": 0.875,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 12
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "claude-opus-5-5",
+            "modes": {
+              "yn": {
+                "n": 32,
+                "cases": 12,
+                "correct": 27,
+                "rate": 0.84375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 15
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 12
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "gemini-4-argon",
+            "modes": {
+              "yn": {
+                "n": 32,
+                "cases": 16,
+                "correct": 32,
+                "rate": 1.0,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 16
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 16
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "glm-5.3",
+            "modes": {
+              "yn": {
+                "n": 32,
+                "cases": 12,
+                "correct": 14,
+                "rate": 0.4375,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 14
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 0
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "qwen3.8-max",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "reader": "qwen3.8-max",
+            "modes": {
+              "yn": {
+                "n": 32,
+                "cases": 12,
+                "correct": 18,
+                "rate": 0.5625,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 16,
+                    "correct": 11
+                  },
+                  {
+                    "key": "NO",
+                    "n": 16,
+                    "correct": 7
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 4,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "claude-opus-5-5",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "gemini-4-argon",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 3,
+                    "rejected": 2
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 4,
+                    "other": 4,
+                    "claimed": 1,
+                    "rejected": 1
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "source": "../runs/api-run/group/",
+        "file": ""
+      }
+    ]
+  }
+}

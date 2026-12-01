@@ -27,7 +27,9 @@
         <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
         <p role="status" id="loading">Loading scored runs…</p>
         <div id="run-view" hidden>
-          <div class="run-head"><div><h3 id="track-title"></h3><p class="blurb" id="track-description"></p></div><label class="run-picker">Scored run<select id="run"></select></label></div>
+          <div class="run-head"><div><h3 id="track-title"></h3><p class="blurb" id="track-description"></p></div></div>
+          <p id="assignment-bank" hidden><a href="single-turn-assignments.html">Read the open-ended assignments for new runs →</a></p>
+          <p id="run-title"></p>
           <p id="sample-count" class="run-count"></p>
           <div id="score-table"></div>
           <p class="note" id="run-note"></p>
@@ -71,7 +73,7 @@ const select = (track, run) => {
 function render() {
   const query = params();
   const track = catalog.tracks.find((t) => t.id === query.get("track")) || catalog.tracks[0];
-  const run = track.runs.find((r) => r.id === query.get("run")) || track.runs[0];
+  const run = track.runs.find(r => r.id === "openrouter-five-participant") || track.runs[0];
   $("track-tabs").replaceChildren(
     ...catalog.tracks.map((t) => {
       const button = element("button", t.name);
@@ -83,9 +85,7 @@ function render() {
   );
   $("loading").hidden = true;
   $("run-view").hidden = false;
-  $("run").replaceChildren(...track.runs.map((r) => new Option(r.title, r.id)));
-  $("run").value = run.id;
-  $("run").onchange = () => select(track.id, $("run").value);
+  $("run-title").textContent = run.title;
   $("track-title").textContent = track.name;
   $("track-description").textContent = track.description;
   $("sample-count").textContent = run.cases + " distinct scenarios · " + run.n + " reader judgments";

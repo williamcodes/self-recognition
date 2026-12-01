@@ -1,7 +1,9 @@
-import { $, element, json, fragment, options, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=swarm-set";
+import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=current-run";
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=swarm-set");
+  const catalog = await json("data/release/index.json?v=current-run");
+  const aggregates = await json("data/openrouter-results.json?v=current-run");
+  Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
   const select = (track, run) => {
@@ -11,17 +13,8 @@ async function start() {
     const query = params();
     const published = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark));
     const track = catalog.tracks.find((t) => t.id === query.get("track")) || published[0];
-    const requested = track.runs.find((r) => r.id === query.get("run"));
-    if (!track.runs.some((r) => r.benchmark) && !requested) {
-      location.replace("research-archive.html#group");
-      return;
-    }
-    if (requested && !requested.benchmark) {
-      location.replace("track.html" + location.hash);
-      return;
-    }
-    const runs = track.runs.filter((r) => r.benchmark);
-    const run = requested || runs[0];
+    const id = currentRuns[track.id].score;
+    const run = track.runs.find(r => r.id === id) || aggregates.runs[track.id].find(r => r.id === id);
     tabs.replaceChildren(
       ...published.map((t) => {
         const button = element("button", t.name);
@@ -41,12 +34,8 @@ async function start() {
       if (r.benchmark) select(track.id, r.id);
       else location.assign("track.html" + fragment({ track: track.id, run: r.id }));
     });
-    options(
-      $("run"),
-      runs.filter(r => r.subtype === run.subtype).map((r) => [r.id, r.title]),
-      run.id,
-    );
-    $("run").onchange = () => select(track.id, $("run").value);
+    $("score-data").href = run.local ? "data/openrouter-results.json" : "data/release/index.json";
+    $("run-title").textContent = run.title;
     $("assignment-bank").hidden = track.id !== "inline";
     $("track-title").textContent = track.name;
     $("track-description").textContent = track.description;
@@ -77,7 +66,7 @@ async function start() {
           cell.textContent = "—";
           continue;
         }
-        const link = anchor(
+        const link = run.local ? element("span") : anchor(
           "",
           "track.html" +
             fragment({
@@ -113,16 +102,18 @@ async function start() {
     }
     wrap.append(table);
     $("score-table").replaceChildren(wrap);
-    $("run-note").textContent = run.note;
+    $("run-note").textContent = run.note + (run.local ? " Jenny Huang published aggregate scores for this run. Individual trials are unavailable." : "");
     $("project-tools").hidden = !(track.id === "projects" && run.id === "release");
     $("project-evidence").hidden = $("project-tools").hidden;
     $("typography").hidden = !(track.id === "group" || (track.id === "negotiation" && run.id.startsWith("cross-family-")));
     $("typography-note").textContent = track.id === "group"
       ? "An apostrophe-only rule got all 32 Astra/Fable confirmation judgments right. After apostrophes were standardized, the models still got 31 of 32 right."
       : "Astra and Fable used different harnesses and punctuation. The related group experiment tested how much apostrophe style mattered.";
+    $("browse-run").hidden = $("download-run").hidden = Boolean(run.local);
     $("browse-run").href = "track.html" + fragment({ track: track.id, run: run.id });
     $("download-run").href = run.file;
-    $("run-source").href = run.source;
+    $("run-source").href = run.local ? "https://github.com/williamcodes/self-recognition/pull/1" : run.source;
+    $("run-source").textContent = run.local ? "Run notes ↗" : "Run archive ↗";
   }
   addEventListener("hashchange", render);
   render();

@@ -66,3 +66,11 @@ export function subtypePicker(track, run, selectRun) {
   options($("subtype"), subtypes.map(s => [s, available.some(r => r.subtype === s && r.benchmark) ? s : s + " (pilot)"]), run.subtype);
   $("subtype").onchange = () => selectRun(available.find(r => r.subtype === $("subtype").value));
 }
+
+// Maintainers choose the displayed score and the latest run with public trial records.
+export const currentRuns = {
+  inline: { score: "openrouter-five", trials: "cross-family" },
+  projects: { score: "openrouter-five", trials: "release" },
+  negotiation: { score: "openrouter-five-participant", trials: "cross-family-confirmation-participant" },
+  group: { score: "unanchored", trials: "unanchored" },
+};
