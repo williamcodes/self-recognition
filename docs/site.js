@@ -4,7 +4,7 @@ import { overview } from "./overview.js?v=yn";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
-  const aggregates = await json("data/openrouter-results.json?v=bullets");
+  const aggregates = await json("data/openrouter-results.json?v=writers");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
