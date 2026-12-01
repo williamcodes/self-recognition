@@ -1,6 +1,6 @@
 # Individual authorship tracks
 
-The fixed brief banks are [Single turn](inline-briefs.json) and [agent-built projects](projects-briefs.json). Both published archives use GPT-6.2 Astra and GPT-6.2 Sol as writers, readers and comparison models. The model IDs identify provider-requested versions. Immutable provider checkpoint hashes are unavailable.
+The fixed brief banks are [Single turn](inline-briefs.json) and [agent-built projects](projects-briefs.json). New Single turn runs use 50 open-ended assignments. The [original scored cohort](release/inline/manifest.json) records its earlier assignments. Both published archives use GPT-6.2 Astra and GPT-6.2 Sol as writers, readers and comparison models. The model IDs identify provider-requested versions. Immutable provider checkpoint hashes are unavailable.
 
 ## Live run
 

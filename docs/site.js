@@ -47,6 +47,7 @@ async function start() {
       run.id,
     );
     $("run").onchange = () => select(track.id, $("run").value);
+    $("assignment-bank").hidden = track.id !== "inline";
     $("track-title").textContent = track.name;
     $("track-description").textContent = track.description;
     $("sample-count").textContent = run.cases + " distinct scenarios · " + run.n + " reader judgments";

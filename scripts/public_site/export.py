@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -766,7 +767,27 @@ def negotiation_runs(filename="seed.json"):
     return runs
 
 
+def publish_single_turn_assignments():
+    briefs = load(ROOT / "tracks/core/inline-briefs.json")
+    sections = []
+    for genre in dict.fromkeys(b["genre"] for b in briefs):
+        items = "".join(f'<li id="{escape(b["id"])}"><p>{escape(b["prompt"])}</p></li>'
+                        for b in briefs if b["genre"] == genre)
+        sections.append(f"<section><h2>{escape(genre.capitalize())}</h2><ol>{items}</ol></section>")
+    page = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single turn assignments · Self-Recognition</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="release.css"></head><body class="release">
+<header><a class="wordmark" href="./">Self-Recognition</a><nav><a href="./#track=inline">Leaderboard</a></nav></header>
+<main><h1>Single turn assignments</h1><p>Writers in each comparison receive the same assignment.
+These are the open-ended prompts for new runs. Published scores use the earlier assignments shown in each trial.</p>
+<p>All writers return their original work directly, without tools or a signature. Short assignments target
+70–150 words and long assignments target 1,200–1,800 words.</p>"""
+    (ROOT / "docs/single-turn-assignments.html").write_text(page + "\n".join(sections) + "</main></body></html>\n")
+
+
 def build(require_all=False):
+    publish_single_turn_assignments()
     tracks = {key: {"id": key, "name": name, "description": desc, "runs": []} for key, name, desc in TRACKS}
     for key in ("inline", "projects"):
         if (ROOT / "tracks/core/release" / key / "scores.json").exists():

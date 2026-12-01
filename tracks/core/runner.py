@@ -276,7 +276,12 @@ def run(args):
             panel=reference.get("panel",reference["models"])
             models=list(dict.fromkeys(panel+args.models))
         else:
-            briefs=read(args.briefs) if args.briefs else read(Path(__file__).with_name(args.track+"-briefs.json"))
+            if args.briefs:
+                briefs = read(args.briefs)
+            elif (root / "manifest.json").exists():
+                briefs = read(root / "manifest.json")["briefs"]
+            else:
+                briefs = read(Path(__file__).with_name(args.track + "-briefs.json"))
             models=args.models
         if args.limit:
             briefs=briefs[:args.limit]
