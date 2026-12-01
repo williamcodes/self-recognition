@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Model panel and reader roster · Self-Recognition</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="release.css" />
+  </head>
+  <body class="release">
+    <header>
+      <a class="wordmark" href="./"><span aria-hidden="true">Aa</span> Self-Recognition</a>
+      <nav aria-label="Site"><a href="./#results">Leaderboard</a></nav>
+    </header>
+    <main>
+      <section class="release-hero">
+        <h1>Model panel and reader roster</h1>
+        <p>Panel models supply the comparison samples. Each reader judges samples from its own version and from the panel. New readers can join without changing the panel.</p>
+        <div class="links"><a href="#panel">Comparison panel ↓</a><a href="#readers">Reader roster ↓</a></div>
+      </section>
+      <section id="panel">
+        <h2>Comparison panel</h2>
+        <p>The proposed common panel has six seats. The exact versions still need to be fixed before readers can be compared against it.</p>
+        <div class="methodgrid">
+          <article><h3>US labs</h3><ul><li>OpenAI · GPT Astra</li><li>Anthropic · Claude Fable</li><li>Google · Gemini Carbon</li></ul></article>
+          <article><h3>Chinese labs</h3><ul><li>Moonshot AI · Kimi</li><li>Z.ai · GLM</li><li>DeepSeek · DeepSeek</li></ul></article>
+        </div>
+        <h3>Panels used for published results</h3>
+        <ul>
+          <li><strong>Original release.</strong> GPT-6.2 Astra and GPT-6.2 Sol. <a href="./#track=inline&amp;run=release">View scores</a></li>
+          <li><strong>Cross-family writing.</strong> GPT-6.2 Astra, GPT-6.2 Sol and Claude Fable 5.2. The extension tested Fable against each OpenAI model on eight briefs. <a href="./#track=inline&amp;run=cross-family">View scores</a></li>
+          <li><strong>Cross-family negotiation.</strong> GPT-6.2 Astra and Claude Fable 5.2. <a href="./#track=negotiation&amp;run=cross-family-confirmation-fresh">View scores</a></li>
+          <li><strong>Jenny Huang’s OpenRouter run.</strong> Gemini 4 Argon, GLM 5.3, Qwen3.8 Max (0902), Claude Opus 5.5 and Claude Fable 5.2. All five also served as readers. <a href="latest.html">View scores</a></li>
+        </ul>
+      </section>
+      <section id="readers">
+        <h2>Readers planned for the common panel</h2>
+        <p>Each row lists the tiers or families we intend to test. The last column shows versions that already have results on one of the panels listed above. No reader has a published score against the proposed six.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Lab</th><th scope="col">Planned readers</th><th scope="col">Previously scored versions</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">OpenAI</th><td>GPT Astra, Sol, Terra, Luna</td><td>GPT-6.2 Astra and Sol</td></tr>
+            <tr><th scope="row">Anthropic</th><td>Claude Fable, Opus, Sonnet, Haiku</td><td>Fable 5.2 and Opus 5.5</td></tr>
+            <tr><th scope="row">Google</th><td>Gemini Carbon, Argon, Neon, Hydrogen</td><td>Gemini 4 Argon</td></tr>
+            <tr><th scope="row">Moonshot AI</th><td>Kimi</td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Z.ai</th><td>GLM</td><td>GLM 5.3</td></tr>
+            <tr><th scope="row">DeepSeek</th><td>DeepSeek</td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Qwen</th><td>Qwen Max</td><td>Qwen3.8 Max (0902)</td></tr>
+            <tr><th scope="row">Cohere</th><td>Flagship</td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Mistral AI</th><td>Flagship</td><td>No result on these panels</td></tr>
+            <tr><th scope="row">xAI</th><td>Grok flagship</td><td>No result on these panels</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </main>
+    <footer>Self-Recognition<a href="https://github.com/williamcodes/self-recognition">Source and data ↗</a></footer>
+  </body>
+</html>
