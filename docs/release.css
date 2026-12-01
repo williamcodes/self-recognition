@@ -15,11 +15,9 @@
 #overview .blurb { max-width: 60ch; margin: 5px 0 16px; font-size: 16px; }
 .plots { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .plot { padding: 16px 14px 10px; }
-.plot h3 { margin: 0; }
+.plot h3 { margin: 0 0 8px; }
 .release .plot-title { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; font-size: 18px; font-weight: 650; letter-spacing: -.02em; color: var(--ink); cursor: pointer; text-align: left; }
 .release .plot-title:hover { text-decoration: underline; }
-.plot-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
-.plot-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot .grid { stroke: var(--line); stroke-width: 1; }
 .plot .chance { stroke: #9fb0c1; stroke-width: 1; }
