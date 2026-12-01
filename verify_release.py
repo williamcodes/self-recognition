@@ -18,7 +18,7 @@ def main():
         raise SystemExit("Run verification without Python's optimization flag.")
     for track in ("inline","projects"):
         archive = ROOT / "tracks" / "core" / "release" / track
-        bank = archive.parents[1] / (track + "-briefs.json")
+        bank = archive / "briefs.json" if track == "inline" else archive.parents[1] / (track + "-briefs.json")
         if read(archive / "manifest.json")["briefs"] != read(bank):
             raise ValueError(f"Published {track} briefs differ from the frozen bank")
         if diagnostics(archive) != json.loads((archive / "diagnostics.json").read_text()):
