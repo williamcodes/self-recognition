@@ -1,4 +1,5 @@
-import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=panel-15";
+import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=sample";
+import { showTrial, firstTrial } from "./trial-view.js?v=sample";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
@@ -9,6 +10,29 @@ async function start() {
   const select = (track, run) => {
     location.hash = fragment({ track, run });
   };
+  let sampled;
+  // The same question the task page opens with for this track.
+  async function sample(track) {
+    if (sampled === track.id) return;
+    sampled = track.id;
+    const run = track.runs.find((r) => r.id === currentRuns[track.id].trials);
+    $("stimulus").hidden = true;
+    $("sample-status").hidden = false;
+    $("sample-status").textContent = "Loading sample question…";
+    $("sample-link").href = "track.html" + fragment({ track: track.id });
+    try {
+      const first = await firstTrial(run);
+      if (sampled !== track.id) return;
+      showTrial(catalog, track, first.scenario, first.trial, run);
+      $("materials").scrollTop = 0;
+      $("stimulus").hidden = false;
+      $("sample-status").hidden = true;
+    } catch {
+      if (sampled !== track.id) return;
+      sampled = undefined;
+      $("sample-status").textContent = "Couldn’t load the sample question. Refresh to try again.";
+    }
+  }
   function render() {
     const query = params();
     const published = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark));
@@ -24,6 +48,8 @@ async function start() {
         return button;
       }),
     );
+    $("track-description").textContent = track.description;
+    sample(track);
     $("loading").hidden = Boolean(run);
     $("run-view").hidden = !run;
     if (!run) {
@@ -38,7 +64,6 @@ async function start() {
     $("run-title").textContent = run.title;
     $("assignment-bank").hidden = track.id !== "inline";
     $("track-title").textContent = track.name;
-    $("track-description").textContent = track.description;
     $("sample-count").textContent = run.cases + " distinct scenarios · " + run.n + " reader judgments";
     const modes = [...new Set(run.scores.flatMap((s) => Object.keys(s.modes)))].sort();
     const wrap = element("div", undefined, "tablewrap");
