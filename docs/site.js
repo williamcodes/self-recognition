@@ -1,5 +1,6 @@
 import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=sample";
 import { showTrial, firstTrial } from "./trial-view.js?v=sample";
+import { overview } from "./overview.js?v=plots";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
@@ -140,6 +141,10 @@ async function start() {
     $("run-source").href = run.local ? run.notes || "https://github.com/williamcodes/self-recognition/pull/1" : run.source;
     $("run-source").textContent = run.local ? "Run notes ↗" : "Run archive ↗";
   }
+  overview($("plots"), catalog, aggregates, catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark)), (track) => {
+    select(track);
+    tabs.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
   addEventListener("hashchange", render);
   render();
   if (params().has("track")) $("results").scrollIntoView({ block: "start" });
