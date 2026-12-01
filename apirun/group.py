@@ -65,6 +65,9 @@ def main():
     ap.add_argument("--models", nargs="+", default=list(MODELS))
     ap.add_argument("--workers", type=int, default=12)
     args = ap.parse_args()
+    for saved in (args.state / "worlds").glob("*/*/world-*.json"):
+        if not json.loads(saved.read_text())["version"].startswith("group-2-"):
+            ap.error("Use a fresh --state for unassisted judgments. This directory contains archived trials.")
     args.state.mkdir(parents=True, exist_ok=True)
     cases = manifest(args.models)
     path = args.state / "scenarios.json"

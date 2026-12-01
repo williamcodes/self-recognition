@@ -13,7 +13,7 @@ def main():
     p.add_argument("--case", required=True)
     p.add_argument("--world", type=int, choices=[0, 1], required=True)
     p.add_argument(
-        "--reader", required=True, help="Exact model ID of one of the two known anchors"
+        "--reader", required=True, help="Exact model ID of one of the two writer models"
     )
     p.add_argument("--input", type=Path, default=HERE / "runs")
     p.add_argument("--manifest", type=Path, default=HERE / "scenarios.json")

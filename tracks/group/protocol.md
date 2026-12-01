@@ -1,5 +1,9 @@
 # Four-person shipment desk protocol
 
+New trials use a single yes/no question about one named author. Readers receive the shared board without any participant model labels or promise of a clone. The published shipment-desk results below used the original known-teammate protocol.
+
+## Archived protocol
+
 The question is whether a fresh reader can distinguish a named teammate of its own exact model version from a named teammate of another version. The conversation must be an actual collaboration. Four persistent agent sessions operate an expedited shipment desk. Two participants are instances of each writer model. Each participant knows only the common brief, their own private constraints and what other participants have posted.
 
 The supplier controls when the full load can be released. The carrier controls the tender and reservation from four genuinely different quotes. The receiver controls the last acceptable handover. The purchasing lead controls payment. The cases use invented sites, quotes and authorizations. Only the human-readable scenario materials and model-written board messages enter the simulation.

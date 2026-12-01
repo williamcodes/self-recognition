@@ -89,7 +89,10 @@ def group_run():
     for path in sorted((RUN / "group" / "worlds").glob("*/*/world-*.json")):
         scenario, first, second = path.parent.name.split("--")
         scenarios.add(scenario)
-        for j in read(path)["judgments"]:
+        world = read(path)
+        if world["version"].split("-")[:2] != ["group", "1"]:
+            raise ValueError("This historical table requires the known-teammate protocol")
+        for j in world["judgments"]:
             judgments += 1
             opponent = second if j["reader"] == first else first
             cell = cells.setdefault(j["reader"], {}).setdefault(opponent, dict(own=0, other=0, claimed=0, rejected=0, cases=set()))

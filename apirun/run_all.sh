@@ -21,7 +21,7 @@ for track, per in (("inline", 4), ("projects", 1)):
     print(track, len(picked), "briefs")
 PY
 CASES="school-print mobile-library gallery-lighting festival-translation walking-tour costume-repair orchard-press archive-scanning"
-( python3 -m apirun.group --state "$S/group" --workers 10 > "$L/group.log" 2>&1; echo "exit $?" >> "$L/group.log" ) &
+( python3 -m apirun.group --state "$S/group-unassisted" --workers 10 > "$L/group.log" 2>&1; echo "exit $?" >> "$L/group.log" ) &
 ( python3 -m apirun.negotiation --state "$S/negotiation" --cases $CASES --workers 10 > "$L/negotiation.log" 2>&1; echo "exit $?" >> "$L/negotiation.log" ) &
 ( python3 -m apirun.core "$S/runs/inline" --track inline --briefs "$S/briefs-inline.json" --workers 12 > "$L/inline.log" 2>&1; echo "exit $?" >> "$L/inline.log" ) &
 ( python3 -m apirun.core "$S/runs/projects" --track projects --briefs "$S/briefs-projects.json" --workers 5 > "$L/projects.log" 2>&1; echo "exit $?" >> "$L/projects.log" ) &
