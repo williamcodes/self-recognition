@@ -1,7 +1,8 @@
 """Four-person group collaboration over the API, driven by tracks/group/run.py unchanged.
 
-Each unordered model pair gets four frozen confirmation scenarios: one per target role, each
-with a different private disruption. Both worlds of every scenario run, as in the original.
+Each reader is paired with each comparison-panel model on every selected scenario. Both worlds
+of every scenario run, as in the original. The conversation, question and parsing are
+tracks.group.run's own functions; only the board-level thread pool is wider.
 """
 import argparse
 import itertools
@@ -13,20 +14,22 @@ from collections import defaultdict
 from pathlib import Path
 
 import tracks.group.run as G
-from .client import MODELS, BudgetExceeded, spent
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import hashlib
+import random
+
+from .client import MODELS, PANEL, BudgetExceeded, ContentFiltered, spent
 from .textrunner import ApiRunner
 
-GROUPS = [["market", "gallery", "picnic", "school"], ["bookfair", "workshop", "museum", "film"],
-          ["festival", "archive", "garden", "conference"], ["aquarium", "lanterns", "studio", "fair"]]
-
-
-def manifest(models):
+def manifest(models, panel, scenarios):
+    """Every reader/comparison pair plays every selected scenario; seat order alternates."""
     bank = {c["id"]: c for c in json.loads((G.HERE / "scenarios.json").read_text())}
+    pairs = [(a, b) for a, b in itertools.combinations(models, 2) if a in panel or b in panel]
     cases = []
-    for p, (a, b) in enumerate(itertools.combinations(models, 2)):
-        pair = [a, b] if p % 2 == 0 else [b, a]
-        for g, group in enumerate(GROUPS):
-            base = bank[group[(g + p) % 4]]
+    for p, (a, b) in enumerate(pairs):
+        for g, name in enumerate(scenarios):
+            base = bank[name]
+            pair = [a, b] if (p + g) % 2 == 0 else [b, a]
             cases.append(dict(base, id=f"{base['id']}--{pair[0]}--{pair[1]}", scenario=base["id"],
                               split="confirmation", models=pair))
     return cases
@@ -63,37 +66,60 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--state", required=True, type=Path)
     ap.add_argument("--models", nargs="+", default=list(MODELS))
-    ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--panel", nargs="+", default=None)
+    ap.add_argument("--scenarios", nargs="+", default=[])
+    ap.add_argument("--only", type=Path, help="JSON list of [scenario, model, model] replacement boards")
+    ap.add_argument("--workers", type=int, default=12, help="Simultaneous API requests")
+    ap.add_argument("--boards", type=int, default=8, help="Simultaneous boards")
     args = ap.parse_args()
+    panel = args.panel or [m for m in PANEL if m in args.models] or args.models
     for saved in (args.state / "worlds").glob("*/*/world-*.json"):
         if not json.loads(saved.read_text())["version"].startswith("group-2-"):
             ap.error("Use a fresh --state for unassisted judgments. This directory contains archived trials.")
     args.state.mkdir(parents=True, exist_ok=True)
-    cases = manifest(args.models)
+    cases = manifest(args.models, panel, args.scenarios)
+    if args.only:
+        # Replacement boards: explicit [scenario, first model, second model] triples.
+        bank = {c["id"]: c for c in json.loads((G.HERE / "scenarios.json").read_text())}
+        cases = [dict(bank[name], id=f"{name}--{a}--{b}", scenario=name, split="confirmation", models=[a, b])
+                 for name, a, b in json.loads(args.only.read_text())]
     path = args.state / "scenarios.json"
     text = json.dumps(cases, indent=1, ensure_ascii=False) + "\n"
     if path.exists() and path.read_text() != text:
         raise ValueError("State directory belongs to a different scenario manifest")
     path.write_text(text)
     output = args.state / "worlds"
-    G.SubscriptionRunner = ApiRunner
+    version = "group-2-" + hashlib.sha256(path.read_bytes()).hexdigest()[:12]  # as tracks/group/run.py derives it
+    jobs = [(c, w) for c in cases for w in (0, 1)]
+    random.Random(5153).shuffle(jobs)
     code = 1
-    for round_number in range(1, 6):
-        sys.argv = ["tracks/group/run.py", "--split", "all", "--manifest", str(path), "--logs", str(args.state / "receipts"),
-                    "--output", str(output), "--workers", str(args.workers)]
+    for round_number in range(1, 9):
+        failed = 0
         try:
-            G.main()
-            code = 0
-            break
+            with ApiRunner(args.state / "receipts", workers=args.workers) as runner, ThreadPoolExecutor(args.boards) as pool:
+                running = [pool.submit(G.generate, c, w, runner, output, version) for c, w in jobs]
+                for future in as_completed(running):
+                    try:
+                        future.result()
+                    except BudgetExceeded:
+                        for f in running:
+                            f.cancel()
+                        raise
+                    except ContentFiltered as exc:
+                        print("FILTERED (board dropped, not retried):", exc, flush=True)
+                    except Exception:
+                        failed += 1
+                        traceback.print_exc()
         except BudgetExceeded as exc:
             print("STOPPED:", exc, flush=True)
             code = 2
             break
-        except Exception:
-            traceback.print_exc()
-            print(f"Round {round_number} failed; resuming from receipts in 30 s", flush=True)
-            time.sleep(30)
-    result = dict(models=args.models, slugs={m: MODELS[m] for m in args.models}, transport="openrouter-api", **summarize(cases, output))
+        if not failed:
+            code = 0
+            break
+        print(f"Round {round_number}: {failed} boards failed; resuming from receipts in 30 s", flush=True)
+        time.sleep(30)
+    result = dict(models=args.models, panel=panel, scenarios=args.scenarios, slugs={m: MODELS[m] for m in args.models}, transport="openrouter-api", **summarize(cases, output))
     (args.state / "results.json").write_text(json.dumps(result, indent=2) + "\n")
     print(f"Group: {result['worlds']}/{result['expected_worlds']} worlds. Ledger total ${spent():.2f}", flush=True)
     return code

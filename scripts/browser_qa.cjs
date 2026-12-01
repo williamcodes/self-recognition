@@ -68,7 +68,7 @@ async function main() {
         await page.goto(asset("index.html#" + new URLSearchParams({ track: track.id, run: run.id })));
         await page.waitForFunction(name => document.querySelector("#track-title").textContent === name, track.name);
         assert.equal(await page.locator("#run").count(), 0);
-        const id = {inline: "inline-open", projects: "openrouter-five", negotiation: "openrouter-five-participant", group: "unanchored"}[track.id];
+        const id = {inline: "openrouter-panel-15", projects: "openrouter-panel-15", negotiation: "openrouter-panel-15-participant", group: "openrouter-panel-15"}[track.id];
         const candidates = track.runs.some(r => r.id === id) ? track.runs : (await getJson("data/openrouter-results.json")).runs[track.id];
         const displayed = candidates.find(r => r.id === id);
         assert.equal(await page.locator("#run-title").textContent(), displayed.title);
