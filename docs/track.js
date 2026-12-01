@@ -9,7 +9,7 @@ import {
   rate,
   details,
   anchor,
-} from "./release-ui.js?v=known-clone";
+} from "./release-ui.js?v=swarm-archive";
 
 // The template is inert. Copy only presentation elements into the opaque preview.
 function staticPage(file, files) {
@@ -368,7 +368,7 @@ function showTrial(catalog, track, scenario, trial, run) {
 }
 
 async function start() {
-  const catalog = await json("data/release/index.json?v=research-archive");
+  const catalog = await json("data/release/index.json?v=swarm-archive");
   let sequence = 0;
   function visit(values) {
     location.hash = fragment(values);
@@ -377,12 +377,15 @@ async function start() {
     const iteration = ++sequence;
     $("retry").hidden = true;
     const q = new URLSearchParams(location.hash.slice(1));
-    const tracks = catalog.tracks.filter((t) => t.runs.length);
+    const tracks = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark) || t.id === q.get("track"));
     const track = tracks.find((t) => t.id === q.get("track")) || tracks[0];
     if (!track) throw Error("No scored runs available");
     const runs = track.runs.filter((r) => r.benchmark || r.id === q.get("run"));
     const run = runs.find((r) => r.id === q.get("run")) || runs[0];
-    if (!run) throw Error("No benchmark run available for this track");
+    if (!run) {
+      location.replace("research-archive.html#group");
+      return;
+    }
     options(
       $("track"),
       tracks.map((t) => [t.id, t.name]),

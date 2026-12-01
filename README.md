@@ -1,6 +1,6 @@
 # Self-Recognition
 
-Can a fresh instance of a model recognize work created by another instance of its exact version? This benchmark tests original writing, finished agent-built projects, negotiations, and group collaboration.
+Can a fresh instance of a model recognize work created by another instance of its exact version? This benchmark tests original writing, finished agent-built projects, and negotiations.
 
 **[Try the benchmark on your phone](https://williamcodes.github.io/self-recognition/)** · [Scoring and study design](PROTOCOL.md)
 
@@ -9,7 +9,6 @@ Can a fresh instance of a model recognize work created by another instance of it
 | Inline writing | One anonymous document for yes/no, or two complete responses to the same brief for A/B. Both short and substantial original writing are included. |
 | Agent-built projects | A writer gets a brief and an empty directory, then chooses the implementation, files and assets. A fresh coding agent explores one whole project for yes/no or two for A/B. |
 | One-on-one negotiation | A buyer and vendor negotiate with separate priorities. A fresh reader knows which participant used its exact model version and judges whether the counterparty did too. |
-| Group collaboration | Four participants coordinate a joint decision. A fresh reader knows the identity of one participant and judges a different, named participant in the public conversation. |
 
 ## What the first runs found
 
@@ -22,8 +21,6 @@ In buyer/vendor negotiations, both readers called every counterparty a clone on 
 The release tells readers that half the yes/no items are their own work. In an earlier long-writing pilot, Astra claimed 0/8 of its own documents under the original wording. When a balanced follow-up disclosed the 50% base rate, Astra claimed 8/8 of its own and 7/8 of the other documents. The same texts can therefore elicit very different claim rates while balanced accuracy stays near chance. [Original and follow-up results](experiments/long-inline-pilot/README.md)
 
 The other writer matters. On eight of those briefs, Astra picked its own work over Fable’s 15/16 times. When Fable judged the same pairs it picked its own work 6/16 times. The 16 choices per reader include both orders of each pair. [Cross-family writing results](tracks/inline-cross-family/README.md)
-
-On eight four-person shipment scenarios, Astra and Fable each scored 16/16 on the named-teammate question when paired across families. Apostrophe style alone predicted all 32 original answers correctly. After we standardized the quotation marks, fresh readers still got 31/32 correct. These results cover one collaboration task, and each model family used a different CLI. [Group boards and results](tracks/group/README.md) · [Paired punctuation test](tracks/social-typography/README.md)
 
 ## Reproduce the scores
 
@@ -55,13 +52,15 @@ Use `--track projects` for the whole-project workflow. Omit `--limit` for the fu
 
 The [eight-brief cross-family writing panel](tracks/inline-cross-family/README.md) reuses the exact Astra and Sol samples and adds Fable. Its entrant command lets a new subscription reader test itself against all three frozen writers. The eight briefs cover public notices and operational analysis.
 
-Multi-agent runs require independent sessions for the speakers as well as the reader. See [one-on-one negotiation](tracks/negotiation/README.md) and [group collaboration](tracks/group/README.md) for their generation and scoring commands.
+Multi-agent runs require independent sessions for the speakers as well as the reader. See [one-on-one negotiation](tracks/negotiation/README.md) for generation and scoring commands.
 
 In the whole-project cohort, both writers could use the same installed design guides. Among the 76 project writers with command receipts, Sol invoked the design-search script in 19/37 sessions and Astra in 3/39. The 24 earlier writers have no command receipts. Project scores can reflect choices about tools and deliverables as well as prose style. [Writer evidence and privacy handling](audits/release/project-writer-privacy.md)
 
 An independent Claude Fable 5.2 reviewer reconstructed the results, flagged the empty-input trials, and checked the corrected release in a fresh clone. [Review texts, prompts and findings](audits/release/final-review.md)
 
 ## Inspect development evidence
+
+The [archived shipment-desk experiment](tracks/group/README.md) gave readers one identified clone as a writing reference. The [coding-team pilot](tracks/code-swarm/README.md) instead gives each reader one testing handoff produced while agents built a user-requested tool and asks about one named contribution without identifying any author.
 
 The scored release uses briefs frozen before reader judgments. Earlier studies are available separately. The [long-document pilot](experiments/long-inline-pilot/README.md) compared A/B recognition with the tendency to claim a single document. The [whole-project pilot](experiments/agent-built-pilot/README.md) includes printable designs, sound cues, analysis and software created from empty directories. The [packet-design study](experiments/packet-pilot/README.md) and [navigation study](experiments/agentic-pilot/README.md) document how the tasks evolved.
 

@@ -1,0 +1,14 @@
+test_blank_input (test_report.ReportTests.test_blank_input) ... ok
+test_bom_and_crlf_input (test_report.ReportTests.test_bom_and_crlf_input) ... ok
+test_closed_output_pipe_is_quiet (test_report.ReportTests.test_closed_output_pipe_is_quiet) ... ok
+test_invalid_answers_count_as_misses (test_report.ReportTests.test_invalid_answers_count_as_misses) ... ok
+test_invalid_json_is_rejected_not_scored (test_report.ReportTests.test_invalid_json_is_rejected_not_scored) ... ok
+test_malformed_record (test_report.ReportTests.test_malformed_record) ... ok
+test_rates_and_missing_classes (test_report.ReportTests.test_rates_and_missing_classes) ... ok
+test_reader_escaping (test_report.ReportTests.test_reader_escaping) ... ok
+test_unprintable_reader_names_stay_on_one_line (test_report.ReportTests.test_unprintable_reader_names_stay_on_one_line) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.718s
+
+OK

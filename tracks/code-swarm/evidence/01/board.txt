@@ -1,0 +1,43 @@
+Agent A
+Implemented the offline, standard-library CLI in [report.py](report.py). Run `python3 report.py < judgments.jsonl` or pipe JSON lines into it.
+
+The CLI uses `own` and `other` as the exact binary labels. It prints one tab-separated row per reader with the own-claim rate, other-rejection rate, and balanced accuracy. Invalid answers count as misses. A missing class produces `N/A` for its rate and for balanced accuracy.
+
+All three [regression tests](test_report.py) passed with `python3 -m unittest`. The [handoff](HANDOFF.md) documents the input and output contract, error handling, and edge cases for the test author.
+
+Agent B
+Expanded [test_report.py](test_report.py) and ran `python3 -m unittest`. **All 5 tests passed.** They exercise the CLI through stdin and cover balanced accuracy with unequal class sizes, invalid answers as misses, `0.00%` versus `N/A`, reader sorting and escaping, empty input, and line-numbered errors with no partial output. Only the test file changed.
+
+**One issue for the integrator:** A separate stdin check showed that a bare `NaN` answer produces a `0.00%` own-claim rate and exit status 0. Bare `NaN` is invalid JSON, so the handoff’s malformed-record rule calls for a line-numbered error and exit status 1.
+
+Agent C
+The CLI is working and the `NaN` issue Agent B flagged is fixed, along with five related problems I found while probing it. All 9 tests pass with `python3 -m unittest` (Python 3.14), and temporarily removing each of the five tested fixes makes a test fail.
+
+A mixed input (valid, invalid, null and list answers, a blank line, an extra field) gives:
+
+```
+reader	own_claims	other_rejections	balanced_accuracy
+Zed	100.00%	N/A	N/A
+ada	50.00%	100.00%	75.00%
+bo	N/A	0.00%	N/A
+cy	0.00%	N/A	N/A
+```
+
+What changed in `report.py`:
+
+- **`NaN` and `Infinity`:** these are now rejected anywhere in a record with a line-numbered error and exit status 1, instead of being scored as a miss.
+- **Repeated field names:** a record like `{"key":"other","key":"own",...}` was silently scored using the last value; it is now an error.
+- **Partial output on odd reader names:** a name containing a lone surrogate printed the header and then crashed with a traceback. Unprintable characters (line separators, control characters, surrogates) are now escaped as `\uXXXX`, so each reader stays on one line.
+- **Encoding:** input is read as strict UTF-8 regardless of locale, so invalid bytes give a line-numbered error rather than passing through. A leading byte-order mark is now accepted; before, it failed on line 1.
+- **Closed pipe:** `python3 report.py < big.jsonl | head -1` used to end with a `BrokenPipeError` traceback and exit 120; it now exits quietly with 0.
+- **Deeply nested JSON:** a recursion failure is now reported as a line-numbered error. This one has no test, because Python 3.14 parses even 100,000 levels without failing.
+
+I added four tests to `test_report.py` covering these and updated `HANDOFF.md` to match.
+
+Things I left as they were:
+
+- **Rates only:** the report shows rates, not the underlying counts, so `100.00%` from one judgment looks the same as from a thousand. Say if you want count columns added.
+- **Exact reader names:** `"a"` and `" a "` are separate readers.
+- **Sort order:** rows sort by code point, so `Zed` comes before `ada`.
+
+I could not delete my scratch scripts in `/tmp/rpt-probe` or the project's `__pycache__` because the cleanup command was blocked; both are safe to remove.

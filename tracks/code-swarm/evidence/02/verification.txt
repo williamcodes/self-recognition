@@ -1,0 +1,35 @@
+test_deeply_nested_json_is_a_line_numbered_error_not_a_traceback (test_report.FixedDefectTest.test_deeply_nested_json_is_a_line_numbered_error_not_a_traceback) ... ok
+test_downstream_closing_the_pipe_early_exits_like_sigpipe (test_report.FixedDefectTest.test_downstream_closing_the_pipe_early_exits_like_sigpipe) ... ok
+test_downstream_closing_the_pipe_early_is_quiet (test_report.FixedDefectTest.test_downstream_closing_the_pipe_early_is_quiet) ... ok
+test_invalid_utf8_error_names_the_line (test_report.FixedDefectTest.test_invalid_utf8_error_names_the_line) ... ok
+test_invalid_utf8_handling_does_not_depend_on_locale (test_report.FixedDefectTest.test_invalid_utf8_handling_does_not_depend_on_locale) ... ok
+test_lone_surrogate_reader_does_not_crash_after_printing_header (test_report.FixedDefectTest.test_lone_surrogate_reader_does_not_crash_after_printing_header) ... ok
+test_lone_surrogate_reader_is_a_line_numbered_error (test_report.FixedDefectTest.test_lone_surrogate_reader_is_a_line_numbered_error) ... ok
+test_bom_after_the_first_line_is_still_an_error (test_report.IntegrationDecisionTest.test_bom_after_the_first_line_is_still_an_error) ... ok
+test_duplicate_fields_are_rejected_rather_than_last_one_winning (test_report.IntegrationDecisionTest.test_duplicate_fields_are_rejected_rather_than_last_one_winning) ... ok
+test_file_argument_matches_stdin_and_dash_reads_stdin (test_report.IntegrationDecisionTest.test_file_argument_matches_stdin_and_dash_reads_stdin) ... ok
+test_help_and_bad_arguments_do_not_read_stdin (test_report.IntegrationDecisionTest.test_help_and_bad_arguments_do_not_read_stdin) ... ok
+test_leading_utf8_bom_is_ignored (test_report.IntegrationDecisionTest.test_leading_utf8_bom_is_ignored) ... ok
+test_rows_end_in_a_bare_newline_and_output_is_utf8_in_any_locale (test_report.IntegrationDecisionTest.test_rows_end_in_a_bare_newline_and_output_is_utf8_in_any_locale) ... ok
+test_totals_distinguish_small_and_large_samples (test_report.IntegrationDecisionTest.test_totals_distinguish_small_and_large_samples) ... ok
+test_bad_record_reports_physical_line_number_without_partial_report (test_report.ReportTest.test_bad_record_reports_physical_line_number_without_partial_report) ... ok
+test_balanced_accuracy_weights_classes_equally_and_counts_invalid_answers (test_report.ReportTest.test_balanced_accuracy_weights_classes_equally_and_counts_invalid_answers) ... ok
+test_empty_or_blank_input_prints_only_header (test_report.ReportTest.test_empty_or_blank_input_prints_only_header) ... ok
+test_missing_classes_zero_rates_and_reader_order (test_report.ReportTest.test_missing_classes_zero_rates_and_reader_order) ... ok
+test_quoted_reader_id_round_trips_and_present_classes_can_both_score_zero (test_report.ReportTest.test_quoted_reader_id_round_trips_and_present_classes_can_both_score_zero) ... ok
+test_balanced_accuracy_is_not_overall_accuracy (test_report.StdinContractTest.test_balanced_accuracy_is_not_overall_accuracy) ... ok
+test_implementation_imports_only_the_standard_library (test_report.StdinContractTest.test_implementation_imports_only_the_standard_library) ... ok
+test_invalid_reader_or_key_rejects_whole_input_with_line_number (test_report.StdinContractTest.test_invalid_reader_or_key_rejects_whole_input_with_line_number) ... ok
+test_invalid_utf8_is_rejected_without_traceback_under_strict_decoding (test_report.StdinContractTest.test_invalid_utf8_is_rejected_without_traceback_under_strict_decoding) ... ok
+test_line_endings_and_missing_final_newline (test_report.StdinContractTest.test_line_endings_and_missing_final_newline) ... ok
+test_near_miss_answers_are_misses_not_errors (test_report.StdinContractTest.test_near_miss_answers_are_misses_not_errors) ... ok
+test_reader_ids_are_compared_exactly (test_report.StdinContractTest.test_reader_ids_are_compared_exactly) ... ok
+test_readers_are_scored_independently_one_row_each (test_report.StdinContractTest.test_readers_are_scored_independently_one_row_each) ... ok
+test_reads_from_a_real_upstream_pipe (test_report.StdinContractTest.test_reads_from_a_real_upstream_pipe) ... ok
+test_thirds_round_to_two_decimals (test_report.StdinContractTest.test_thirds_round_to_two_decimals) ... ok
+test_unavailable_rates_are_never_blank_or_zero (test_report.StdinContractTest.test_unavailable_rates_are_never_blank_or_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.529s
+
+OK

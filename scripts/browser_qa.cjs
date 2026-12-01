@@ -44,6 +44,10 @@ async function main() {
       assert.equal(await page.locator("#mode").inputValue(), trial.mode);
       assert.equal(await page.locator("#case").inputValue(), trial.case);
     };
+    await page.goto(base.href);
+    await page.waitForSelector("#score-table a");
+    const benchmarkTracks = catalog.tracks.filter((t) => t.runs.some((r) => r.benchmark));
+    assert.deepEqual(await page.locator("#track-tabs button").allTextContents(), benchmarkTracks.map((t) => t.name));
     let checked = 0;
     for (const track of catalog.tracks) {
       if (!track.runs.length && process.argv.includes("--allow-partial")) continue;

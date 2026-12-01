@@ -720,7 +720,7 @@ def build(require_all=False):
             "confirmation-fresh", "confirmation-participant",
             "cross-family-confirmation-fresh", "cross-family-confirmation-participant",
         },
-        "group": {"confirmation"},
+        "group": set(),
     }
     for key, track in tracks.items():
         for run in track["runs"]:

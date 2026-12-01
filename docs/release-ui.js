@@ -34,7 +34,8 @@ export function options(select, entries, value) {
   select.value = value;
 }
 export function modeName(mode, trackId) {
-  if (trackId === "group" && mode === "yn") return "Yes/no with a known clone";
+  if (trackId === "group" && mode === "yn") return "Known-teammate comparison";
+  if (trackId === "negotiation" && mode === "yn") return "Counterparty identification";
   return mode === "ab" ? "A/B" : "Yes/no";
 }
 export function name(catalog, id) {
