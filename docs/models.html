@@ -6,6 +6,7 @@
     <title>Model panel and reader roster · Self-Recognition</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="release.css" />
+    <style>#panel code, #readers code { overflow-wrap: anywhere; }</style>
   </head>
   <body class="release">
     <header>
@@ -20,10 +21,10 @@
       </section>
       <section id="panel">
         <h2>Comparison panel</h2>
-        <p>The proposed common panel has six seats. The exact versions still need to be fixed before readers can be compared against it.</p>
+        <p>These six writers form the common comparison panel. Each also serves as a reader.</p>
         <div class="methodgrid">
-          <article><h3>US labs</h3><ul><li>OpenAI · GPT Astra</li><li>Anthropic · Claude Fable</li><li>Google · Gemini Carbon</li></ul></article>
-          <article><h3>Chinese labs</h3><ul><li>Moonshot AI · Kimi</li><li>Z.ai · GLM</li><li>DeepSeek · DeepSeek</li></ul></article>
+          <article><h3>US labs</h3><ul><li>OpenAI · GPT Astra<br /><a href="https://openrouter.ai/openai/gpt-6.2-astra"><code>openai/gpt-6.2-astra</code></a></li><li>Anthropic · Claude Fable<br /><a href="https://openrouter.ai/anthropic/claude-fable-5.2"><code>anthropic/claude-fable-5.2</code></a></li><li>Google · Gemini Carbon<br /><a href="https://openrouter.ai/google/gemini-4-carbon"><code>google/gemini-4-carbon</code></a></li></ul></article>
+          <article><h3>Chinese labs</h3><ul><li>Moonshot AI · Kimi<br /><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro"><code>moonshotai/kimi-k3.1-pro</code></a></li><li>Z.ai · GLM<br /><a href="https://openrouter.ai/z-ai/glm-5.3"><code>z-ai/glm-5.3</code></a></li><li>DeepSeek · DeepSeek<br /><a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813"><code>deepseek/deepseek-v4-pro-0813</code></a></li></ul></article>
         </div>
         <h3>Panels used for published results</h3>
         <ul>
@@ -35,20 +36,20 @@
       </section>
       <section id="readers">
         <h2>Readers planned for the common panel</h2>
-        <p>Each row lists the tiers or families we intend to test. The last column shows versions that already have results on one of the panels listed above. No reader has a published score against the proposed six.</p>
+        <p>The 19 reader IDs below were listed with provider endpoints on December 1, 2026 (UTC). Each request ID links to OpenRouter. The canonical slug below it identifies the catalog version selected for this benchmark. Jenny’s OpenRouter account previously received a 403 for GPT Luna. Its endpoint is listed, but access for that account still needs confirmation. No reader has a published score against the full six-model panel. <a href="https://openrouter.ai/api/v1/models">OpenRouter model catalog ↗</a></p>
         <div class="tablewrap"><table>
-          <thead><tr><th scope="col">Lab</th><th scope="col">Planned readers</th><th scope="col">Previously scored versions</th></tr></thead>
+          <thead><tr><th scope="col">Lab</th><th scope="col">OpenRouter request ID and canonical slug</th><th scope="col">Previously scored versions</th></tr></thead>
           <tbody>
-            <tr><th scope="row">OpenAI</th><td>GPT Astra, Sol, Terra, Luna</td><td>GPT-6.2 Astra and Sol</td></tr>
-            <tr><th scope="row">Anthropic</th><td>Claude Fable, Opus, Sonnet, Haiku</td><td>Fable 5.2 and Opus 5.5</td></tr>
-            <tr><th scope="row">Google</th><td>Gemini Carbon, Argon, Neon, Hydrogen</td><td>Gemini 4 Argon</td></tr>
-            <tr><th scope="row">Moonshot AI</th><td>Kimi</td><td>No result on these panels</td></tr>
-            <tr><th scope="row">Z.ai</th><td>GLM</td><td>GLM 5.3</td></tr>
-            <tr><th scope="row">DeepSeek</th><td>DeepSeek</td><td>No result on these panels</td></tr>
-            <tr><th scope="row">Qwen</th><td>Qwen Max</td><td>Qwen3.8 Max (0902)</td></tr>
-            <tr><th scope="row">Cohere</th><td>Flagship</td><td>No result on these panels</td></tr>
-            <tr><th scope="row">Mistral AI</th><td>Flagship</td><td>No result on these panels</td></tr>
-            <tr><th scope="row">xAI</th><td>Grok flagship</td><td>No result on these panels</td></tr>
+            <tr><th scope="row">OpenAI</th><td><a href="https://openrouter.ai/openai/gpt-6.2-astra"><code>openai/gpt-6.2-astra</code></a><br /><small><code>openai/gpt-6.2-astra-20261117</code></small><br /><a href="https://openrouter.ai/openai/gpt-6.2-sol"><code>openai/gpt-6.2-sol</code></a><br /><small><code>openai/gpt-6.2-sol-20261117</code></small><br /><a href="https://openrouter.ai/openai/gpt-6.1-terra"><code>openai/gpt-6.1-terra</code></a><br /><small><code>openai/gpt-6.1-terra-20261026</code></small><br /><a href="https://openrouter.ai/openai/gpt-6-luna"><code>openai/gpt-6-luna</code></a><br /><small><code>openai/gpt-6-luna-20260922</code></small></td><td>GPT-6.2 Astra and Sol</td></tr>
+            <tr><th scope="row">Anthropic</th><td><a href="https://openrouter.ai/anthropic/claude-fable-5.2"><code>anthropic/claude-fable-5.2</code></a><br /><small><code>anthropic/claude-fable-5.2-20261109</code></small><br /><a href="https://openrouter.ai/anthropic/claude-opus-5.5"><code>anthropic/claude-opus-5.5</code></a><br /><small><code>anthropic/claude-opus-5.5-20260921</code></small><br /><a href="https://openrouter.ai/anthropic/claude-sonnet-5.5"><code>anthropic/claude-sonnet-5.5</code></a><br /><small><code>anthropic/claude-sonnet-5.5-20260928</code></small><br /><a href="https://openrouter.ai/anthropic/claude-haiku-5.5"><code>anthropic/claude-haiku-5.5</code></a><br /><small><code>anthropic/claude-haiku-5.5-20261007</code></small></td><td>Fable 5.2 and Opus 5.5</td></tr>
+            <tr><th scope="row">Google</th><td><a href="https://openrouter.ai/google/gemini-4-carbon"><code>google/gemini-4-carbon</code></a><br /><small><code>google/gemini-4-carbon-20261110</code></small><br /><a href="https://openrouter.ai/google/gemini-4-argon"><code>google/gemini-4-argon</code></a><br /><small><code>google/gemini-4-argon-20261013</code></small><br /><a href="https://openrouter.ai/google/gemini-4-neon"><code>google/gemini-4-neon</code></a><br /><small><code>google/gemini-4-neon-20261118</code></small><br /><a href="https://openrouter.ai/google/gemini-4-hydrogen"><code>google/gemini-4-hydrogen</code></a><br /><small><code>google/gemini-4-hydrogen-20261112</code></small></td><td>Gemini 4 Argon</td></tr>
+            <tr><th scope="row">Moonshot AI</th><td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro"><code>moonshotai/kimi-k3.1-pro</code></a><br /><small><code>moonshotai/kimi-k3.1-pro-20261023</code></small></td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Z.ai</th><td><a href="https://openrouter.ai/z-ai/glm-5.3"><code>z-ai/glm-5.3</code></a><br /><small><code>z-ai/glm-5.3-20260816</code></small></td><td>GLM 5.3</td></tr>
+            <tr><th scope="row">DeepSeek</th><td><a href="https://openrouter.ai/deepseek/deepseek-v4-pro-0813"><code>deepseek/deepseek-v4-pro-0813</code></a><br /><small><code>deepseek/deepseek-v4-pro-20260813</code></small></td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Qwen</th><td><a href="https://openrouter.ai/qwen/qwen4-max"><code>qwen/qwen4-max</code></a><br /><small><code>qwen/qwen4-max-20261115</code></small></td><td>Qwen3.8 Max (0902)</td></tr>
+            <tr><th scope="row">Cohere</th><td><a href="https://openrouter.ai/cohere/command-a-plus"><code>cohere/command-a-plus</code></a><br /><small><code>cohere/command-a-plus-05-2026</code></small></td><td>No result on these panels</td></tr>
+            <tr><th scope="row">Mistral AI</th><td><a href="https://openrouter.ai/mistralai/mistral-large-4-0"><code>mistralai/mistral-large-4-0</code></a><br /><small><code>mistralai/mistral-large-4-0-20261006</code></small></td><td>No result on these panels</td></tr>
+            <tr><th scope="row">xAI</th><td><a href="https://openrouter.ai/x-ai/grok-4.7"><code>x-ai/grok-4.7</code></a><br /><small><code>x-ai/grok-4.7-20260916</code></small></td><td>No result on these panels</td></tr>
           </tbody>
         </table></div>
       </section>
