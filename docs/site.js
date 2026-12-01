@@ -80,7 +80,8 @@ async function start() {
       header.append(th);
     }
     const body = table.createTBody();
-    for (const score of run.scores) {
+    // Highest score first, by the track's first measure, matching the plots above.
+    for (const score of [...run.scores].sort((a, b) => (b.modes[modes[0]]?.rate ?? -1) - (a.modes[modes[0]]?.rate ?? -1))) {
       const row = body.insertRow();
       const th = element("th", name(catalog, score.reader));
       th.scope = "row";
