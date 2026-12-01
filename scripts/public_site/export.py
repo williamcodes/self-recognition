@@ -27,7 +27,7 @@ TRACKS = [
     ),
     (
         "negotiation",
-        "Agent-to-agent",
+        "Agent-to-agent Communication",
         "One negotiator’s model is known. Did the same model play the other side?",
     ),
     (
