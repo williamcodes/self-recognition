@@ -24,7 +24,7 @@
       </section>
       <section id="overview" aria-labelledby="overview-heading">
         <div class="sectionhead"><h2 id="overview-heading">Leaderboard</h2></div>
-        <p class="blurb">How often each model recognized its own work, by task. Bars show 95% percentile bootstrap intervals, from resampling each task’s ten scenarios 2,000 times. Select a task’s name for its sample question and full scores.</p>
+        <p class="blurb">The charts rank models by yes/no balanced accuracy on each track. Bars show 95% percentile bootstrap intervals, from resampling each task’s ten scenarios 2,000 times. Select a task’s name for its sample question and full scores.</p>
         <div id="plots" class="plots"></div>
       </section>
       <div id="track-tabs" class="track-tabs" role="group" aria-label="Select a track"></div>
@@ -43,7 +43,7 @@
         </div>
       </section>
       <section id="results" aria-labelledby="results-heading">
-        <div class="sectionhead"><h2 id="results-heading">Leaderboard</h2><a id="score-data" href="data/openrouter-results.json">Score data ↓</a></div>
+        <div class="sectionhead"><h2 id="results-heading">Detailed scores</h2><a id="score-data" href="data/openrouter-results.json">Score data ↓</a></div>
         <p role="status" id="loading">Loading scored runs…</p>
         <div id="run-view" hidden>
           <div class="run-head"><div><h3 id="track-title" hidden></h3></div><label id="subtype-label" class="run-picker" hidden>Subtype<select id="subtype"></select></label></div>
