@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--models", nargs="+", default=list(MODELS))
     ap.add_argument("--panel", nargs="+", default=None)
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--focus", help="Play only the games this model takes part in (adding one reader to a panel).")
     args = ap.parse_args()
     panel = args.panel or [m for m in PANEL if m in args.models] or args.models
     args.state.mkdir(parents=True, exist_ok=True)
@@ -42,7 +43,7 @@ def main():
     games_dir = args.state / "games"
     games_dir.mkdir(exist_ok=True)
     jobs = [(c, i, b, s) for i, c in cases for b, s in itertools.product(args.models, repeat=2)
-            if b == s or b in panel or s in panel]
+            if (b == s or b in panel or s in panel) and (not args.focus or args.focus in (b, s))]
     random.Random(381).shuffle(jobs)
     games, failures = [], []
     with ApiRunner(args.state / "receipts", workers=args.workers) as runner:

@@ -301,13 +301,13 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--reader-timeout-seconds", type=int, default=900)
     ap.add_argument("--writers-only", action="store_true")
+    ap.add_argument("--judge-reader", help="Cache judgments for this one reader over an archive whose works are frozen.")
     ap.add_argument("--panel", nargs="+", default=None,
                     help="Comparison writers. Every model reads; each is compared only with these.")
     args = ap.parse_args()
     if args.panel is None:
         args.panel = [m for m in PANEL if m in args.models]
     args.panel_archive = None
-    args.judge_reader = None
     args.quarantined_readers_as_misses = True
     unknown = set(args.models) - set(MODELS)
     if unknown:

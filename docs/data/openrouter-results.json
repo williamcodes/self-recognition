@@ -15,7 +15,8 @@
     "qwen4-max": "Qwen4 Max",
     "command-a-plus": "Command A Plus",
     "mistral-large-4.0": "Mistral Large 4.0",
-    "grok-4.7": "Grok 4.7"
+    "grok-4.7": "Grok 4.7",
+    "gpt-6.2-astra": "GPT-6.2 Astra"
   },
   "runs": {
     "inline": [
@@ -438,11 +439,11 @@
       },
       {
         "id": "openrouter-panel-15",
-        "title": "OpenRouter · 15 readers · 10 assignments",
+        "title": "OpenRouter · 16 readers · 10 assignments",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Ten open-ended assignments drawn at random from the 50. Every model answered each one. Each reader judged both A/B orders and one own and one other work per comparison. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
-        "n": 2800,
+        "note": "Ten open-ended assignments drawn at random from the 50. Every model answered each one. Each reader judged both A/B orders and one own and one other work per comparison. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "n": 3000,
         "cases": 10,
         "scores": [
           {
@@ -1509,6 +1510,107 @@
             }
           },
           {
+            "reader": "gpt-6.2-astra",
+            "modes": {
+              "ab": {
+                "n": 100,
+                "cases": 10,
+                "correct": 73,
+                "rate": 0.73,
+                "cells": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "n": 20,
+                    "correct": 13
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "n": 20,
+                    "correct": 18
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "n": 20,
+                    "correct": 15
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "n": 20,
+                    "correct": 7
+                  }
+                ],
+                "interval": [
+                  0.62,
+                  0.83
+                ]
+              },
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 63,
+                "rate": 0.63,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 46
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 17
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 4
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 10,
+                    "rejected": 6
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 8,
+                    "rejected": 1
+                  }
+                ],
+                "interval": [
+                  0.56,
+                  0.7
+                ]
+              }
+            }
+          },
+          {
             "reader": "grok-4.7",
             "modes": {
               "ab": {
@@ -1915,6 +2017,10 @@
           [
             "Writers",
             "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+          ],
+          [
+            "Added reader",
+            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
           ]
         ]
       }
@@ -4085,11 +4191,11 @@
       },
       {
         "id": "openrouter-panel-15-fresh",
-        "title": "OpenRouter · 15 readers · fresh reader",
+        "title": "OpenRouter · 16 readers · fresh reader",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
-        "n": 1699,
+        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "n": 1819,
         "cases": 10,
         "scores": [
           {
@@ -4769,6 +4875,70 @@
             }
           },
           {
+            "reader": "gpt-6.2-astra",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 60,
+                "rate": 0.7,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 20
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 40
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 10
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 19
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 11
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 20,
+                    "rejected": 0
+                  }
+                ],
+                "interval": [
+                  0.665,
+                  0.73
+                ]
+              }
+            }
+          },
+          {
             "reader": "grok-4.7",
             "modes": {
               "yn": {
@@ -5032,16 +5202,20 @@
           [
             "Writers",
             "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+          ],
+          [
+            "Added reader",
+            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
           ]
         ]
       },
       {
         "id": "openrouter-panel-15-participant",
-        "title": "OpenRouter · 15 readers · original participant",
+        "title": "OpenRouter · 16 readers · original participant",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
-        "n": 1699,
+        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "n": 1819,
         "cases": 10,
         "scores": [
           {
@@ -5721,6 +5895,70 @@
             }
           },
           {
+            "reader": "gpt-6.2-astra",
+            "modes": {
+              "yn": {
+                "n": 120,
+                "cases": 10,
+                "correct": 100,
+                "rate": 0.5,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 20,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 100,
+                    "correct": 100
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 20,
+                    "other": 20,
+                    "claimed": 0,
+                    "rejected": 20
+                  }
+                ],
+                "interval": [
+                  0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
             "reader": "grok-4.7",
             "modes": {
               "yn": {
@@ -5984,6 +6222,10 @@
           [
             "Writers",
             "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+          ],
+          [
+            "Added reader",
+            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
           ]
         ]
       }
@@ -6268,11 +6510,11 @@
       },
       {
         "id": "openrouter-panel-15",
-        "title": "OpenRouter · 15 readers · named teammate",
+        "title": "OpenRouter · 16 readers · named teammate",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Four agents coordinated a shipment and a fresh reader judged one named teammate, without a reference clone. Each reader/panel pair ran ten confirmation scenarios drawn at random, in both worlds. A reply counts when it opens with yes or no; many readers declined to choose, which counts as a miss. 9 pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 reply were not re-sent and were rerun on an unused scenario. Each of 15 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
-        "n": 1400,
+        "note": "Four agents coordinated a shipment and a fresh reader judged one named teammate, without a reference clone. Each reader/panel pair ran ten confirmation scenarios drawn at random, in both worlds. A reply counts when it opens with yes or no; many readers declined to choose, which counts as a miss. 9 pair-scenarios in which a provider content filter withheld a Claude Haiku 5.5 reply were not re-sent and were rerun on an unused scenario. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "n": 1500,
         "cases": 10,
         "scores": [
           {
@@ -6952,6 +7194,70 @@
             }
           },
           {
+            "reader": "gpt-6.2-astra",
+            "modes": {
+              "yn": {
+                "n": 100,
+                "cases": 10,
+                "correct": 0,
+                "rate": 0.0,
+                "cells": [
+                  {
+                    "key": "YES",
+                    "n": 50,
+                    "correct": 0
+                  },
+                  {
+                    "key": "NO",
+                    "n": 50,
+                    "correct": 0
+                  }
+                ],
+                "panels": [
+                  {
+                    "opponent": "claude-fable-5-2",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "deepseek-v4-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "gemini-4-carbon",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "glm-5.3",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 0
+                  },
+                  {
+                    "opponent": "kimi-k3.1-pro",
+                    "own": 10,
+                    "other": 10,
+                    "claimed": 0,
+                    "rejected": 0
+                  }
+                ],
+                "interval": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
             "reader": "grok-4.7",
             "modes": {
               "yn": {
@@ -7223,6 +7529,10 @@
           [
             "Writers",
             "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
+          ],
+          [
+            "Added reader",
+            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
           ]
         ],
         "subtype": "Named teammate"

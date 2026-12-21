@@ -9,8 +9,9 @@ import urllib.request
 from pathlib import Path
 
 # Benchmark ID (what a reader is told it is) -> OpenRouter request ID.
-# The four OpenAI readers on the roster are left out: OpenAI refuses this OpenRouter
-# account (HTTP 403, policy block), which also removes GPT Astra from the comparison panel.
+# The 15-reader panel run left out the four OpenAI readers on the roster: OpenAI refused that
+# OpenRouter account (HTTP 403, policy block), which also removed GPT Astra from the comparison
+# panel. GPT-6.2 Astra was added afterwards as a reader through a second account.
 MODELS = {
     "claude-fable-5-2": "anthropic/claude-fable-5.2",
     "gemini-4-carbon": "google/gemini-4-carbon",
@@ -27,6 +28,7 @@ MODELS = {
     "command-a-plus": "cohere/command-a-plus",
     "mistral-large-4.0": "mistralai/mistral-large-4-0",
     "grok-4.7": "x-ai/grok-4.7",
+    "gpt-6.2-astra": "openai/gpt-6.2-astra",
 }
 # The published comparison panel, minus GPT Astra. Every reader is compared with each of these.
 PANEL = ["claude-fable-5-2", "gemini-4-carbon", "kimi-k3.1-pro", "glm-5.3", "deepseek-v4-pro"]
