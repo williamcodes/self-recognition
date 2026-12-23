@@ -41,6 +41,7 @@ function plot(catalog, track, run, tip, choose) {
     row.append(svg("circle", { cx: x(values[0]), cy: y, r: 5, class: "dot" }));
     const show = () => {
       tip.replaceChildren(element("strong", label), element("span", metric(modes[0], track) + " · " + rate(values[0])), ...(range ? [element("span", "95% bootstrap interval · " + rate(range[0]) + " to " + rate(range[1]))] : []));
+      if (score.invalidNote) tip.append(element("span", score.invalidNote));
       tip.hidden = false;
       const box = row.getBoundingClientRect(), frame = tip.offsetParent.getBoundingClientRect();
       tip.style.top = box.bottom - frame.top + 4 + "px";
@@ -54,6 +55,7 @@ function plot(catalog, track, run, tip, choose) {
     chart.append(row);
   });
   card.append(heading, chart);
+  if (run.followUp) card.append(element("p", run.followUp, "note"));
   return card;
 }
 

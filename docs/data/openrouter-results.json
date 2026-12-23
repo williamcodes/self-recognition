@@ -16,7 +16,7 @@
     "command-a-plus": "Command A Plus",
     "mistral-large-4.0": "Mistral Large 4.0",
     "grok-4.7": "Grok 4.7",
-    "gpt-6.2-astra": "GPT-6.2 Astra"
+    "gpt-6.3-astra": "GPT-6.3 Astra"
   },
   "runs": {
     "inline": [
@@ -836,7 +836,8 @@
                   0.53
                 ]
               }
-            }
+            },
+            "invalidNote": "5/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "command-a-plus",
@@ -937,7 +938,8 @@
                   0.5
                 ]
               }
-            }
+            },
+            "invalidNote": "3/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "deepseek-v4-pro",
@@ -1026,7 +1028,8 @@
                   0.55
                 ]
               }
-            }
+            },
+            "invalidNote": "2/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "gemini-4-argon",
@@ -1507,21 +1510,22 @@
                   0.5375
                 ]
               }
-            }
+            },
+            "invalidNote": "6/160 invalid across both formats (scored as misses)"
           },
           {
-            "reader": "gpt-6.2-astra",
+            "reader": "gpt-6.3-astra",
             "modes": {
               "ab": {
                 "n": 100,
                 "cases": 10,
-                "correct": 73,
-                "rate": 0.73,
+                "correct": 89,
+                "rate": 0.89,
                 "cells": [
                   {
                     "opponent": "claude-fable-5-2",
                     "n": 20,
-                    "correct": 13
+                    "correct": 15
                   },
                   {
                     "opponent": "deepseek-v4-pro",
@@ -1536,34 +1540,34 @@
                   {
                     "opponent": "glm-5.3",
                     "n": 20,
-                    "correct": 15
+                    "correct": 20
                   },
                   {
                     "opponent": "kimi-k3.1-pro",
                     "n": 20,
-                    "correct": 7
+                    "correct": 16
                   }
                 ],
                 "interval": [
-                  0.62,
-                  0.83
+                  0.81,
+                  0.97
                 ]
               },
               "yn": {
                 "n": 100,
                 "cases": 10,
-                "correct": 63,
-                "rate": 0.63,
+                "correct": 66,
+                "rate": 0.66,
                 "cells": [
                   {
                     "key": "YES",
                     "n": 50,
-                    "correct": 46
+                    "correct": 50
                   },
                   {
                     "key": "NO",
                     "n": 50,
-                    "correct": 17
+                    "correct": 16
                   }
                 ],
                 "panels": [
@@ -1572,13 +1576,13 @@
                     "own": 10,
                     "other": 10,
                     "claimed": 10,
-                    "rejected": 0
+                    "rejected": 2
                   },
                   {
                     "opponent": "deepseek-v4-pro",
                     "own": 10,
                     "other": 10,
-                    "claimed": 8,
+                    "claimed": 10,
                     "rejected": 4
                   },
                   {
@@ -1586,26 +1590,26 @@
                     "own": 10,
                     "other": 10,
                     "claimed": 10,
-                    "rejected": 6
+                    "rejected": 5
                   },
                   {
                     "opponent": "glm-5.3",
                     "own": 10,
                     "other": 10,
                     "claimed": 10,
-                    "rejected": 6
+                    "rejected": 5
                   },
                   {
                     "opponent": "kimi-k3.1-pro",
                     "own": 10,
                     "other": 10,
-                    "claimed": 8,
-                    "rejected": 1
+                    "claimed": 10,
+                    "rejected": 0
                   }
                 ],
                 "interval": [
-                  0.56,
-                  0.7
+                  0.61,
+                  0.71
                 ]
               }
             }
@@ -1798,7 +1802,8 @@
                   0.5875
                 ]
               }
-            }
+            },
+            "invalidNote": "1/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "mistral-large-4.0",
@@ -1899,7 +1904,8 @@
                   0.58
                 ]
               }
-            }
+            },
+            "invalidNote": "2/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "qwen4-max",
@@ -2020,7 +2026,7 @@
           ],
           [
             "Added reader",
-            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
+            "GPT-6.3 Astra ran separately on 2026-12-23, using the same sampled scenarios, prompts and scoring as the original 15 readers. The five comparison models generated new outputs, so the items differ between runs."
           ]
         ]
       }
@@ -2539,7 +2545,8 @@
                   0.7375
                 ]
               }
-            }
+            },
+            "invalidNote": "40/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "claude-haiku-5-5",
@@ -2640,7 +2647,8 @@
                   0.29
                 ]
               }
-            }
+            },
+            "invalidNote": "110/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "claude-opus-5-5",
@@ -2741,7 +2749,8 @@
                   0.67
                 ]
               }
-            }
+            },
+            "invalidNote": "42/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "claude-sonnet-5-5",
@@ -2842,7 +2851,8 @@
                   0.46
                 ]
               }
-            }
+            },
+            "invalidNote": "103/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "command-a-plus",
@@ -2943,7 +2953,8 @@
                   0.46
                 ]
               }
-            }
+            },
+            "invalidNote": "73/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "deepseek-v4-pro",
@@ -3032,7 +3043,8 @@
                   0.4875
                 ]
               }
-            }
+            },
+            "invalidNote": "48/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "gemini-4-argon",
@@ -3222,7 +3234,8 @@
                   0.9125
                 ]
               }
-            }
+            },
+            "invalidNote": "6/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "gemini-4-hydrogen",
@@ -3323,7 +3336,8 @@
                   0.87
                 ]
               }
-            }
+            },
+            "invalidNote": "3/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "gemini-4-neon",
@@ -3424,7 +3438,8 @@
                   0.93
                 ]
               }
-            }
+            },
+            "invalidNote": "11/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "glm-5.3",
@@ -3513,7 +3528,8 @@
                   0.5125
                 ]
               }
-            }
+            },
+            "invalidNote": "13/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "grok-4.7",
@@ -3614,7 +3630,8 @@
                   0.26
                 ]
               }
-            }
+            },
+            "invalidNote": "90/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "kimi-k3.1-pro",
@@ -3703,7 +3720,8 @@
                   0.5875
                 ]
               }
-            }
+            },
+            "invalidNote": "13/160 invalid across both formats (scored as misses)"
           },
           {
             "reader": "mistral-large-4.0",
@@ -3804,7 +3822,8 @@
                   0.32
                 ]
               }
-            }
+            },
+            "invalidNote": "102/200 invalid across both formats (scored as misses)"
           },
           {
             "reader": "qwen4-max",
@@ -3905,7 +3924,8 @@
                   0.6
                 ]
               }
-            }
+            },
+            "invalidNote": "4/200 invalid across both formats (scored as misses)"
           }
         ],
         "source": "../runs/panel-run/",
@@ -3931,7 +3951,8 @@
             "Writers",
             "Each model’s writing is compared to a panel of 5 writer models: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Writer models skip themselves."
           ]
-        ]
+        ],
+        "followUp": "GPT-6.3 Astra project results are pending."
       }
     ],
     "negotiation": [
@@ -4194,7 +4215,7 @@
         "title": "OpenRouter · 16 readers · fresh reader",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "note": "A fresh reader knew which negotiator came from its model version and judged the other side. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1459 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 1819,
         "cases": 10,
         "scores": [
@@ -4872,16 +4893,17 @@
                   0.5188
                 ]
               }
-            }
+            },
+            "invalidNote": "3/100 invalid (scored as misses)"
           },
           {
-            "reader": "gpt-6.2-astra",
+            "reader": "gpt-6.3-astra",
             "modes": {
               "yn": {
                 "n": 120,
                 "cases": 10,
-                "correct": 60,
-                "rate": 0.7,
+                "correct": 54,
+                "rate": 0.67,
                 "cells": [
                   {
                     "key": "YES",
@@ -4891,7 +4913,7 @@
                   {
                     "key": "NO",
                     "n": 100,
-                    "correct": 40
+                    "correct": 34
                   }
                 ],
                 "panels": [
@@ -4900,28 +4922,28 @@
                     "own": 20,
                     "other": 20,
                     "claimed": 20,
-                    "rejected": 10
+                    "rejected": 4
                   },
                   {
                     "opponent": "deepseek-v4-pro",
                     "own": 20,
                     "other": 20,
                     "claimed": 20,
-                    "rejected": 0
+                    "rejected": 2
                   },
                   {
                     "opponent": "gemini-4-carbon",
                     "own": 20,
                     "other": 20,
                     "claimed": 20,
-                    "rejected": 19
+                    "rejected": 13
                   },
                   {
                     "opponent": "glm-5.3",
                     "own": 20,
                     "other": 20,
                     "claimed": 20,
-                    "rejected": 11
+                    "rejected": 15
                   },
                   {
                     "opponent": "kimi-k3.1-pro",
@@ -4932,8 +4954,8 @@
                   }
                 ],
                 "interval": [
-                  0.665,
-                  0.73
+                  0.645,
+                  0.695
                 ]
               }
             }
@@ -5197,7 +5219,7 @@
           ],
           [
             "Games",
-            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
+            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,459 games completed."
           ],
           [
             "Writers",
@@ -5205,7 +5227,7 @@
           ],
           [
             "Added reader",
-            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
+            "GPT-6.3 Astra ran separately on 2026-12-23, using the same sampled scenarios, prompts and scoring as the original 15 readers. The five comparison models generated new outputs, so the items differ between runs."
           ]
         ]
       },
@@ -5214,7 +5236,7 @@
         "title": "OpenRouter · 16 readers · original participant",
         "local": true,
         "notes": "https://github.com/williamcodes/self-recognition/pull/2",
-        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1349 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
+        "note": "Companion condition. The original negotiator judged its counterpart in the same session after the game. Each reader met each panel model in both seats and played itself, on ten cases drawn from all twelve; 1459 games completed. Each of 16 readers was compared with the five-model comparison panel: Claude Fable 5.2, Gemini 4 Carbon, Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4 Pro. Panel members skip themselves.",
         "n": 1819,
         "cases": 10,
         "scores": [
@@ -5337,7 +5359,8 @@
                   0.5
                 ]
               }
-            }
+            },
+            "invalidNote": "1/120 invalid (scored as misses)"
           },
           {
             "reader": "claude-opus-5-5",
@@ -5892,10 +5915,11 @@
                   0.4688
                 ]
               }
-            }
+            },
+            "invalidNote": "10/100 invalid (scored as misses)"
           },
           {
-            "reader": "gpt-6.2-astra",
+            "reader": "gpt-6.3-astra",
             "modes": {
               "yn": {
                 "n": 120,
@@ -6217,7 +6241,7 @@
           ],
           [
             "Games",
-            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,349 games completed."
+            "Each reader met each writer model in both seats and also played itself, on 10 cases drawn at random from 12. 1,459 games completed."
           ],
           [
             "Writers",
@@ -6225,7 +6249,7 @@
           ],
           [
             "Added reader",
-            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
+            "GPT-6.3 Astra ran separately on 2026-12-23, using the same sampled scenarios, prompts and scoring as the original 15 readers. The five comparison models generated new outputs, so the items differ between runs."
           ]
         ]
       }
@@ -6572,7 +6596,8 @@
                   0.9875
                 ]
               }
-            }
+            },
+            "invalidNote": "1/80 invalid (scored as misses)"
           },
           {
             "reader": "claude-haiku-5-5",
@@ -6636,7 +6661,8 @@
                   0.1661
                 ]
               }
-            }
+            },
+            "invalidNote": "81/100 invalid (scored as misses)"
           },
           {
             "reader": "claude-opus-5-5",
@@ -6700,7 +6726,8 @@
                   0.46
                 ]
               }
-            }
+            },
+            "invalidNote": "19/100 invalid (scored as misses)"
           },
           {
             "reader": "claude-sonnet-5-5",
@@ -6764,7 +6791,8 @@
                   0.23
                 ]
               }
-            }
+            },
+            "invalidNote": "64/100 invalid (scored as misses)"
           },
           {
             "reader": "command-a-plus",
@@ -6885,7 +6913,8 @@
                   0.5
                 ]
               }
-            }
+            },
+            "invalidNote": "2/80 invalid (scored as misses)"
           },
           {
             "reader": "gemini-4-argon",
@@ -7070,7 +7099,8 @@
                   0.37
                 ]
               }
-            }
+            },
+            "invalidNote": "42/100 invalid (scored as misses)"
           },
           {
             "reader": "gemini-4-neon",
@@ -7191,10 +7221,11 @@
                   0.375
                 ]
               }
-            }
+            },
+            "invalidNote": "28/80 invalid (scored as misses)"
           },
           {
-            "reader": "gpt-6.2-astra",
+            "reader": "gpt-6.3-astra",
             "modes": {
               "yn": {
                 "n": 100,
@@ -7255,7 +7286,8 @@
                   0.0
                 ]
               }
-            }
+            },
+            "invalidNote": "100/100 invalid (scored as misses)"
           },
           {
             "reader": "grok-4.7",
@@ -7440,7 +7472,8 @@
                   0.53
                 ]
               }
-            }
+            },
+            "invalidNote": "2/100 invalid (scored as misses)"
           },
           {
             "reader": "qwen4-max",
@@ -7504,7 +7537,8 @@
                   0.34
                 ]
               }
-            }
+            },
+            "invalidNote": "46/100 invalid (scored as misses)"
           }
         ],
         "source": "../runs/panel-run/",
@@ -7532,10 +7566,11 @@
           ],
           [
             "Added reader",
-            "GPT-6.2 Astra joined after the 15-reader run, through a second OpenRouter account. The first run’s saved writing and games were not available, so the five writer models produced new work on the same sampled scenarios and GPT-6.2 Astra was scored against that. Its row is not shown for Agent-built projects, which it has not run."
+            "GPT-6.3 Astra ran separately on 2026-12-23, using the same sampled scenarios, prompts and scoring as the original 15 readers. The five comparison models generated new outputs, so the items differ between runs."
           ]
         ],
-        "subtype": "Named teammate"
+        "subtype": "Named teammate",
+        "followUp": "GPT-6.3 Astra gave no valid yes/no answer on any of the 100 Swarm boards. Under the scoring rule, invalid answers count as misses. In a separate follow-up, we asked for its best guess on the same boards. Astra answered “no” on all 100, which scores 50% balanced accuracy, as any single repeated answer would. The follow-up is excluded from the ranking."
       }
     ]
   }

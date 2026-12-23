@@ -12,6 +12,7 @@ Run from the repository root:
 The other readers' rows are left as they are. A track the reader did not run is left untouched.
 """
 import json
+from datetime import datetime, timezone
 import subprocess
 import sys
 from pathlib import Path
@@ -74,11 +75,12 @@ def main():
     data = B.read(path)
     data["models"][reader] = label
     spend = report["cost"]["total"]
-    added = ["Added reader", f"{label} joined after the 15-reader run, through a second OpenRouter account. The first run’s saved "
-             "writing and games were not available, so the five writer models produced new work on the same sampled scenarios "
-             f"and {label} was scored against that."]
-    if not projects:
-        added[1] += " Its row is not shown for Agent-built projects, which it has not run."
+    day = datetime.fromtimestamp(report["cost"]["first"], timezone.utc).date()
+    added = ["Added reader", f"{label} ran separately on {day}, using the same sampled scenarios, prompts and scoring "
+             "as the original 15 readers. The five comparison models generated new outputs, so the items differ between runs."]
+    original = B.read(ROOT / "apirun/results/panel-15/report.json")
+    if original["sample"] != report["sample"] or original["panel"] != report["panel"]:
+        raise ValueError("Reader must use the original scenarios and comparison panel")
     for (track, rid), (score, plans) in rows.items():
         for mode, value in score["modes"].items():
             value["cases"] = len(report["sample"][track])
@@ -88,7 +90,45 @@ def main():
             low, high = I.interval(clusters, fn, f"{rid}/{reader}/{mode}")
             value["interval"] = [round(min(low, point), 4), round(max(high, point), 4)]
         run = next(r for r in data["runs"][track] if r["id"] == rid)
+        if track == "negotiation":
+            before = original["negotiation"]["games"]
+            after = before + len(games)
+            run["note"] = run["note"].replace(f"{before} games completed", f"{after} games completed")
+            for method in run["methods"]:
+                method[1] = method[1].replace(f"{before:,} games completed", f"{after:,} games completed")
+        if track == "projects":
+            run["note"] = run["note"].replace("658 of 2800", "Among the original 15 readers, 658 of 2800")
+            for method in run["methods"]:
+                if method[0] == "Invalid judgments":
+                    method[1] = method[1].replace("658 of 2,800", "Among the original 15 readers, 658 of 2,800")
+        follow_up = out / "swarm-best-guess.json"
+        if track == "group" and follow_up.exists():
+            replay = B.read(follow_up)
+            n = group["n"]
+            if (group["invalid_lead"] != n or replay["group"]["boards"] != n
+                    or replay["answers"] != {"YES": 0, "NO": n}
+                    or replay["group"]["readers"][reader]["lead"] != 0.5):
+                raise ValueError("Check the paired replay before describing its results")
+            run["followUp"] = (
+                f"{label} gave no valid yes/no answer on any of the {n} Swarm boards. "
+                "Under the scoring rule, invalid answers count as misses. In a separate follow-up, "
+                f"we asked for its best guess on the same boards. Astra answered “no” on all {n}, "
+                "which scores 50% balanced accuracy, as any single repeated answer would. "
+                "The follow-up is excluded from the ranking."
+            )
         run["scores"] = sorted([s for s in run["scores"] if s["reader"] != reader] + [score], key=lambda s: s["reader"])
+        for row in run["scores"]:
+            source = report if row["reader"] == reader else original
+            summary = source[track]["readers"].get(row["reader"])
+            if not summary:
+                continue
+            if track == "negotiation":
+                summary = summary["participant" if rid.endswith("-participant") else "fresh"]
+            invalid = summary["invalid_lead" if track == "group" else "invalid"]
+            total = sum(m["n"] for m in row["modes"].values())
+            if invalid:
+                scope = " across both formats" if len(row["modes"]) > 1 else ""
+                row["invalidNote"] = f"{invalid}/{total} invalid{scope} (scored as misses)"
         run["n"] = sum(m["n"] for s in run["scores"] for m in s["modes"].values())
         count = f"{len(run['scores'])} readers"
         run["title"] = " · ".join([run["title"].split(" · ")[0], count, *run["title"].split(" · ")[2:]])
@@ -97,12 +137,22 @@ def main():
         print(f"{track:12} {rid:32} n={run['n']:5} | {label} " +
               ", ".join(f"{mode} {100 * m['rate']:.1f} ({m['correct']}/{m['n']}) [{100 * m['interval'][0]:.0f}-{100 * m['interval'][1]:.0f}]"
                         for mode, m in sorted(score["modes"].items())))
+    project_run = next(r for r in data["runs"]["projects"] if r["id"] == RID)
+    if not projects:
+        project_run["followUp"] = f"{label} project results are pending."
+        for row in project_run["scores"]:
+            invalid = original["projects"]["readers"][row["reader"]]["invalid"]
+            total = sum(m["n"] for m in row["modes"].values())
+            if invalid:
+                row["invalidNote"] = f"{invalid}/{total} invalid across both formats (scored as misses)"
+    else:
+        project_run.pop("followUp", None)
     save(path, data)
     out.mkdir(parents=True, exist_ok=True)
     keep = dict(reader=reader, slug=B.read(state / "negotiation" / "results.json")["slugs"][reader], panel=report["panel"],
                 sample=report["sample"],
                 note="Later reader added to the 15-model panel. The panel run's saved works and games were not available, so "
-                     "the five panel models wrote and played again on the same sampled scenarios." + ("" if projects else " Projects were not run."),
+                     "the five panel models wrote and played again on the same sampled scenarios." + ("" if projects else " Project results are pending."),
                 inline=dict(report["inline"], readers={reader: report["inline"]["readers"][reader]}),
                 negotiation=dict(report["negotiation"], readers={reader: neg}),
                 group=dict({k: v for k, v in report["group"].items() if k != "units"}, readers={reader: group},

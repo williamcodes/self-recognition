@@ -1,10 +1,10 @@
 import { $, element, json, fragment, currentRuns, subtypePicker, modeName, name, rate, anchor } from "./release-ui.js?v=sample";
 import { showTrial, firstTrial } from "./trial-view.js?v=sample";
-import { overview } from "./overview.js?v=yn";
+import { overview } from "./overview.js?v=astra63";
 
 async function start() {
   const catalog = await json("data/release/index.json?v=panel-15");
-  const aggregates = await json("data/openrouter-results.json?v=astra");
+  const aggregates = await json("data/openrouter-results.json?v=astra63");
   Object.assign(catalog.models, aggregates.models);
   const tabs = $("track-tabs");
   const params = () => new URLSearchParams(location.hash.slice(1));
@@ -85,6 +85,7 @@ async function start() {
       const row = body.insertRow();
       const th = element("th", name(catalog, score.reader));
       th.scope = "row";
+      if (score.invalidNote) th.append(element("small", score.invalidNote, "score-part"));
       row.append(th);
       for (const mode of modes) {
         const cell = row.insertCell();
@@ -128,6 +129,7 @@ async function start() {
       }
     }
     wrap.append(table);
+    if (run.followUp) wrap.append(element("p", run.followUp, "note"));
     $("score-table").replaceChildren(wrap);
     $("inference-list").hidden = !run.methods;
     $("inference-note").hidden = Boolean(run.methods);
