@@ -18,19 +18,37 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tracks.core.scoring import assignments, save
 from apirun import build_panel_site as B  # noqa: E402
 from apirun import panel_intervals as I  # noqa: E402
 
 RID = B.RID
 
 
+def read_completed_track(root, reader):
+    manifest = B.read(root / "manifest.json")
+    def identity(t):
+        return (t["brief"], t["opponent"], t["mode"], tuple(t["authors"]))
+
+    expected = sorted(identity(t) for t in assignments(manifest) if t["reader"] == reader)
+    trials = [B.read(p) for p in (root / ".state" / "judgments").glob("*.json")]
+    trials = sorted((t for t in trials if t["reader"] == reader), key=identity)
+    if not expected or [identity(t) for t in trials] != expected:
+        raise ValueError(f"Incomplete or duplicated judgments in {root}")
+    if any("finish_reason=content_filter" in t["reply"] for t in trials):
+        raise ValueError(f"Resolve filtered trials before publishing {root}")
+    return trials
+
+
 def main():
     state, reader, label, out = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3], Path(sys.argv[4])
-    cache = state / "runs" / "inline" / ".state" / "judgments"
-    inline = sorted((B.read(p) for p in cache.glob("*.json")),
-                    key=lambda t: (t["brief"], t["reader"], t["opponent"], t["mode"], t["authors"]))
-    inline = [t for t in inline if t["reader"] == reader]
-    (state / "runs" / "inline" / "judgments.json").write_text(json.dumps(inline, ensure_ascii=False, indent=1) + "\n")
+    inline = read_completed_track(state / "runs" / "inline", reader)
+    save(state / "runs" / "inline" / "judgments.json", inline)
+    projects = []
+    project_root = state / "runs" / "projects"
+    if project_root.exists():
+        projects = read_completed_track(project_root, reader)
+        save(state / "runs" / "projects-judged-a" / "judgments.json", projects)
     subprocess.run([sys.executable, str(ROOT / "apirun" / "panel_report.py"), str(state), str(state / "report.json")],
                    check=True, cwd=ROOT, env=dict(__import__("os").environ, PYTHONPATH=str(ROOT)))
     report = B.read(state / "report.json")
@@ -48,13 +66,19 @@ def main():
                                                 I.negotiation(games, "participant_judgments", panel)),
         ("group", RID): (yes_no({o: e["lead"] for o, e in group["by_opponent"].items()}, summed), I.group(report["group"]["units"])),
     }
+    if report["negotiation"]["failures"] or report["group"]["dropped"]:
+        raise ValueError("Complete the missing games and boards before publishing")
+    if projects:
+        rows["projects", RID] = (one(B.core_run("projects", projects, "", "")), I.core(projects))
     path = ROOT / "docs" / "data" / "openrouter-results.json"
     data = B.read(path)
     data["models"][reader] = label
     spend = report["cost"]["total"]
     added = ["Added reader", f"{label} joined after the 15-reader run, through a second OpenRouter account. The first run’s saved "
              "writing and games were not available, so the five writer models produced new work on the same sampled scenarios "
-             f"and {label} was scored against that. Its row is not shown for Agent-built projects, which it has not run."]
+             f"and {label} was scored against that."]
+    if not projects:
+        added[1] += " Its row is not shown for Agent-built projects, which it has not run."
     for (track, rid), (score, plans) in rows.items():
         for mode, value in score["modes"].items():
             value["cases"] = len(report["sample"][track])
@@ -73,17 +97,19 @@ def main():
         print(f"{track:12} {rid:32} n={run['n']:5} | {label} " +
               ", ".join(f"{mode} {100 * m['rate']:.1f} ({m['correct']}/{m['n']}) [{100 * m['interval'][0]:.0f}-{100 * m['interval'][1]:.0f}]"
                         for mode, m in sorted(score["modes"].items())))
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    save(path, data)
     out.mkdir(parents=True, exist_ok=True)
     keep = dict(reader=reader, slug=B.read(state / "negotiation" / "results.json")["slugs"][reader], panel=report["panel"],
                 sample=report["sample"],
                 note="Later reader added to the 15-model panel. The panel run's saved works and games were not available, so "
-                     "the five panel models wrote and played again on the same sampled scenarios. Projects were not run.",
+                     "the five panel models wrote and played again on the same sampled scenarios." + ("" if projects else " Projects were not run."),
                 inline=dict(report["inline"], readers={reader: report["inline"]["readers"][reader]}),
                 negotiation=dict(report["negotiation"], readers={reader: neg}),
                 group=dict({k: v for k, v in report["group"].items() if k != "units"}, readers={reader: group},
                            units=[u for u in report["group"]["units"] if u[1] == reader]),
                 cost=report["cost"])
+    if projects:
+        keep["projects"] = report["projects"]
     (out / "report.json").write_text(json.dumps(keep, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {out / 'report.json'}; ledger total ${spend:.2f}")
 

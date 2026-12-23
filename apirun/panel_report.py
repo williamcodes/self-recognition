@@ -66,7 +66,9 @@ def load(state):
     units = {}
     f = state / "scenarios.json"
     if not f.exists(): return units
-    version = "group-2-" + hashlib.sha256(f.read_bytes()).hexdigest()[:12]
+    marker = state / "protocol.txt"
+    prefix = marker.read_text().strip() if marker.exists() else "group-2-"
+    version = prefix if prefix == "best-guess-v1" else prefix + hashlib.sha256(f.read_bytes()).hexdigest()[:12]
     for c in json.load(open(f)):
         if (version, c["id"]) in CUT:
             BADUNITS.add((state.name, c["scenario"], frozenset(c["models"])))

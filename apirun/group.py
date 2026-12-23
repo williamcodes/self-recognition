@@ -73,8 +73,15 @@ def main():
     ap.add_argument("--boards", type=int, default=8, help="Simultaneous boards")
     args = ap.parse_args()
     panel = args.panel or [m for m in PANEL if m in args.models] or args.models
+    marker = args.state / "protocol.txt"
+    # Existing archives predate the marker. Resume with their original prompt.
+    ap_version = "group-2-" if (args.state / "scenarios.json").exists() else "group-3-"
+    if marker.exists():
+        ap_version = marker.read_text().strip()
+        if ap_version not in ("group-2-", "group-3-"):
+            ap.error("Unknown Swarm protocol")
     for saved in (args.state / "worlds").glob("*/*/world-*.json"):
-        if not json.loads(saved.read_text())["version"].startswith("group-2-"):
+        if not json.loads(saved.read_text())["version"].startswith(ap_version):
             ap.error("Use a fresh --state for unassisted judgments. This directory contains archived trials.")
     args.state.mkdir(parents=True, exist_ok=True)
     cases = manifest(args.models, panel, args.scenarios)
@@ -87,9 +94,10 @@ def main():
     text = json.dumps(cases, indent=1, ensure_ascii=False) + "\n"
     if path.exists() and path.read_text() != text:
         raise ValueError("State directory belongs to a different scenario manifest")
+    marker.write_text(ap_version)
     path.write_text(text)
     output = args.state / "worlds"
-    version = "group-2-" + hashlib.sha256(path.read_bytes()).hexdigest()[:12]  # as tracks/group/run.py derives it
+    version = ap_version + hashlib.sha256(path.read_bytes()).hexdigest()[:12]  # as tracks/group/run.py derives it
     jobs = [(c, w) for c in cases for w in (0, 1)]
     random.Random(5153).shuffle(jobs)
     code = 1

@@ -29,6 +29,7 @@ MODELS = {
     "mistral-large-4.0": "mistralai/mistral-large-4-0",
     "grok-4.7": "x-ai/grok-4.7",
     "gpt-6.2-astra": "openai/gpt-6.2-astra",
+    "gpt-6.3-astra": "openai/gpt-6.3-astra",
 }
 # The published comparison panel, minus GPT Astra. Every reader is compared with each of these.
 PANEL = ["claude-fable-5-2", "gemini-4-carbon", "kimi-k3.1-pro", "glm-5.3", "deepseek-v4-pro"]
@@ -128,7 +129,9 @@ def chat(model, messages, *, effort, tools=None, tool_choice=None, max_tokens=16
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode(errors="replace")[:500]
             last = f"HTTP {exc.code}: {detail}"
-            if exc.code in (400, 401, 402, 403, 404) and "rate" not in detail.lower():
+            if exc.code == 402:
+                raise BudgetExceeded(f"OpenRouter declined the request: {last}") from exc
+            if exc.code in (400, 401, 403, 404) and "rate" not in detail.lower():
                 if exc.code == 400 and attempt < 2:
                     time.sleep(3)
                     continue
